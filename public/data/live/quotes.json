@@ -1,0 +1,243 @@
+{
+  "asOf": "2026-12-04T05:05:00.000Z",
+  "fetchedAt": "2026-12-04T05:05:00.000Z",
+  "quotes": [
+    {
+      "change": -266,
+      "changePct": -0.04466084620550705,
+      "prevClose": 5956,
+      "price": 5690,
+      "ticker": "APU",
+      "value": 113174100,
+      "volume": 19890
+    },
+    {
+      "change": 4,
+      "changePct": 0.0012578616352201257,
+      "prevClose": 3180,
+      "price": 3184,
+      "ticker": "SUU",
+      "value": 3808064,
+      "volume": 1196
+    },
+    {
+      "change": -90,
+      "changePct": -0.007621951219512195,
+      "prevClose": 11808,
+      "price": 11718,
+      "ticker": "TCK",
+      "value": 124152210,
+      "volume": 10595
+    },
+    {
+      "change": 21,
+      "changePct": 0.01564828614008942,
+      "prevClose": 1342,
+      "price": 1363,
+      "ticker": "TDB",
+      "value": 4679179,
+      "volume": 3433
+    },
+    {
+      "change": 63,
+      "changePct": 0.010154738878143133,
+      "prevClose": 6204,
+      "price": 6267,
+      "ticker": "KHAN",
+      "value": 3860472,
+      "volume": 616
+    },
+    {
+      "change": 252,
+      "changePct": 0.009831460674157303,
+      "prevClose": 25632,
+      "price": 25884,
+      "ticker": "XAC",
+      "value": 8515836,
+      "volume": 329
+    },
+    {
+      "change": 86,
+      "changePct": 0.006959618030266246,
+      "prevClose": 12357,
+      "price": 12443,
+      "ticker": "GLMT",
+      "value": 36905938,
+      "volume": 2966
+    },
+    {
+      "change": -85,
+      "changePct": -0.014951627088830254,
+      "prevClose": 5685,
+      "price": 5600,
+      "ticker": "SBM",
+      "value": 10365600,
+      "volume": 1851
+    },
+    {
+      "change": -2,
+      "changePct": -0.006033182503770739,
+      "prevClose": 331.5,
+      "price": 329.5,
+      "ticker": "MSE",
+      "value": 1805331,
+      "volume": 5479
+    },
+    {
+      "change": 423,
+      "changePct": 0.019521875576887577,
+      "prevClose": 21668,
+      "price": 22091,
+      "ticker": "BDS",
+      "value": 26884747,
+      "volume": 1217
+    },
+    {
+      "change": -38,
+      "changePct": -0.010878900658459777,
+      "prevClose": 3493,
+      "price": 3455,
+      "ticker": "AARD",
+      "value": 3845415,
+      "volume": 1113
+    },
+    {
+      "change": -9.5,
+      "changePct": -0.02074235807860262,
+      "prevClose": 458,
+      "price": 448.5,
+      "ticker": "LEND",
+      "value": 6143105,
+      "volume": 13697
+    },
+    {
+      "change": 6,
+      "changePct": 0.0013633265167007499,
+      "prevClose": 4401,
+      "price": 4407,
+      "ticker": "INV",
+      "value": 81128463,
+      "volume": 18409
+    },
+    {
+      "change": -389,
+      "changePct": -0.017082381872474968,
+      "prevClose": 22772,
+      "price": 22383,
+      "ticker": "ADB",
+      "value": 172886292,
+      "volume": 7724
+    },
+    {
+      "change": 0,
+      "changePct": 0,
+      "prevClose": 312,
+      "price": 312,
+      "ticker": "MIK",
+      "value": 4141176,
+      "volume": 13273
+    },
+    {
+      "change": 457,
+      "changePct": 0.06145777299623453,
+      "prevClose": 7436,
+      "price": 7893,
+      "ticker": "AIC",
+      "value": 32534946,
+      "volume": 4122
+    },
+    {
+      "change": -7,
+      "changePct": -0.0023553162853297443,
+      "prevClose": 2972,
+      "price": 2965,
+      "ticker": "TTL",
+      "value": 25490105,
+      "volume": 8597
+    },
+    {
+      "change": -423,
+      "changePct": -0.060454480491639276,
+      "prevClose": 6997,
+      "price": 6574,
+      "ticker": "ERS",
+      "value": 75338040,
+      "volume": 11460
+    },
+    {
+      "change": 54,
+      "changePct": 0.037921348314606744,
+      "prevClose": 1424,
+      "price": 1478,
+      "ticker": "BTG",
+      "value": 17886756,
+      "volume": 12102
+    },
+    {
+      "change": 90,
+      "changePct": 0.043668122270742356,
+      "prevClose": 2061,
+      "price": 2151,
+      "ticker": "GOV",
+      "value": 1195956,
+      "volume": 556
+    },
+    {
+      "change": -93,
+      "changePct": -0.006895529027952843,
+      "prevClose": 13487,
+      "price": 13394,
+      "ticker": "UID",
+      "value": 162897828,
+      "volume": 12162
+    },
+    {
+      "change": -38,
+      "changePct": -0.01668862538427756,
+      "prevClose": 2277,
+      "price": 2239,
+      "ticker": "SUL",
+      "value": 5127310,
+      "volume": 2290
+    },
+    {
+      "change": 102,
+      "changePct": 0.06644951140065146,
+      "prevClose": 1535,
+      "price": 1637,
+      "ticker": "HRM",
+      "value": 14827946,
+      "volume": 9058
+    },
+    {
+      "change": 156,
+      "changePct": 0.01594114040465972,
+      "prevClose": 9786,
+      "price": 9942,
+      "ticker": "BNG",
+      "value": 32440746,
+      "volume": 3263
+    },
+    {
+      "change": -37,
+      "changePct": -0.010743321718931475,
+      "prevClose": 3444,
+      "price": 3407,
+      "ticker": "MCH",
+      "value": 51786400,
+      "volume": 15200
+    },
+    {
+      "change": -89,
+      "changePct": -0.018096787311915413,
+      "prevClose": 4918,
+      "price": 4829,
+      "ticker": "MNP",
+      "value": 40766418,
+      "volume": 8442
+    }
+  ],
+  "sample": true,
+  "source": "ЖИШЭЭ ӨГӨГДӨЛ (бодит биш)",
+  "sourceUrl": "https://github.com/mse-insight#sample-data"
+}

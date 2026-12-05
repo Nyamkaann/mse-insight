@@ -1,0 +1,94 @@
+{
+  "currency": "MNT",
+  "fetchedAt": "2026-12-04T05:05:00.000Z",
+  "periods": [
+    {
+      "dps": 0,
+      "netIncome": 1245458860,
+      "period": "FY2020",
+      "periodEnd": "2020-12-31",
+      "publishedAt": "2021-02-16",
+      "revenue": 9131069666,
+      "sharesOutstanding": 1022000,
+      "totalAssets": 12265354047,
+      "totalDebt": 3477143273,
+      "totalEquity": 6961996840
+    },
+    {
+      "dps": 0,
+      "netIncome": 2368778825,
+      "period": "FY2021",
+      "periodEnd": "2021-12-31",
+      "publishedAt": "2022-02-24",
+      "revenue": 10065677367,
+      "sharesOutstanding": 1022000,
+      "totalAssets": 15288687938,
+      "totalDebt": 5129166211,
+      "totalEquity": 8146386253
+    },
+    {
+      "dps": 541.89,
+      "netIncome": 1107632790,
+      "period": "FY2022",
+      "periodEnd": "2022-12-31",
+      "publishedAt": "2023-02-19",
+      "revenue": 10219110521,
+      "sharesOutstanding": 1022000,
+      "totalAssets": 16198298596,
+      "totalDebt": 5454273844,
+      "totalEquity": 8700202648
+    },
+    {
+      "dps": 773.09,
+      "netIncome": 1580199791,
+      "period": "FY2023",
+      "periodEnd": "2023-12-31",
+      "publishedAt": "2024-02-12",
+      "revenue": 8684355900,
+      "sharesOutstanding": 1022000,
+      "totalAssets": 15601353204,
+      "totalDebt": 4374179480,
+      "totalEquity": 9490302543
+    },
+    {
+      "dps": 0,
+      "netIncome": 861116821,
+      "period": "FY2024",
+      "periodEnd": "2024-12-31",
+      "publishedAt": "2025-02-14",
+      "revenue": 11659298794,
+      "sharesOutstanding": 1022000,
+      "totalAssets": 18491208945,
+      "totalDebt": 6238488232,
+      "totalEquity": 9920860954
+    },
+    {
+      "dps": 834.1700000000001,
+      "netIncome": 1705048633,
+      "period": "FY2025",
+      "periodEnd": "2025-12-31",
+      "publishedAt": "2026-02-14",
+      "revenue": 16014727174,
+      "sharesOutstanding": 1022000,
+      "totalAssets": 21979260726,
+      "totalDebt": 8002930021,
+      "totalEquity": 10773385270
+    },
+    {
+      "dps": null,
+      "netIncome": 954465735,
+      "period": "2026H1",
+      "periodEnd": "2026-06-30",
+      "publishedAt": "2026-07-18",
+      "revenue": 7970336433,
+      "sharesOutstanding": 1022000,
+      "totalAssets": 18831483719,
+      "totalDebt": 6464031162,
+      "totalEquity": 11250618138
+    }
+  ],
+  "sample": true,
+  "source": "ЖИШЭЭ ӨГӨГДӨЛ (бодит биш)",
+  "sourceUrl": "https://github.com/mse-insight#sample-data",
+  "ticker": "APU"
+}

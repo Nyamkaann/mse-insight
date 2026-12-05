@@ -1,0 +1,94 @@
+{
+  "currency": "MNT",
+  "fetchedAt": "2026-12-04T05:05:00.000Z",
+  "periods": [
+    {
+      "dps": 35.07,
+      "netIncome": 576357754,
+      "period": "FY2020",
+      "periodEnd": "2020-12-31",
+      "publishedAt": "2021-02-11",
+      "revenue": 8370877625,
+      "sharesOutstanding": 4109000,
+      "totalAssets": 26352078034,
+      "totalDebt": 9290488183,
+      "totalEquity": 15387414326
+    },
+    {
+      "dps": 102.11,
+      "netIncome": 1678323597,
+      "period": "FY2021",
+      "periodEnd": "2021-12-31",
+      "publishedAt": "2022-02-20",
+      "revenue": 9954252254,
+      "sharesOutstanding": 4109000,
+      "totalAssets": 27653170807,
+      "totalDebt": 9016163332,
+      "totalEquity": 16646157024
+    },
+    {
+      "dps": 0,
+      "netIncome": 1325797930,
+      "period": "FY2022",
+      "periodEnd": "2022-12-31",
+      "publishedAt": "2023-02-23",
+      "revenue": 9308546002,
+      "sharesOutstanding": 4109000,
+      "totalAssets": 31638034558,
+      "totalDebt": 12135819888,
+      "totalEquity": 17640505471
+    },
+    {
+      "dps": 48.45,
+      "netIncome": 796362498,
+      "period": "FY2023",
+      "periodEnd": "2023-12-31",
+      "publishedAt": "2024-02-16",
+      "revenue": 11670284012,
+      "sharesOutstanding": 4109000,
+      "totalAssets": 37793171277,
+      "totalDebt": 17221337131,
+      "totalEquity": 18237777344
+    },
+    {
+      "dps": 0,
+      "netIncome": 522224151,
+      "period": "FY2024",
+      "periodEnd": "2024-12-31",
+      "publishedAt": "2025-02-16",
+      "revenue": 13674245924,
+      "sharesOutstanding": 4109000,
+      "totalAssets": 33969382920,
+      "totalDebt": 12605088278,
+      "totalEquity": 18629445457
+    },
+    {
+      "dps": 91.77,
+      "netIncome": 1508275941,
+      "period": "FY2025",
+      "periodEnd": "2025-12-31",
+      "publishedAt": "2026-02-10",
+      "revenue": 16090543209,
+      "sharesOutstanding": 4109000,
+      "totalAssets": 44747378471,
+      "totalDebt": 21768617417,
+      "totalEquity": 19760652413
+    },
+    {
+      "dps": null,
+      "netIncome": 1254337539,
+      "period": "2026H1",
+      "periodEnd": "2026-06-30",
+      "publishedAt": "2026-07-26",
+      "revenue": 8798290891,
+      "sharesOutstanding": 4109000,
+      "totalAssets": 37328832521,
+      "totalDebt": 15808521930,
+      "totalEquity": 20387821182
+    }
+  ],
+  "sample": true,
+  "source": "ЖИШЭЭ ӨГӨГДӨЛ (бодит биш)",
+  "sourceUrl": "https://github.com/mse-insight#sample-data",
+  "ticker": "BDS"
+}

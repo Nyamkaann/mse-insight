@@ -1,0 +1,94 @@
+{
+  "currency": "MNT",
+  "fetchedAt": "2026-12-04T05:05:00.000Z",
+  "periods": [
+    {
+      "dps": 2.52,
+      "netIncome": 5246834671,
+      "period": "FY2020",
+      "periodEnd": "2020-12-31",
+      "publishedAt": "2021-02-26",
+      "revenue": 68156691456,
+      "sharesOutstanding": 520446000,
+      "totalAssets": 190331156343,
+      "totalDebt": 82919747875,
+      "totalEquity": 93780070177
+    },
+    {
+      "dps": 0.66,
+      "netIncome": 1380047695,
+      "period": "FY2021",
+      "periodEnd": "2021-12-31",
+      "publishedAt": "2022-02-15",
+      "revenue": 70897394646,
+      "sharesOutstanding": 520446000,
+      "totalAssets": 196855841411,
+      "totalDebt": 87861256533,
+      "totalEquity": 94815105948
+    },
+    {
+      "dps": 0,
+      "netIncome": -104395229,
+      "period": "FY2022",
+      "periodEnd": "2022-12-31",
+      "publishedAt": "2023-02-16",
+      "revenue": 65865717129,
+      "sharesOutstanding": 520446000,
+      "totalAssets": 187124232453,
+      "totalDebt": 79214279501,
+      "totalEquity": 94736809527
+    },
+    {
+      "dps": 5.82,
+      "netIncome": 12105956732,
+      "period": "FY2023",
+      "periodEnd": "2023-12-31",
+      "publishedAt": "2024-02-14",
+      "revenue": 83262922750,
+      "sharesOutstanding": 520446000,
+      "totalAssets": 187577540247,
+      "totalDebt": 67108678622,
+      "totalEquity": 103816277075
+    },
+    {
+      "dps": 0.31,
+      "netIncome": 648035901,
+      "period": "FY2024",
+      "periodEnd": "2024-12-31",
+      "publishedAt": "2025-02-16",
+      "revenue": 92803287276,
+      "sharesOutstanding": 520446000,
+      "totalAssets": 227098566743,
+      "totalDebt": 104235605287,
+      "totalEquity": 104302304001
+    },
+    {
+      "dps": 0,
+      "netIncome": -1120829865,
+      "period": "FY2025",
+      "periodEnd": "2025-12-31",
+      "publishedAt": "2026-02-19",
+      "revenue": 100625146518,
+      "sharesOutstanding": 520446000,
+      "totalAssets": 237694574438,
+      "totalDebt": 114107863532,
+      "totalEquity": 103461681602
+    },
+    {
+      "dps": null,
+      "netIncome": 538140908,
+      "period": "2026H1",
+      "periodEnd": "2026-06-30",
+      "publishedAt": "2026-07-21",
+      "revenue": 50060997392,
+      "sharesOutstanding": 520446000,
+      "totalAssets": 196243226363,
+      "totalDebt": 82769345282,
+      "totalEquity": 103730752057
+    }
+  ],
+  "sample": true,
+  "source": "ЖИШЭЭ ӨГӨГДӨЛ (бодит биш)",
+  "sourceUrl": "https://github.com/mse-insight#sample-data",
+  "ticker": "LEND"
+}

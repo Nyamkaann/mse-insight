@@ -1,0 +1,94 @@
+{
+  "currency": "MNT",
+  "fetchedAt": "2026-12-04T05:05:00.000Z",
+  "periods": [
+    {
+      "dps": 0,
+      "netIncome": 7242336718,
+      "period": "FY2020",
+      "periodEnd": "2020-12-31",
+      "publishedAt": "2021-02-20",
+      "revenue": 27579776681,
+      "sharesOutstanding": 9822000,
+      "totalAssets": 147686724291,
+      "totalDebt": 114519497124,
+      "totalEquity": 27651271830
+    },
+    {
+      "dps": 108.45,
+      "netIncome": 3550507050,
+      "period": "FY2021",
+      "periodEnd": "2021-12-31",
+      "publishedAt": "2022-02-18",
+      "revenue": 30188846954,
+      "sharesOutstanding": 9822000,
+      "totalAssets": 160583447918,
+      "totalDebt": 124409051762,
+      "totalEquity": 30136626766
+    },
+    {
+      "dps": 227.94,
+      "netIncome": 7462848630,
+      "period": "FY2022",
+      "periodEnd": "2022-12-31",
+      "publishedAt": "2023-02-13",
+      "revenue": 37354185158,
+      "sharesOutstanding": 9822000,
+      "totalAssets": 250451857739,
+      "totalDebt": 207620399901,
+      "totalEquity": 35360620807
+    },
+    {
+      "dps": 309.37,
+      "netIncome": 10128897916,
+      "period": "FY2023",
+      "periodEnd": "2023-12-31",
+      "publishedAt": "2024-02-13",
+      "revenue": 38100605273,
+      "sharesOutstanding": 9822000,
+      "totalAssets": 204536713254,
+      "totalDebt": 154465742851,
+      "totalEquity": 42450849348
+    },
+    {
+      "dps": 319.64,
+      "netIncome": 10464857688,
+      "period": "FY2024",
+      "periodEnd": "2024-12-31",
+      "publishedAt": "2025-02-26",
+      "revenue": 36163216871,
+      "sharesOutstanding": 9822000,
+      "totalAssets": 300450269426,
+      "totalDebt": 243441376322,
+      "totalEquity": 49776249730
+    },
+    {
+      "dps": 329.12,
+      "netIncome": 10775389476,
+      "period": "FY2025",
+      "periodEnd": "2025-12-31",
+      "publishedAt": "2026-02-16",
+      "revenue": 41775561164,
+      "sharesOutstanding": 9822000,
+      "totalAssets": 408626452111,
+      "totalDebt": 342952317515,
+      "totalEquity": 57319022363
+    },
+    {
+      "dps": null,
+      "netIncome": 7127325954,
+      "period": "2026H1",
+      "periodEnd": "2026-06-30",
+      "publishedAt": "2026-07-25",
+      "revenue": 24455499141,
+      "sharesOutstanding": 9822000,
+      "totalAssets": 406124256371,
+      "totalDebt": 343914134180,
+      "totalEquity": 60882685340
+    }
+  ],
+  "sample": true,
+  "source": "ЖИШЭЭ ӨГӨГДӨЛ (бодит биш)",
+  "sourceUrl": "https://github.com/mse-insight#sample-data",
+  "ticker": "SBM"
+}

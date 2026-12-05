@@ -1,0 +1,94 @@
+{
+  "currency": "MNT",
+  "fetchedAt": "2026-12-04T05:05:00.000Z",
+  "periods": [
+    {
+      "dps": 0,
+      "netIncome": 20193420448,
+      "period": "FY2020",
+      "periodEnd": "2020-12-31",
+      "publishedAt": "2021-02-22",
+      "revenue": 243871921343,
+      "sharesOutstanding": 39835000,
+      "totalAssets": 567549766200,
+      "totalDebt": 215167540887,
+      "totalEquity": 303607841045
+    },
+    {
+      "dps": 311.89,
+      "netIncome": 24848353050,
+      "period": "FY2021",
+      "periodEnd": "2021-12-31",
+      "publishedAt": "2022-02-21",
+      "revenue": 254661399867,
+      "sharesOutstanding": 39835000,
+      "totalAssets": 579873859508,
+      "totalDebt": 212909561965,
+      "totalEquity": 316032017569
+    },
+    {
+      "dps": 178.53,
+      "netIncome": 14223602615,
+      "period": "FY2022",
+      "periodEnd": "2022-12-31",
+      "publishedAt": "2023-02-19",
+      "revenue": 229721985679,
+      "sharesOutstanding": 39835000,
+      "totalAssets": 490982103073,
+      "totalDebt": 121893887060,
+      "totalEquity": 323143818877
+    },
+    {
+      "dps": 163.5,
+      "netIncome": 13025824437,
+      "period": "FY2023",
+      "periodEnd": "2023-12-31",
+      "publishedAt": "2024-02-14",
+      "revenue": 283699252646,
+      "sharesOutstanding": 39835000,
+      "totalAssets": 528241629551,
+      "totalDebt": 141845047926,
+      "totalEquity": 329656731095
+    },
+    {
+      "dps": 649.33,
+      "netIncome": 51732326572,
+      "period": "FY2024",
+      "periodEnd": "2024-12-31",
+      "publishedAt": "2025-02-16",
+      "revenue": 279514160541,
+      "sharesOutstanding": 39835000,
+      "totalAssets": 562749815092,
+      "totalDebt": 151324088603,
+      "totalEquity": 355522894381
+    },
+    {
+      "dps": 0,
+      "netIncome": -82939182932,
+      "period": "FY2025",
+      "periodEnd": "2025-12-31",
+      "publishedAt": "2026-02-20",
+      "revenue": 377033087151,
+      "sharesOutstanding": 39835000,
+      "totalAssets": 545086238238,
+      "totalDebt": 155626317892,
+      "totalEquity": 314053302915
+    },
+    {
+      "dps": null,
+      "netIncome": 18386366242,
+      "period": "2026H1",
+      "periodEnd": "2026-06-30",
+      "publishedAt": "2026-07-28",
+      "revenue": 205861612930,
+      "sharesOutstanding": 39835000,
+      "totalAssets": 543657607251,
+      "totalDebt": 188431981749,
+      "totalEquity": 323246486036
+    }
+  ],
+  "sample": true,
+  "source": "ЖИШЭЭ ӨГӨГДӨЛ (бодит биш)",
+  "sourceUrl": "https://github.com/mse-insight#sample-data",
+  "ticker": "TCK"
+}

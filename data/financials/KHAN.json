@@ -1,0 +1,94 @@
+{
+  "currency": "MNT",
+  "fetchedAt": "2026-12-04T05:05:00.000Z",
+  "periods": [
+    {
+      "dps": 206.51,
+      "netIncome": 2252353035,
+      "period": "FY2020",
+      "periodEnd": "2020-12-31",
+      "publishedAt": "2021-02-21",
+      "revenue": 8501257875,
+      "sharesOutstanding": 3272000,
+      "totalAssets": 97964001640,
+      "totalDebt": 83628590644,
+      "totalEquity": 12635159421
+    },
+    {
+      "dps": 239.66,
+      "netIncome": 2613917370,
+      "period": "FY2021",
+      "periodEnd": "2021-12-31",
+      "publishedAt": "2022-02-26",
+      "revenue": 12026666488,
+      "sharesOutstanding": 3272000,
+      "totalAssets": 137082186001,
+      "totalDebt": 120211951124,
+      "totalEquity": 14464901580
+    },
+    {
+      "dps": 162.39000000000001,
+      "netIncome": 1771125248,
+      "period": "FY2022",
+      "periodEnd": "2022-12-31",
+      "publishedAt": "2023-02-13",
+      "revenue": 9548679989,
+      "sharesOutstanding": 3272000,
+      "totalAssets": 86997399645,
+      "totalDebt": 69382974394,
+      "totalEquity": 15704689253
+    },
+    {
+      "dps": 0,
+      "netIncome": 2986864630,
+      "period": "FY2023",
+      "periodEnd": "2023-12-31",
+      "publishedAt": "2024-02-26",
+      "revenue": 12382025805,
+      "sharesOutstanding": 3272000,
+      "totalAssets": 90539829612,
+      "totalDebt": 70267929957,
+      "totalEquity": 17795494494
+    },
+    {
+      "dps": 10.76,
+      "netIncome": 117368507,
+      "period": "FY2024",
+      "periodEnd": "2024-12-31",
+      "publishedAt": "2025-02-15",
+      "revenue": 11845718391,
+      "sharesOutstanding": 3272000,
+      "totalAssets": 95190806051,
+      "totalDebt": 74944009923,
+      "totalEquity": 17877652449
+    },
+    {
+      "dps": 0,
+      "netIncome": 1057260045,
+      "period": "FY2025",
+      "periodEnd": "2025-12-31",
+      "publishedAt": "2026-02-27",
+      "revenue": 12414059728,
+      "sharesOutstanding": 3272000,
+      "totalAssets": 138199104169,
+      "totalDebt": 117098557743,
+      "totalEquity": 18617734481
+    },
+    {
+      "dps": null,
+      "netIncome": 1355409006,
+      "period": "2026H1",
+      "periodEnd": "2026-06-30",
+      "publishedAt": "2026-07-15",
+      "revenue": 7311943840,
+      "sharesOutstanding": 3272000,
+      "totalAssets": 131786530132,
+      "totalDebt": 111706406884,
+      "totalEquity": 19295438984
+    }
+  ],
+  "sample": true,
+  "source": "ЖИШЭЭ ӨГӨГДӨЛ (бодит биш)",
+  "sourceUrl": "https://github.com/mse-insight#sample-data",
+  "ticker": "KHAN"
+}

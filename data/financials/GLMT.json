@@ -1,0 +1,94 @@
+{
+  "currency": "MNT",
+  "fetchedAt": "2026-12-04T05:05:00.000Z",
+  "periods": [
+    {
+      "dps": 511.7,
+      "netIncome": 2224170304,
+      "period": "FY2020",
+      "periodEnd": "2020-12-31",
+      "publishedAt": "2021-02-11",
+      "revenue": 11211569669,
+      "sharesOutstanding": 1304000,
+      "totalAssets": 129266303501,
+      "totalDebt": 111899005112,
+      "totalEquity": 15124984456
+    },
+    {
+      "dps": 0,
+      "netIncome": 3059193857,
+      "period": "FY2021",
+      "periodEnd": "2021-12-31",
+      "publishedAt": "2022-02-21",
+      "revenue": 12870203860,
+      "sharesOutstanding": 1304000,
+      "totalAssets": 89945192575,
+      "totalDebt": 70104731647,
+      "totalEquity": 17266420156
+    },
+    {
+      "dps": 0,
+      "netIncome": -2591356967,
+      "period": "FY2022",
+      "periodEnd": "2022-12-31",
+      "publishedAt": "2023-02-18",
+      "revenue": 17707500626,
+      "sharesOutstanding": 1304000,
+      "totalAssets": 90457758004,
+      "totalDebt": 71463787600,
+      "totalEquity": 15452470279
+    },
+    {
+      "dps": 564.92,
+      "netIncome": 2455538873,
+      "period": "FY2023",
+      "periodEnd": "2023-12-31",
+      "publishedAt": "2024-02-19",
+      "revenue": 20305219345,
+      "sharesOutstanding": 1304000,
+      "totalAssets": 154171490366,
+      "totalDebt": 132939099006,
+      "totalEquity": 17171347490
+    },
+    {
+      "dps": 1278.9,
+      "netIncome": 5558933674,
+      "period": "FY2024",
+      "periodEnd": "2024-12-31",
+      "publishedAt": "2025-02-27",
+      "revenue": 30283402131,
+      "sharesOutstanding": 1304000,
+      "totalAssets": 129239856946,
+      "totalDebt": 102120575458,
+      "totalEquity": 21062601062
+    },
+    {
+      "dps": 0,
+      "netIncome": 6762207391,
+      "period": "FY2025",
+      "periodEnd": "2025-12-31",
+      "publishedAt": "2026-02-23",
+      "revenue": 37294577470,
+      "sharesOutstanding": 1304000,
+      "totalAssets": 132496754286,
+      "totalDebt": 99241692556,
+      "totalEquity": 25796146236
+    },
+    {
+      "dps": null,
+      "netIncome": 5567121849,
+      "period": "2026H1",
+      "periodEnd": "2026-06-30",
+      "publishedAt": "2026-07-24",
+      "revenue": 21904224527,
+      "sharesOutstanding": 1304000,
+      "totalAssets": 184953868559,
+      "totalDebt": 154776877417,
+      "totalEquity": 28579707161
+    }
+  ],
+  "sample": true,
+  "source": "ЖИШЭЭ ӨГӨГДӨЛ (бодит биш)",
+  "sourceUrl": "https://github.com/mse-insight#sample-data",
+  "ticker": "GLMT"
+}

@@ -1,0 +1,94 @@
+{
+  "currency": "MNT",
+  "fetchedAt": "2026-12-04T05:05:00.000Z",
+  "periods": [
+    {
+      "dps": 184.82,
+      "netIncome": 24692064693,
+      "period": "FY2020",
+      "periodEnd": "2020-12-31",
+      "publishedAt": "2021-02-13",
+      "revenue": 566583906273,
+      "sharesOutstanding": 33400000,
+      "totalAssets": 987616203407,
+      "totalDebt": 363648182971,
+      "totalEquity": 510651239182
+    },
+    {
+      "dps": 478.27,
+      "netIncome": 63896437428,
+      "period": "FY2021",
+      "periodEnd": "2021-12-31",
+      "publishedAt": "2022-02-21",
+      "revenue": 648020062779,
+      "sharesOutstanding": 33400000,
+      "totalAssets": 1271943291073,
+      "totalDebt": 583765711264,
+      "totalEquity": 558573567253
+    },
+    {
+      "dps": 617.19,
+      "netIncome": 82456200190,
+      "period": "FY2022",
+      "periodEnd": "2022-12-31",
+      "publishedAt": "2023-02-23",
+      "revenue": 743591205968,
+      "sharesOutstanding": 33400000,
+      "totalAssets": 1291725216541,
+      "totalDebt": 522591257952,
+      "totalEquity": 620415717395
+    },
+    {
+      "dps": 0,
+      "netIncome": 89345900742,
+      "period": "FY2023",
+      "periodEnd": "2023-12-31",
+      "publishedAt": "2024-02-15",
+      "revenue": 782438532388,
+      "sharesOutstanding": 33400000,
+      "totalAssets": 1260879857411,
+      "totalDebt": 416967007982,
+      "totalEquity": 687425142952
+    },
+    {
+      "dps": 822.47,
+      "netIncome": 109882129458,
+      "period": "FY2024",
+      "periodEnd": "2024-12-31",
+      "publishedAt": "2025-02-21",
+      "revenue": 835069675355,
+      "sharesOutstanding": 33400000,
+      "totalAssets": 1714297043123,
+      "totalDebt": 777446368007,
+      "totalEquity": 769836740046
+    },
+    {
+      "dps": 664.4,
+      "netIncome": 88764143910,
+      "period": "FY2025",
+      "periodEnd": "2025-12-31",
+      "publishedAt": "2026-02-26",
+      "revenue": 980928746371,
+      "sharesOutstanding": 33400000,
+      "totalAssets": 1711053455145,
+      "totalDebt": 678457857893,
+      "totalEquity": 836409847978
+    },
+    {
+      "dps": null,
+      "netIncome": 19434629250,
+      "period": "2026H1",
+      "periodEnd": "2026-06-30",
+      "publishedAt": "2026-07-22",
+      "revenue": 471799612650,
+      "sharesOutstanding": 33400000,
+      "totalAssets": 1599897648890,
+      "totalDebt": 669127878382,
+      "totalEquity": 846127162603
+    }
+  ],
+  "sample": true,
+  "source": "ЖИШЭЭ ӨГӨГДӨЛ (бодит биш)",
+  "sourceUrl": "https://github.com/mse-insight#sample-data",
+  "ticker": "AIC"
+}
