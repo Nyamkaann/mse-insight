@@ -40,6 +40,7 @@ import { buildAliasIndex } from '../sources/openmse/parse';
 import { fetchDividendNews, fetchDividendNewsUrls, MSE_SITEMAP } from '../sources/mse/fetch';
 import { slugFromUrl } from '../sources/mse/parse';
 import { z } from 'zod';
+import manualAliases from '../../config/aliases.json';
 import { join } from 'node:path';
 
 const nowIso = () => new Date().toISOString();
@@ -146,7 +147,14 @@ export async function taskSecurities(http: HttpClient): Promise<TaskResult> {
     .map((p) => {
       const prev = prevByTicker.get(p.ticker);
       // Гараар нэмсэн alias, салбарыг хадгална
-      const aliases = [...new Set([normalizeCompanyName(p.name), ...(prev?.aliases ?? [])])];
+      const manual = (manualAliases.aliases as Record<string, string[]>)[p.ticker] ?? [];
+      const aliases = [
+        ...new Set([
+          normalizeCompanyName(p.name),
+          ...manual.map(normalizeCompanyName),
+          ...(prev?.aliases ?? []),
+        ]),
+      ];
       return {
         openMseId: p.openMseId,
         ticker: p.ticker,

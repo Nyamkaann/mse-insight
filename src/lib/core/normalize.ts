@@ -127,7 +127,7 @@ export function normalizeCompanyName(input: string): string {
     .toLowerCase()
     .replace(/["“”„«»'`’]/g, '')
     .replace(/\b(jsc|llc)\b/g, '')
-    .replace(/(^|\s)(ххк|хк|xk|ббсб)(?=\s|$)/g, ' ')
+    .replace(/(^|\s)(ххк|[хx][кk]|ббсб|үцк)(?=\s|$)/g, ' ')
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
 }
