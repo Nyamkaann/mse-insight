@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-nav-layout="horizontal" data-nav-style="menu-click" data-menu-position="fixed" data-theme-mode="light">
+
+<head>
+
+    <!-- Meta Data -->
+    <meta charset="UTF-8">
+    <meta name='viewport' content='width=device-width, initial-scale=1.0, user-scalable=0'>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title> MSE - Open </title>
+    <meta name="Description" content="MSE Open System">
+    <meta name="Author" content="MSE">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/assets/images/brand-logos/favicon.ico" type="image/x-icon">
+    
+    <!-- Choices JS -->
+    <script src="/assets/libs/choices.js/public/assets/scripts/choices.min.js"></script>
+
+    <!-- Bootstrap Css -->
+    <link id="style" href="/assets/libs/bootstrap/css/bootstrap.min.css" rel="stylesheet" >
+
+    <!-- Style Css -->
+    <link href="/assets/css/styles.css" rel="stylesheet" >
+    <link href="/assets/css/search.css" rel="stylesheet" >
+
+    <!-- Icons Css -->
+    <link href="/assets/css/icons.css" rel="stylesheet" >
+
+    <!-- Node Waves Css -->
+    <link href="/assets/libs/node-waves/waves.min.css" rel="stylesheet" >
+
+    <!-- Choices Css -->
+    <link rel="stylesheet" href="/assets/libs/choices.js/public/assets/styles/choices.min.css">
+    <!-- FlatPickr CSS -->
+    <link rel="stylesheet" href="/assets/libs/flatpickr/flatpickr.min.css">
+</head>
+
+<body class="landing-body">
+
+    <div class="landing-page-wrapper">
+
+        <!-- Start:: Section-1 -->
+        <div class="search-page" id="home">
+            <div class="top-header">
+                <div class="left-menu">
+    <a class="menu-btn" href="/securities">Үнэт цаас</a>
+    
+    <a class="btn-search" href="/search">Хайх</a>
+</div>
+
+<div class="logo-center">
+        <img src="/assets/images/brand-logos/mse_white_mn.png" alt="MSE Logo">
+    </div>
+
+<div class="right-menu">
+    <a href="https://mse.mn/" target="_blank" class="external-link lang-btn">MSE.MN</a>
+                <a href="https://open.mse.mn/language/en" class="lang-btn">EN</a>
+    </div>            </div>
+            <section class="section">
+                <div class="container search-container">
+                    <div class="row justify-content-left text-left">
+                        <div class="col-xxl-12 col-xl-12 col-lg-12 col-md-12">
+                            <div class="pb-lg-0">
+                                <p class="search-heading">MSE Хайлтын хуудас</p>
+                                <form method="GET" action="https://open.mse.mn" class="row g-2 mb-4">
+                                    <div class="col-md-8">
+                                        <div class="form-group">
+                                            <label for="security" class="text-fixed-white">Үнэт цаас</label>
+                                            <select class="form-control" data-trigger name="security" id="equity" style="text-align: left">
+                                                <option value="">Үнэт цаас</option>
+                                                                                                    <option value="2" >UYN - Монгол савхи ХК</option>
+                                                                                                    <option value="7" >UBH - Улаанбаатар хивс ХК</option>
+                                                                                                    <option value="8" >HRD - Хүрд XK</option>
+                                                                                                    <option value="9" >MNH - Монгол нэхмэл ХК</option>
+                                                                                                    <option value="13" >BNG - Баянгол зочид буудал ХК</option>
+                                                                                                    <option value="17" >ATR - Атар-Өргөө ХК</option>
+                                                                                                    <option value="22" >TCK - Талх чихэр ХК</option>
+                                                                                                    <option value="23" >MNS - Монноос ХК</option>
+                                                                                                    <option value="25" >MIB - Монинжбар ХК</option>
+                                                                                                    <option value="33" >CND - АСБИ ХК</option>
+                                                                                                    <option value="34" >SUL - Жуулчин дюти фрий ХК</option>
+                                                                                                    <option value="38" >MBG - Булигаар ХК</option>
+                                                                                                    <option value="40" >KEK - Монгол керамик ХК</option>
+                                                                                                    <option value="41" >TVL - Тавилга ХК</option>
+                                                                                                    <option value="54" >SSG - Сонсголон бармат ХК</option>
+                                                                                                    <option value="56" >HSG - Хөсөг трейд ХК</option>
+                                                                                                    <option value="61" >JGV - Жуулчин говь ХК</option>
+                                                                                                    <option value="65" >HBZ - Хүннү менежмент ХК</option>
+                                                                                                    <option value="67" >NXE - Нэхээсгүй эдлэл ХК</option>
+                                                                                                    <option value="68" >ERS - Монгол алт ХК</option>
+                                                                                                    <option value="69" >BHG - Бөхөг ХК</option>
+                                                                                                    <option value="71" >NEH - Дархан нэхий ХК</option>
+                                                                                                    <option value="78" >AIG - Ард инвестмент групп ХК</option>
+                                                                                                    <option value="80" >MNG - Мандал говь импэкс ХК</option>
+                                                                                                    <option value="86" >JGL - Говийн өндөр ХК</option>
+                                                                                                    <option value="88" >GTL - Гутал ХК</option>
+                                                                                                    <option value="90"  selected >APU - АПУ ХК</option>
+                                                                                                    <option value="94" >HUN - Увс хүнс ХК</option>
+                                                                                                    <option value="96" >GUR - Гурил ХК</option>
+                                                                                                    <option value="97" >SOR - Сор ХК</option>
+                                                                                                    <option value="98" >ULZ - Өлзий- Дундговь ХК</option>
+                                                                                                    <option value="108" >HUV - Хөвсгөл геологи ХК</option>
+                                                                                                    <option value="118" >DLH - Эм Эн Ди ХК</option>
+                                                                                                    <option value="119" >ALA - Алтай нэгдэл ХК</option>
+                                                                                                    <option value="120" >HAM - Монголын хөгжил үндэсний нэгдэл ХК</option>
+                                                                                                    <option value="125" >HML - Глобал монголиа холдингс ХК</option>
+                                                                                                    <option value="133" >HRL - Хэрлэн Хивс ХК</option>
+                                                                                                    <option value="135" >SUU - Сүү ХК</option>
+                                                                                                    <option value="136" >BAZ - Люкс занаду групп ХК</option>
+                                                                                                    <option value="142" >TMZ - Төмрийн завод ХК</option>
+                                                                                                    <option value="143" >AHH - Хорин хоёрдугаар бааз ХК</option>
+                                                                                                    <option value="148" >GFG - И Эс Жи Файнанс ХК</option>
+                                                                                                    <option value="152" >BAJ - Глобал лайф технологи ХК</option>
+                                                                                                    <option value="154" >TAS - Эрдэнэт хүнс ХК</option>
+                                                                                                    <option value="162" >MDIC - Монгол даатгал ХК</option>
+                                                                                                    <option value="175" >AMT - Эрдэнэс сольюшинс ХК</option>
+                                                                                                    <option value="176" >BSKY - Блюскай секьюритиз ХК</option>
+                                                                                                    <option value="179" >HHN - Хархорин ХК</option>
+                                                                                                    <option value="187" >ALD - Азык ХК</option>
+                                                                                                    <option value="191" >EER - Ариг гал ХК</option>
+                                                                                                    <option value="195" >BUK - Улаанбаатар БҮК ХК</option>
+                                                                                                    <option value="196" >TGS - Номин хишиг ХК</option>
+                                                                                                    <option value="200" >NOG - Ачит алкабы ХК</option>
+                                                                                                    <option value="201" >JLT - Ногоон хөгжил үндэсний нэгдэл ХК</option>
+                                                                                                    <option value="204" >BLG - Завхан баялаг ХК</option>
+                                                                                                    <option value="207" >BOR - Борнуур ХК</option>
+                                                                                                    <option value="208" >MMX - Махимпекс ХК</option>
+                                                                                                    <option value="209" >MCH - Монголын цахилгаан холбоо ХК</option>
+                                                                                                    <option value="217" >TEE - Тээвэр дархан ХК</option>
+                                                                                                    <option value="231" >ARJ - Арвижих ХК</option>
+                                                                                                    <option value="234" >GHC - Ган хийц ХК</option>
+                                                                                                    <option value="236" >MVO - Монгол шевро ХК</option>
+                                                                                                    <option value="239" >BLC - Бүтээлч үйлс ХК</option>
+                                                                                                    <option value="246" >SUN - Евроазиа Капитал холдинг ХК</option>
+                                                                                                    <option value="252" >DAR - Дархан гурил тэжээл ХК</option>
+                                                                                                    <option value="254" >DAH - Дархан хөвөн ХК</option>
+                                                                                                    <option value="269" >BBD - Стандарт проперти групп ХК</option>
+                                                                                                    <option value="290" >MDZ - Монгол дизель ХК</option>
+                                                                                                    <option value="308" >CNF - Крипто Үндэстэн ХК</option>
+                                                                                                    <option value="309" >SHG - Шарын гол ХК</option>
+                                                                                                    <option value="311" >DES - Дорнод худалдаа ХК</option>
+                                                                                                    <option value="317" >SIL - Силикат ХК</option>
+                                                                                                    <option value="325" >UNS - Улаансан ХК</option>
+                                                                                                    <option value="326" >AARD - Ард санхүүгийн нэгдэл ХК</option>
+                                                                                                    <option value="331" >ORD - Орхондалай ХК</option>
+                                                                                                    <option value="332" >MOG - Монгео ХК</option>
+                                                                                                    <option value="354" >GOV - Говь ХК</option>
+                                                                                                    <option value="366" >DZG - Дархан зочид буудал ХК</option>
+                                                                                                    <option value="369" >AAR - Авто зам ХК</option>
+                                                                                                    <option value="376" >HSX - Хишиг уул ХК</option>
+                                                                                                    <option value="377" >SVR - Эрдэнэт Суврага ХК</option>
+                                                                                                    <option value="378" >HSR - Хасу-Мандал ХК</option>
+                                                                                                    <option value="379" >MIE - Материалимпекс ХК</option>
+                                                                                                    <option value="380" >DHU - Дархан хүнс ХК</option>
+                                                                                                    <option value="385" >SOH - Жидакс ХК</option>
+                                                                                                    <option value="386" >TUS - Түшиг Уул ХК</option>
+                                                                                                    <option value="389" >ONH - Өндөрхаан ХК</option>
+                                                                                                    <option value="394" >ABH - Ар баянхангай ХК</option>
+                                                                                                    <option value="396" >BAN - Багануур ХК</option>
+                                                                                                    <option value="402" >ADU - Хөвсгөл алтан дуулга ХК</option>
+                                                                                                    <option value="408" >TNGR - Тэнгэрлиг медиа групп ХК</option>
+                                                                                                    <option value="409" >HJL - Орхон хөгжил ХК</option>
+                                                                                                    <option value="420" >ALI - Стандарт ноос ХК</option>
+                                                                                                    <option value="425" >ECV - Эрээнцав ХК</option>
+                                                                                                    <option value="431" >HHS - Хөвсгөл хүнс ХК</option>
+                                                                                                    <option value="435" >BHL - Бөөний худалдаа ХК</option>
+                                                                                                    <option value="438" >TAND - Тандэм инвэст ББСБ ХК</option>
+                                                                                                    <option value="441" >TEX - Техник импорт ХК</option>
+                                                                                                    <option value="444" >BDL - Могойн гол ХК</option>
+                                                                                                    <option value="445" >BTG - Баянтээг ХК</option>
+                                                                                                    <option value="448" >CHR - Увс чацаргана ХК</option>
+                                                                                                    <option value="452" >AOI - Авто импекс ХК</option>
+                                                                                                    <option value="454" >HBT - Хөнгөн бетон ХК</option>
+                                                                                                    <option value="455" >TVT - Хар тарвагатай ХК</option>
+                                                                                                    <option value="458" >TTL - Таван толгой ХК</option>
+                                                                                                    <option value="459" >IBA - Их барилга ХК</option>
+                                                                                                    <option value="460" >SHV - Шивээ овоо ХК</option>
+                                                                                                    <option value="461" >ADL - Адуун чулуун ХК</option>
+                                                                                                    <option value="464" >TAL - Талын гал ХК</option>
+                                                                                                    <option value="466" >BOE - Эрчим Баян Өлгий ХК</option>
+                                                                                                    <option value="469" >EAZ - Эрдэнэт авто зам ХК</option>
+                                                                                                    <option value="471" >MNB - Мон Наб ХК</option>
+                                                                                                    <option value="476" >BRC - Барилга корпораци ХК</option>
+                                                                                                    <option value="484" >UID - Улсын их дэлгүүр ХК</option>
+                                                                                                    <option value="490" >SDT - Хот девелопмент ХК</option>
+                                                                                                    <option value="492" >BEU - Бэрх Уул ХК</option>
+                                                                                                    <option value="503" >MSC - Монгол секюритиес ХК</option>
+                                                                                                    <option value="505" >DUS - Дархан ус суваг ХК</option>
+                                                                                                    <option value="506" >EUD - Эрдэнэт ус, дулаан түгээх сүлжээ ХК</option>
+                                                                                                    <option value="508" >DSS - Дархан Сэлэнгийн цахилгаан түгээх сүлжээ ХК</option>
+                                                                                                    <option value="510" >MSE - Монголын хөрөнгийн бирж ХК</option>
+                                                                                                    <option value="517" >MSH - Монгол шилтгээн ХК</option>
+                                                                                                    <option value="521" >JTB - Женко тур бюро ХК</option>
+                                                                                                    <option value="522" >BDS - Би ди сек ХК</option>
+                                                                                                    <option value="524" >MDR - Фронтиер Лэнд Групп ХК</option>
+                                                                                                    <option value="525" >HBO - Хай би ойл ХК</option>
+                                                                                                    <option value="527" >OLL - Оллоо ХК</option>
+                                                                                                    <option value="528" >HRM - Гермес центр ХК</option>
+                                                                                                    <option value="530" >RMC - Ремикон ХК</option>
+                                                                                                    <option value="532" >HGN - Хөх ган ХК</option>
+                                                                                                    <option value="537" >ETR - Э-Транс ложистикс XК</option>
+                                                                                                    <option value="536" >MTZ - Монголын төмөр зам ХК</option>
+                                                                                                    <option value="540" >MRX - Мерекс ХК</option>
+                                                                                                    <option value="541" >MNP - Монгол шуудан ХК</option>
+                                                                                                    <option value="542" >MIK - Мик холдинг ХК</option>
+                                                                                                    <option value="543" >ITLS - Айтүүлс ХК</option>
+                                                                                                    <option value="545" >LEND - ЛэндМН ББСБ ХК</option>
+                                                                                                    <option value="544" >MBW - Монгол Базальт ХК</option>
+                                                                                                    <option value="547" >MNDL - Мандал Даатгал ХК</option>
+                                                                                                    <option value="548" >AIC - Ард Даатгал ХК</option>
+                                                                                                    <option value="549" >TUM - Түмэн шувуут ХК</option>
+                                                                                                    <option value="550" >ADB - Ард кредит ББСБ ХК</option>
+                                                                                                    <option value="551" >MFC - Монос хүнс ХК</option>
+                                                                                                    <option value="553" >INV - Инвескор ББСБ ХК</option>
+                                                                                                    <option value="554" >BODI - Богд Даатгал ХК</option>
+                                                                                                    <option value="999" >XOC - Үндэсний хувьчлалын сан</option>
+                                                                                                    <option value="997" >MFG - Мандал Ирээдүйн Өсөлт</option>
+                                                                                                    <option value="557" >CUMN - Премиум Нэксус ХК</option>
+                                                                                                    <option value="5002" >MONI - Омни актив ХБҮЦ</option>
+                                                                                                    <option value="5003" >SMPL - Симпл ассет ХБҮЦ</option>
+                                                                                                    <option value="5004" >BERS - Бэрс ХБҮЦ</option>
+                                                                                                    <option value="561" >SEND - Сэндли ББСБ ХК</option>
+                                                                                                    <option value="564" >SBM - Төрийн Банк ХК</option>
+                                                                                                    <option value="5005" >NUMR - Нөмөр Кредит ассет ХБҮЦ </option>
+                                                                                                    <option value="5006" >LABS - ЛэндМН актив ХБҮЦ</option>
+                                                                                                    <option value="562" >GLMT - Голомт Банк ХК</option>
+                                                                                                    <option value="5007" >BGF - Бичил Глобус ХБҮЦ</option>
+                                                                                                    <option value="565" >GAZR - Газар Шим Үйлдвэр ХК</option>
+                                                                                                    <option value="5008" >BERC - Бэрс-2 ХБҮЦ</option>
+                                                                                                    <option value="563" >KHAN - Хаан банк ХК</option>
+                                                                                                    <option value="567" >TDB - Худалдаа Хөгжлийн банк</option>
+                                                                                                    <option value="568" >XAC - Хас Банк</option>
+                                                                                                    <option value="5009" >BGFI - Бичил 2 ХБҮЦ</option>
+                                                                                                    <option value="569" >MLG - Монложистикс Холдинг ХК</option>
+                                                                                                    <option value="5010" >OABS - Омни ассет ХБҮЦ</option>
+                                                                                                    <option value="570" >QPAY - Инновэйшн инвестмент ХК</option>
+                                                                                                    <option value="5011" >BERL - Бэрс-3 ХБҮЦ</option>
+                                                                                                    <option value="5012" >BGFL - Бичил 3 ХБҮЦ</option>
+                                                                                                    <option value="572" >MGLA - Эм Жи Эл Акуа ХК</option>
+                                                                                                    <option value="571" >LOT - Гранд системс ХК</option>
+                                                                                                    <option value="5013" >ICAB - Инвескор ХБҮЦ</option>
+                                                                                                    <option value="573" >TGI - Тэнгэр Даатгал ХК</option>
+                                                                                                    <option value="5015" >OMBS-BD-01/07/27-C0098-19.2 - Омни Ассет 2 ХБҮЦ</option>
+                                                                                                    <option value="546" >ERDN - Эрдэнэ Ресурс Девелопмент Корпорэйшн</option>
+                                                                                                    <option value="3036" >KBMG-BD-14/12/26-C0057-16 - Ногоон Бонд</option>
+                                                                                                    <option value="3046" >MUB-BD-25/06/27-C0067-14 - Улаанбаатар бонд I</option>
+                                                                                                    <option value="3049" >KBMG-BD-17/10/27-C0076 - Ногоон Бонд-2</option>
+                                                                                                    <option value="3054" >GRB-BD-03/01/28-C0081-10 - Green Recycle Bond-2</option>
+                                                                                                    <option value="3052" >BIDB-BD-27/01/27-C0083-18 - БИД 2.0 Бонд</option>
+                                                                                                    <option value="1304" >ZGEB-BD-16/04/27-A0352-10.477 - ЗГЭБ-У-104-482</option>
+                                                                                                    <option value="1303" >ZGEB-BL-15/10/25-A0350-0 - ЗГХБ-Б-26-481</option>
+                                                                                                    <option value="1306" >ZGEB-BD-30/04/28-A0354-10.677 - ЗГЭБ-Д-157-484</option>
+                                                                                                    <option value="1305" >ZGEB-BL-29/04/26-A0353-0 - ЗГХБ-Б-52-483</option>
+                                                                                                    <option value="1307" >ZGEB-BL-12/11/25-A0355-0 - ЗГХБ-Б-26-485</option>
+                                                                                                    <option value="1308" >ZGEB-BD-14/05/27-A0356-10.271 - ЗГЭБ-Д-104-486</option>
+                                                                                                    <option value="1309" >ZGEB-BL-27/05/26-A0357-0 - ЗГХБ-Б-52-487</option>
+                                                                                                    <option value="1310" >ZGEB-BD-28/05/28-A0358-10.477 - ЗГЭБ-Д-156-488</option>
+                                                                                                    <option value="1311" >ZGEB-BL-09/12/25-A0359-0 - ЗГХБ-Б-26-489</option>
+                                                                                                    <option value="1312" >ZGEB-BD-10/06/27-A0360-10.204 - ЗГЭБ-Д-104-490</option>
+                                                                                                    <option value="1313" >ZGEB-BL-24/06/26-A0361-0 - ЗГХБ-Б-52-491</option>
+                                                                                                    <option value="1314" >ZGEB-BD-25/06/28-A0362-10.424 - ЗГЭБ-Д-156-492</option>
+                                                                                                    <option value="3055" >KBMW-BD-07/07/28-C0087-16 - Жендэр Бонд</option>
+                                                                                                    <option value="1315" >ZGEB-BD-09/07/28-A0363-10.586 - ЗГЭБ-Д-156-493</option>
+                                                                                                    <option value="1316" >ZGEB-BL-22/07/26-A0364-0 - ЗГХБ-Б-52-494</option>
+                                                                                                    <option value="1317" >ZGEB-BD-23/07/30-A0365-11.512 - ЗГЭБ-Д-260-495</option>
+                                                                                                    <option value="1318" >ZGEB-BD-06/08/28-A0366-10.101 - ЗГЭБ-Д-156-496</option>
+                                                                                                    <option value="1319" >ZGEB-BD-20/08/30-A0368-11.766 - ЗГЭБ-Д-260-497</option>
+                                                                                                    <option value="1320" >ZGEB-BL-19/08/26-A0367-0 - ЗГХБ-Б-52-498</option>
+                                                                                                    <option value="1321" >ZGEB-BD-03/09/28-A0369-10.48 - ЗГЭБ-Д-156-499</option>
+                                                                                                    <option value="3056" >SHNK-BD-11/09/26-C0089-17 - Шунхлай Бонд 2.0</option>
+                                                                                                    <option value="3057" >SHNK-BD-17/09/26-C0090-17 - Шунхлай Бонд 2.1</option>
+                                                                                                    <option value="1322" >ZGEB-BL-16/09/26-A0370-0 - ЗГХБ-Б-52-500</option>
+                                                                                                    <option value="1323" >ZGEB-BD-17/09/30-A0371-11.811 - ЗГЭБ-Д-260-501</option>
+                                                                                                    <option value="1324" >ZGEB-BL-01/04/26-A0372-0 - ЗГХБ-Б-26-502</option>
+                                                                                                    <option value="1325" >ZGEB-BD-01/10/27-A0373-10.224 - ЗГЭБ-Д-104-503</option>
+                                                                                                    <option value="1326" >ZGEB-BD-15/10/30-A0374-11.815 - ЗГЭБ-Д-260-504</option>
+                                                                                                    <option value="1327" >ZGEB-BL-28/10/26-A0375-0 - ЗГХБ-Б-52-505</option>
+                                                                                                    <option value="1328" >ZGEB-BD-29/10/28-A0376-10.708 - ЗГЭБ-Д-156-506</option>
+                                                                                                    <option value="1329" >ZGEB-BD-12/11/32-A0377-13.256 - ЗГЭБ-У-364-507</option>
+                                                                                                    <option value="1330" >ZGEB-BL-26/05/26-A0378-0 - ЗГХБ-Б-26-508</option>
+                                                                                                    <option value="1331" >ZGEB-BD-25/11/27-A0379-10.847 - ЗГЭБ-Д-104-509</option>
+                                                                                                    <option value="1332" >ZGEB-BD-10/12/30-A0380-11.81 - ЗГЭБ-Д-260-510</option>
+                                                                                                    <option value="3060" >SHKH-BD-11/12/26-C0093-18 - Шунхлай Бонд-3</option>
+                                                                                                    <option value="1333" >ZGEB-BL-23/12/26-A0381-0 - ЗГХБ-Б-52-511</option>
+                                                                                                    <option value="1334" >ZGEB-BD-24/12/28-A0382-10.863 - ЗГЭБ-Д-156-512</option>
+                                                                                                    <option value="1335" >ZGEB-BL-08/07/26-A0383-0 - ЗГХБ-Б-26-513</option>
+                                                                                                    <option value="1336" >ZGEB-BD-07/01/28-A0384-10.125 - ЗГЭБ-Д-104-514</option>
+                                                                                                    <option value="1337" >ZGEB-BL-20/01/27-A0385-0 - ЗГХБ-Б-52-515</option>
+                                                                                                    <option value="1338" >ZGEB-BD-21/01/29-A0386-10.497 - ЗГЭБ-Д-156-516</option>
+                                                                                                    <option value="3050" >GRB-BD-06/11/27-C0077-10 - Green Recycle Bond-1</option>
+                                                                                                    <option value="5017" >INVG-BD-29/07/27-C0094-18.5 - Инвескор өсөлт ХБҮЦ</option>
+                                                                                                    <option value="1344" >ZGEB-BD-04/03/33-A0392-13.13 - ЗГЭБ-У-354-522</option>
+                                                                                                    <option value="1343" >ZGEB-BL-02/09/26-A0391-0 - ЗГХБ-Б-26-521</option>
+                                                                                                    <option value="1342" >ZGEB-BD-16/02/29-A0390-10.441 - ЗГЭБ-Д-156-520</option>
+                                                                                                    <option value="1341" >ZGEB-BL-15/02/27-A0389-0 - ЗГХБ-Б-52-519</option>
+                                                                                                    <option value="1340" >ZGEB-BD-04/02/31-A0388-11.558 - ЗГЭБ-Д-260-518</option>
+                                                                                                    <option value="1339" >ZGEB-BL-05/08/26-A0387-0 - ЗГХБ-Б-26-517</option>
+                                                                                                    <option value="1346" >ZGEB-BD-18/03/28-A0394-10.115 - ЗГЭБ-Д-104-524</option>
+                                                                                                    <option value="1345" >ZGEB-BL-17/03/27-A0393-0 - ЗГХБ-Б-52-523</option>
+                                                                                                    <option value="1349" >ZGEB-BL-14/04/27-A0397-0 - ЗГХБ-Б-52-527</option>
+                                                                                                    <option value="1350" >ZGEB-BD-15/04/28-A0398-10.172 - ЗГЭБ-Д-104-528</option>
+                                                                                                    <option value="3062" >NUB-BD-03/04/29-C0095-14 - Нийслэл бонд</option>
+                                                                                                    <option value="1351" >ZGEB-BL-28/10/26-A0399-0 - ЗГХБ-Б-26-529</option>
+                                                                                                    <option value="1352" >ZGEB-BD-29/04/31-A0400-11.519 - ЗГЭБ-Д-260-530</option>
+                                                                                                    <option value="4003" >ALTT - Гоулд Траст Хамтын биржээр арилжаалагддаг хөрөнгө оруулалтын сан</option>
+                                                                                                    <option value="1353" >ZGEB-BL-12/05/27/-A0401-0 - ЗГХБ-Б-52-531</option>
+                                                                                                    <option value="1354" >ZGEB-BD-13/05/28-A0402-10.082 - ЗГЭБ-Д-104-532</option>
+                                                                                                    <option value="3061" >UGB-BD-19/05/28-C0097-16 - Өмнөговь бонд</option>
+                                                                                                    <option value="1355" >ZGEB-BL-25/11/26-A0403-0 - ЗГХБ-Б-26-533</option>
+                                                                                                    <option value="1356" >ZGEB-BD-27/05/31-A0404-11.543 - ЗГЭБ-Д-260-534</option>
+                                                                                                    <option value="1357" >ZGEB-BL-09/06/27-A0405-0 - ЗГХБ-Б-52-535</option>
+                                                                                                    <option value="1358" >ZGEB-BD-10/06/29/-A0406-10.422 - ЗГЭБ-Д-156-536</option>
+                                                                                                    <option value="1359" >ZGEB-BL-23/12/26-A0407-0 - ЗГХБ-Б-26-537</option>
+                                                                                                    <option value="1360" >ZGEB-BD-24/06/33-A0408-13.651 - ЗГЭБ-У-364-538</option>
+                                                                                                    <option value="1361" >ZGEB-BD-08/07/28-A0409-10.101 - ЗГЭБ-Д-104-539</option>
+                                                                                                    <option value="1362" >ZGEB-BD-08/07/29-A0410-10.741 - ЗГЭБ-Д-156-540</option>
+                                                                                                    <option value="1363" >ZGEB-BL-21/07/27-A0411-0 - ЗГХБ-Б-52-541</option>
+                                                                                                    <option value="1364" >ZGEB-BD-22/07/31-A0412-11.877 - ЗГЭБ-Д-260-542</option>
+                                                                                                    <option value="1365" >ZGEB-BL-04/08/27-A0413-0 - ЗГХБ-Б-52-543</option>
+                                                                                                    <option value="1366" >ZGEB-BD-05/08/29-A0414-10.643 - ЗГЭБ-Д-156-544</option>
+                                                                                                    <option value="4004" >FTI - Фьючер Тек Инновэйшн Хамтын биржээр арилжаалагддаг хөрөнгө оруулалтын сан</option>
+                                                                                                    <option value="1367" >ZGEB-BL-17/02/27-A0416-0 - ЗГХБ-Б-26-545</option>
+                                                                                                    <option value="1368" >ZGEB-BD-19/08/33-A0415-13.887 - ЗГЭБ-У-364-546</option>
+                                                                                                    <option value="5018" >SHJR-BD-01/09/28-C0099-19 - Шижир-1 ХБҮЦ</option>
+                                                                                                    <option value="1369" >ZGEB-BL-01/09/27-A0418-0 - ЗГХБ-Б-52-547</option>
+                                                                                                    <option value="1370" >ZGEB-BD-02/09/28-A0417-10.626 - ЗГЭБ-Д-104-548</option>
+                                                                                                    <option value="3063" >DBOM-BD-10/09/27-C0100-11 - DBM бонд</option>
+                                                                                                    <option value="3065" >SNDY-BD-14/09/28-C0102-19 - Сэндли бонд-3.0</option>
+                                                                                                    <option value="1371" >ZGEB-BD-16/09/28-A0419-10.703 - ЗГЭБ-Д-104-549</option>
+                                                                                                    <option value="1372" >ZGEB-BD-16/09/29-A0420-11.397 - ЗГЭБ-Д-156-550</option>
+                                                                                                    <option value="3066" >SHKL-BD-25/09/27-C0103-18 - Шунхлай бонд-4</option>
+                                                                                                    <option value="1373" >ZGEB-BL-31/03/27-A0421-0 - ЗГХБ-Б-26-551</option>
+                                                                                                    <option value="1374" >ZGEB-BD-30/09/36-A0422-14.417 - ЗГЭБ-У-520-552</option>
+                                                                                                    <option value="5016" >BRSF-BD-11/10/27-C0104-19.5 - Бэрс-4 ХБҮЦ</option>
+                                                                                                    <option value="1375" >ZGEB-BL-13/10/27-A0423-0 - ЗГХБ-Б-52-553</option>
+                                                                                                    <option value="1376" >ZGEB-BD-14/10/31-A0424-13.012 - ЗГЭБ-Д-260-554</option>
+                                                                                                    <option value="3064" >MSME-BD-16/10/28-C0105-18.5 - Лэнд MSME бонд</option>
+                                                                                                    <option value="1377" >ZGEB-BD-28/10/28-A0425-10.839 - ЗГЭБ-Д-104-555</option>
+                                                                                                    <option value="1378" >ZGEB-BD-28/10/29-A0426-11.196 - ЗГЭБ-Д-156-556</option>
+                                                                                                    <option value="1379" >ZGEB-BD-11/11/29-A0427-11.438 - ЗГЭБ-Д-156-557</option>
+                                                                                                    <option value="1380" >ZGEB-BD-11/11/36-A0428-14.564 - ЗГЭБ-У-520-558</option>
+                                                                                                    <option value="1381" >ZGEB-BL-17/11/27-A0429-0 - ЗГХБ-Б-52-559</option>
+                                                                                                    <option value="1382" >ZGEB-BD-18/11/31-A0430-14.057 - ЗГЭБ-Д-260-560</option>
+                                                                                                    <option value="1383" >ZGEB-BD-25/11/28-A0431-10.836 - ЗГЭБ-Д-104-561</option>
+                                                                                                    <option value="1384" >ZGEB-BD-25/11/33-A0432-14.181 - ЗГЭБ-У-364-562</option>
+                                                                                                    <option value="1385" >ZGEB-BL-01/12/27/-A0433-0 - ЗГХБ-Б-52-563</option>
+                                                                                                    <option value="1386" >ZGEB-BD-02/12/29-A0434-11.729 - ЗГЭБ-Д-156-564</option>
+                                                                                            </select>
+                                            
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="range" class="text-fixed-white">Огноо сонгох</label>
+                                            <select class="form-control" name="range" id="range">
+                                                <option value="all" >Бүгд</option>
+                                                <option value="last_ten_year" >Сүүлийн 10 жил</option>
+                                                <option value="last_five_year"  selected >Сүүлийн 5 жил</option>
+                                                <option value="last_one_year" >Сүүлийн 1 жил</option>
+                                                <option value="last_one_month" >Сүүлийн 1 сар</option>
+                                                <option value="custom" >Тусгай огноо</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                    <div class="col-md-8">
+                                        <div class="form-group">
+                                            <label for="category" class="text-fixed-white">Мэдээллийн төрөл</label>
+                                            <select class="form-control" data-trigger name="category" id="category">
+                                                <option value="">Мэдээллийн төрөл</option>
+                                                                                                    <option value="1" >Ерөнхий мэдээлэл</option>
+                                                                                                    <option value="2" >Хөрөнгийн өөрчлөлт</option>
+                                                                                                    <option value="3" >БОНЗ</option>
+                                                                                                    <option value="4" >Нөлөө бүхий ХЭ</option>
+                                                                                                    <option value="5" >Шинэ бүтээгдэхүүн</option>
+                                                                                                    <option value="6" >ТУЗ</option>
+                                                                                                    <option value="7" >КЭБАТ</option>
+                                                                                                    <option value="8" >ҮА тайлан</option>
+                                                                                                    <option value="9"  selected >Санхүү тайлан</option>
+                                                                                                    <option value="10" >ТУЗНБД</option>
+                                                                                                    <option value="11" >КЗТ</option>
+                                                                                                    <option value="12" >ХЭХ</option>
+                                                                                                    <option value="13" >ТУЗ шийдвэр</option>
+                                                                                                    <option value="14" >Ногдол ашиг</option>
+                                                                                                    <option value="15" >ҮА шилжилт</option>
+                                                                                                    <option value="16" >Татан төвлөрүүлсэн</option>
+                                                                                                    <option value="17" >Их хэмжээний болон сонирхлын зөрчилтэй хэлцэл</option>
+                                                                                                    <option value="18" >Хувьцаа худалдан авах санал</option>
+                                                                                                    <option value="19" >Шүүхийн шийдвэрүүдтэй холбоотой</option>
+                                                                                                    <option value="20" >Үүргийн гүйцэтгэл</option>
+                                                                                                    <option value="21" >Үнэ ханшид нөлөөлөх, тухай бүр ирүүлэх бусад мэдээллүүд</option>
+                                                                                                    <option value="22" >Хураамж</option>
+                                                                                                    <option value="23" >Бүртгэлийн гэрээ</option>
+                                                                                                    <option value="24" >Бүртгэлийн өөрчлөлт</option>
+                                                                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="form-group">
+                                            <label for="date" class="text-fixed-white">Эхлэх огноо</label>
+                                            <div class="input-group">
+                                                <div class="input-group-text text-muted"> <i class="ri-calendar-line"></i> </div>
+                                                <input type="text" class="form-control" name="startdate" value="2021-12-05" id="start-date" placeholder="Choose date">
+                                            </div>
+                                        </div>
+                                        
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="form-group">
+                                            <label for="date" class="text-fixed-white">Дуусах огноо</label>
+                                            <div class="input-group">
+                                                <div class="input-group-text text-muted"> <i class="ri-calendar-line"></i> </div>
+                                                <input type="text" class="form-control" name="enddate" value="2026-12-05" id="end-date" placeholder="Choose date">
+                                            </div>
+                                        </div>
+                                        
+                                    </div>
+                                    <div class="col-md-8">
+                                        <div class="form-group">
+                                            <label for="keyword" class="text-fixed-white">Түлхүүр үг</label>
+                                            <input type="text" name="q" class="form-control" placeholder="Хайх түлхүүр үгээ оруулна уу" value="">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 mt-4">
+                                        <button class="btn btn-search-mid btn-lg w-100">
+                                            <img src="/assets/images/search.png">Хайх</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- End:: Section-1 -->
+                    <div class="container py-4">
+                <h5>Нийт: 10 бичлэг</h5>
+                <table class="table table-striped table-sm">
+                    <tr>
+                        <th>№</th>
+                        <th>Үнэт цаас</th>
+                        <th>Мэдээллийн төрөл</th>
+                        <th>Огноо</th>
+                        
+                    </tr>
+                                                                <tr>
+                            <td>1</td>
+                            <td>
+                                <a href="/securities/90?info=9">
+                                    <strong>АПУ ХК (90)</strong>
+                                </a>
+                            </td>
+                            
+                            <td>Санхүү тайлан</td>
+                            <td>2026-07-28</td>
+                            
+                        </tr>
+                                            <tr>
+                            <td>2</td>
+                            <td>
+                                <a href="/securities/90?info=9">
+                                    <strong>АПУ ХК (90)</strong>
+                                </a>
+                            </td>
+                            
+                            <td>Санхүү тайлан</td>
+                            <td>2026-02-28</td>
+                            
+                        </tr>
+                                            <tr>
+                            <td>3</td>
+                            <td>
+                                <a href="/securities/90?info=9">
+                                    <strong>АПУ ХК (90)</strong>
+                                </a>
+                            </td>
+                            
+                            <td>Санхүү тайлан</td>
+                            <td>2025-07-21</td>
+                            
+                        </tr>
+                                            <tr>
+                            <td>4</td>
+                            <td>
+                                <a href="/securities/90?info=9">
+                                    <strong>АПУ ХК (90)</strong>
+                                </a>
+                            </td>
+                            
+                            <td>Санхүү тайлан</td>
+                            <td>2025-02-19</td>
+                            
+                        </tr>
+                                            <tr>
+                            <td>5</td>
+                            <td>
+                                <a href="/securities/90?info=9">
+                                    <strong>АПУ ХК (90)</strong>
+                                </a>
+                            </td>
+                            
+                            <td>Санхүү тайлан</td>
+                            <td>2024-07-19</td>
+                            
+                        </tr>
+                                            <tr>
+                            <td>6</td>
+                            <td>
+                                <a href="/securities/90?info=9">
+                                    <strong>АПУ ХК (90)</strong>
+                                </a>
+                            </td>
+                            
+                            <td>Санхүү тайлан</td>
+                            <td>2024-02-27</td>
+                            
+                        </tr>
+                                            <tr>
+                            <td>7</td>
+                            <td>
+                                <a href="/securities/90?info=9">
+                                    <strong>АПУ ХК (90)</strong>
+                                </a>
+                            </td>
+                            
+                            <td>Санхүү тайлан</td>
+                            <td>2023-07-20</td>
+                            
+                        </tr>
+                                            <tr>
+                            <td>8</td>
+                            <td>
+                                <a href="/securities/90?info=9">
+                                    <strong>АПУ ХК (90)</strong>
+                                </a>
+                            </td>
+                            
+                            <td>Санхүү тайлан</td>
+                            <td>2023-03-01</td>
+                            
+                        </tr>
+                                            <tr>
+                            <td>9</td>
+                            <td>
+                                <a href="/securities/90?info=9">
+                                    <strong>АПУ ХК (90)</strong>
+                                </a>
+                            </td>
+                            
+                            <td>Санхүү тайлан</td>
+                            <td>2022-07-20</td>
+                            
+                        </tr>
+                                            <tr>
+                            <td>10</td>
+                            <td>
+                                <a href="/securities/90?info=9">
+                                    <strong>АПУ ХК (90)</strong>
+                                </a>
+                            </td>
+                            
+                            <td>Санхүү тайлан</td>
+                            <td>2022-03-01</td>
+                            
+                        </tr>
+                                    </table>
+                                    <div class="d-flex justify-content-between mt-3 mb-3">
+                                                                    </div>
+                            </div>
+        
+        <div class="text-center landing-main-footer py-3">
+            <span class="text-muted fs-15"> Copyright © <span id="year"></span> <a
+                href="https://mse.mn/" class="text-primary fw-semibold"><u>MSE</u></a>.
+            </a> All rights reserved </span>
+        </div>
+
+
+    </div>
+
+    <div class="scrollToTop">
+        <span class="arrow"><i class="ri-arrow-up-s-fill fs-20"></i></span>
+    </div>
+    <div id="responsive-overlay"></div>
+
+    <!-- Popper JS -->
+    <script src="/assets/libs/@popperjs/core/umd/popper.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Defaultmenu JS -->
+    
+
+    <!-- Internal Landing JS -->
+    
+
+    <!-- Node Waves JS-->
+    <script src="/assets/libs/node-waves/waves.min.js"></script>
+
+    <!-- Date & Time Picker JS -->
+    <script src="/assets/libs/flatpickr/flatpickr.min.js"></script>
+    <script src="/assets/js/date&time_pickers.js"></script>
+
+    <!-- Custom JS -->
+    <script src="/assets/js/custom.js"></script>
+    
+    <script>
+        (function(){
+            const rangeEl = document.getElementById('range');
+            const startEl = document.getElementById('start-date');
+            const endEl = document.getElementById('end-date');
+            const pad = n => n.toString().padStart(2,'0');
+            const fmt = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+            const today = new Date();
+            function applyRange(val){
+                let start=null,end=null;
+                if(val==='all'){ start=''; end=''; }
+                else if(val==='last_ten_year'){ end=today; start=new Date(today.getFullYear()-10, today.getMonth(), today.getDate()); }
+                else if(val==='last_five_year'){ end=today; start=new Date(today.getFullYear()-5, today.getMonth(), today.getDate()); }
+                else if(val==='last_one_year'){ end=today; start=new Date(today.getFullYear()-1, today.getMonth(), today.getDate()); }
+                else if(val==='last_one_month'){ end=today; start=new Date(today.getFullYear(), today.getMonth()-1, today.getDate()); }
+                else if(val==='custom'){ return; }
+                if(start!==null){ startEl.value = start? fmt(start): ''; }
+                if(end!==null){ endEl.value = end? fmt(end): ''; }
+            }
+            if(rangeEl){
+                rangeEl.addEventListener('change', e=>applyRange(e.target.value));
+            }
+            // Infer selected range on load if possible
+            function inferRange(){
+                if(!startEl.value || !endEl.value) return;
+                const s = new Date(startEl.value); const e = new Date(endEl.value);
+                const diffDays = Math.round((e - s)/(1000*60*60*24));
+                if(diffDays===0 && fmt(e)===fmt(today)){ rangeEl.value='one_day'; }
+            }
+            // When manual edit, revert to custom
+            const markCustom = ()=>{ if(rangeEl && rangeEl.value!=='custom') rangeEl.value='custom'; };
+            startEl && startEl.addEventListener('input', markCustom);
+            endEl && endEl.addEventListener('input', markCustom);
+            inferRange();
+        })();
+    </script>
+
+</body>
+
+</html>
