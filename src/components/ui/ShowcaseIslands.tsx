@@ -23,17 +23,17 @@ export default function ShowcaseIslands({
 }) {
   const [range, setRange] = useState<Range>('1y');
   return (
-    <div className="space-y-6">
-      <div className="space-y-2">
-        <p className="text-sm text-fg-muted">SegmentedControl (сумтай товчоор шилжинэ)</p>
+    <div className="grid grid-cols-1 gap-3">
+      <div className="space-y-2 rounded-2xl border border-border px-4 py-3">
+        <p className="lbl">SegmentedControl (сумтай товчоор шилжинэ)</p>
         <SegmentedControl label="Хугацаа" options={ranges} value={range} onChange={setRange} />
         <p className="text-xs text-fg-muted">
           Сонгосон: <span className="num text-fg">{range}</span>
         </p>
       </div>
 
-      <div className="space-y-2">
-        <p className="text-sm text-fg-muted">Tooltip</p>
+      <div className="space-y-2 rounded-2xl border border-border px-4 py-3">
+        <p className="lbl">Tooltip</p>
         <p className="flex items-center gap-2 text-sm">
           P/E <span className="num font-semibold">8.4</span>
           <InfoTip
@@ -49,15 +49,18 @@ export default function ShowcaseIslands({
             }
           />
           <Tooltip content="Энгийн текстэн tooltip">
-            <button type="button" className="rounded-md border border-border px-2 py-0.5 text-xs">
+            <button
+              type="button"
+              className="bg-surface-solid rounded-full border border-border px-3 py-1 text-xs font-semibold"
+            >
               Hover / Focus
             </button>
           </Tooltip>
         </p>
       </div>
 
-      <div className="space-y-2">
-        <p className="text-sm text-fg-muted">DataFreshness</p>
+      <div className="space-y-2 rounded-2xl border border-border px-4 py-3">
+        <p className="lbl">DataFreshness</p>
         <div className="flex flex-col gap-1">
           <DataFreshness asOf={freshAsOf} />
           <DataFreshness asOf={staleAsOf} />
@@ -65,8 +68,8 @@ export default function ShowcaseIslands({
         </div>
       </div>
 
-      <div className="space-y-2">
-        <p className="text-sm text-fg-muted">Tabs (← → Home End)</p>
+      <div className="space-y-2 rounded-2xl border border-border px-4 py-3">
+        <p className="lbl">Tabs (← → Home End)</p>
         <Tabs
           label="Жишээ табууд"
           items={[

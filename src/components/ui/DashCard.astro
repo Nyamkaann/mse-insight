@@ -22,8 +22,12 @@ const headingId = id ? `${id}-title` : undefined;
     <h2 id={headingId} class="text-lg font-bold">
       {title}
     </h2>
-    {meta && <span class="lbl">{meta}</span>}
-    <slot name="actions" />
+    {(meta || Astro.slots.has('actions')) && (
+      <div class="flex items-center gap-3">
+        {meta && <span class="lbl">{meta}</span>}
+        <slot name="actions" />
+      </div>
+    )}
   </div>
   <div class="min-w-0 flex-1">
     <slot />
