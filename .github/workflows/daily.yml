@@ -1,0 +1,22 @@
+name: daily
+
+on:
+  schedule:
+    - cron: '30 5 * * 1-5' # 13:30 ULAT (арилжаа хаагдсаны дараа)
+    - cron: '0 20 * * *' # 04:00 ULAT (шөнийн шинэчлэл)
+  workflow_dispatch:
+
+concurrency:
+  group: data-daily
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  scrape:
+    uses: ./.github/workflows/_scrape.yml
+    with:
+      job: daily
+      timeout: 30

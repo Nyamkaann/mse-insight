@@ -1,0 +1,21 @@
+name: monthly
+
+on:
+  schedule:
+    - cron: '0 2 3 * *' # Сар бүрийн 3-нд 10:00 ULAT
+  workflow_dispatch:
+
+concurrency:
+  group: data-monthly
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  scrape:
+    uses: ./.github/workflows/_scrape.yml
+    with:
+      job: monthly
+      timeout: 5

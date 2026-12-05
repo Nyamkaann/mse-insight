@@ -1,0 +1,21 @@
+name: weekly
+
+on:
+  schedule:
+    - cron: '0 1 * * 1' # Даваа 09:00 ULAT
+  workflow_dispatch:
+
+concurrency:
+  group: data-weekly
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  scrape:
+    uses: ./.github/workflows/_scrape.yml
+    with:
+      job: weekly
+      timeout: 10

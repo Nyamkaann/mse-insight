@@ -1,0 +1,23 @@
+name: intraday
+
+# ⚠️ Зөвшөөрөгдсөн intraday ханшийн эх сурвалж олдох хүртэл schedule-ийг идэвхгүй байлгана
+# (docs/assumptions.md A10). Эх сурвалж нэмсний дараа доорх мөрүүдийг идэвхжүүлнэ:
+#  schedule:
+#    - cron: '*/5 1-5 * * 1-5' # 09:00–13:55 ULAT, script нь 09:40–13:10 болон баярын өдрийг шалгана
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: data-intraday
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  scrape:
+    uses: ./.github/workflows/_scrape.yml
+    with:
+      job: intraday
+      timeout: 5
