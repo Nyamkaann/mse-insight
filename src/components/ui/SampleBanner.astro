@@ -1,5 +1,8 @@
 ---
-/** Жишээ өгөгдөл ашигласан хуудсанд заавал харуулна */
+/**
+ * Жишээ өгөгдөл ашигласан хуудсанд харуулна. Нэг мөр, дэлгэрэнгүйг нээж харна,
+ * зочин × дарж хаавал browser санана (localStorage, алдаа гарвал үргэлж харагдана).
+ */
 interface Props {
   what?: string;
 }
@@ -8,14 +11,55 @@ const { what = 'Хувьцааны ханш, санхүүгийн тайлан, 
 
 <div
   role="note"
-  class="flex items-start gap-3 rounded-2xl border border-transparent bg-warn-soft px-4 py-3 text-sm text-warn"
+  data-sample-banner
+  class="flex items-start gap-2 rounded-full bg-warn-soft has-[details[open]]:rounded-2xl py-1.5 pr-1.5 pl-4 text-sm text-warn"
 >
-  <span aria-hidden="true" class="mt-0.5 text-base leading-none">
-    ⚠
-  </span>
-  <p>
-    <strong class="font-semibold">Жишээ өгөгдөл.</strong> {what} бодит биш, зөвхөн дизайн болон
-    тооцооллыг шалгах зорилготой. Макро үзүүлэлт, ногдол ашгийн мэдэгдэл, үнэт цаасны жагсаалт бодит
-    эх сурвалжаас ирдэг.
-  </p>
+  <details class="group min-w-0 flex-1 py-0.5">
+    <summary class="flex cursor-pointer list-none items-center gap-2 font-semibold">
+      <span aria-hidden="true">⚠</span>
+      <span class="truncate">Жишээ өгөгдөл: {what.toLowerCase()} бодит биш</span>
+      <span class="shrink-0 text-xs font-medium underline underline-offset-2 group-open:hidden">
+        Дэлгэрэнгүй
+      </span>
+    </summary>
+    <p class="mt-1.5 pb-1 leading-relaxed">
+      Зөвхөн дизайн болон тооцооллыг шалгах зорилготой. Макро үзүүлэлт, ногдол ашгийн мэдэгдэл, үнэт
+      цаасны жагсаалт бодит эх сурвалжаас ирдэг. Шалтгааныг{' '}
+      <a class="underline" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/about`}>
+        Тухай
+      </a>{' '}
+      хуудаснаас харна уу.
+    </p>
+  </details>
+  <button
+    type="button"
+    data-sample-close
+    aria-label="Жишээ өгөгдлийн анхааруулгыг хаах"
+    class="grid size-7 shrink-0 place-items-center rounded-full text-base leading-none hover:bg-warn/15"
+  >
+    ×
+  </button>
 </div>
+
+<script is:inline data-astro-rerun>
+  (() => {
+    const KEY = 'mse-sample-banner-dismissed';
+    let dismissed = false;
+    try {
+      dismissed = localStorage.getItem(KEY) === '1';
+    } catch {
+      // storage хаалттай бол баннер үргэлж харагдана
+    }
+    document.querySelectorAll('[data-sample-banner]').forEach((el) => {
+      if (dismissed) el.remove();
+      el.querySelector('[data-sample-close]')?.addEventListener('click', () => {
+        try {
+          localStorage.setItem(KEY, '1');
+        } catch {
+          // хадгалж чадахгүй бол зөвхөн энэ хуудсанд хаагдана
+        }
+        el.remove();
+      });
+    });
+  })();
+</script>
