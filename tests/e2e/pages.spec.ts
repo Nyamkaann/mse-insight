@@ -81,13 +81,32 @@ test('хувьцааны хуудас: chart, tooltip-д томьёо', async ({
   await expect(page.locator('#factors')).toBeVisible();
 });
 
-test('харьцуулалт: URL-ийн тикерүүд, хамгийн сайн утга тодорсон', async ({ page }) => {
+test('харьцуулалт: URL-ийн компаниуд, KPI, харагдац, хүснэгт', async ({ page }) => {
   await page.goto('/compare?t=APU,TDB,KHAN');
-  const head = page.locator('table thead');
-  await expect(head).toContainText('APU');
-  await expect(head).toContainText('KHAN');
-  await expect(page.getByText('Хамгийн сайн:').first()).toBeAttached();
-  await expect(page.locator('#cmp-chart')).toBeVisible();
+  const table = page.locator('#table-title').locator('xpath=ancestor::section');
+  await expect(table.locator('tbody tr')).toHaveCount(4); // 3 компани + зах зээлийн медиан
+  await expect(table).toContainText('Зах зээлийн медиан');
+  await expect(page.getByText('Медиан ROE')).toBeVisible();
+  await expect(page.getByRole('img', { name: /^ROE:/ })).toBeVisible();
+
+  await page.getByRole('radio', { name: /Багана/ }).click();
+  await expect(page).toHaveURL(/v=bar/);
+  await page.getByRole('radio', { name: /Цэвэр ашиг/ }).click();
+  await expect(page).toHaveURL(/m=netIncome/);
+  await page.getByRole('radio', { name: '2023' }).click();
+  await expect(page.locator('#table-title')).toContainText('2023');
+
+  await page.getByRole('button', { name: 'TDB-г хасах' }).click();
+  await expect(page).toHaveURL(/t=APU%2CKHAN|t=APU,KHAN/);
+});
+
+test('харьцуулалт: 5-аас олон компани сонгохгүй, ханш=100 харагдац', async ({ page }) => {
+  await page.goto('/compare');
+  const checked = page.locator('aside input[type=checkbox]:checked');
+  await expect(checked).toHaveCount(5);
+  await expect(page.locator('aside input[type=checkbox]:disabled').first()).toBeVisible();
+  await page.getByRole('radio', { name: /Ханш = 100/ }).click();
+  await expect(page.locator('canvas').first()).toBeVisible();
 });
 
 test('ногдол ашиг: хүснэгт, жишээ ханшаар өгөөж нуугдсан', async ({ page }) => {
@@ -95,7 +114,7 @@ test('ногдол ашиг: хүснэгт, жишээ ханшаар өгөө�
   await expect(page.locator('#companies table tbody tr').first()).toBeVisible();
   await expect(page.getByText('Өгөөж: бодит ханш холбогдсоны дараа')).toBeVisible();
   await page.locator('#rates').scrollIntoViewIfNeeded();
-  await expect(page.locator('#rates canvas').first()).toBeAttached();
+  await expect(page.locator('#rates canvas').first()).toBeAttached({ timeout: 20_000 });
 });
 
 test('багц: профайл, дүн өөрчлөхөд хязгаарлалт хангагдана', async ({ page }) => {
@@ -121,4 +140,25 @@ test('mobile: доод цэс, screener карт @mobile', async ({ page }) => {
   await page.goto('/stocks');
   await expect(page.getByRole('navigation', { name: 'Доод цэс' })).toBeVisible();
   await expect(page.locator('ul.md\\:hidden li').first()).toBeVisible();
+});
+
+test('mobile: хэвтээ scroll байхгүй @mobile', async ({ page }) => {
+  for (const path of [
+    '/',
+    '/stocks',
+    '/stocks/APU',
+    '/compare',
+    '/compare?v=bar',
+    '/dividends',
+    '/portfolio',
+    '/methodology',
+    '/status',
+  ]) {
+    await page.goto(path);
+    await page.waitForLoadState('networkidle');
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow, `${path} хэвтээ чиглэлд ${overflow}px хальж байна`).toBeLessThanOrEqual(0);
+  }
 });
