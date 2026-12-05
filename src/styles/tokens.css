@@ -54,6 +54,12 @@
   --warn-soft: rgb(217 130 43 / 0.14);
   --focus: #1565c8;
   --skeleton: rgb(11 37 80 / 0.07);
+  /* Харьцуулалтын цуваа (цагаан дээр ≥3:1) */
+  --series-1: #1565c8;
+  --series-2: #0b2550;
+  --series-3: #3f86d6;
+  --series-4: #0f8a7a;
+  --series-5: #b86a14;
 
   --blur: 20px;
   --blur-overlay: 28px;
@@ -96,6 +102,11 @@
   --warn-soft: rgb(251 191 36 / 0.14);
   --focus: #9cc3f2;
   --skeleton: rgb(255 255 255 / 0.1);
+  --series-1: #8dbdf3;
+  --series-2: #e8eef7;
+  --series-3: #4f8ee0;
+  --series-4: #3fc1ad;
+  --series-5: #f0a95e;
 
   --blur: 24px;
   --blur-overlay: 32px;

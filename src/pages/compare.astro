@@ -2,26 +2,103 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SampleBanner from '@/components/ui/SampleBanner.astro';
 import EmptyState from '@/components/ui/EmptyState.astro';
-import CompareView from '@/components/compare/CompareView';
-import { loadMetrics } from '@/lib/data/load';
+import Badge from '@/components/ui/Badge.astro';
+import CompareDashboard from '@/components/compare/CompareDashboard';
+import { loadDividends, loadFinancials, loadMetrics, loadPrices } from '@/lib/data/load';
+import { buildCompareDataset } from '@/lib/compare-data';
+import { formatDateTimeULAT } from '@/lib/time';
+import { url } from '@/lib/url';
 
 const metrics = loadMetrics();
+const data = metrics
+  ? buildCompareDataset({
+      rows: metrics.rows,
+      prices: loadPrices,
+      financials: loadFinancials,
+      asOf: metrics.asOf,
+    })
+  : null;
+const dividends = loadDividends();
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+const sources = [
+  {
+    name: 'Ханш (хаалт, OHLCV)',
+    what: 'Үнэлгээ, P/E, P/B, өгөөж',
+    status: metrics?.sample ? 'Жишээ' : 'Автомат',
+    sample: !!metrics?.sample,
+    last: metrics?.asOf ?? '—',
+  },
+  {
+    name: 'Санхүүгийн тайлан',
+    what: 'Ашиг, ROE, маржин, өр',
+    status: metrics?.sample ? 'Жишээ' : 'Автомат',
+    sample: !!metrics?.sample,
+    last: metrics?.asOf ?? '—',
+  },
+  {
+    name: 'Ногдол ашгийн мэдэгдэл · mse.mn',
+    what: 'Ногдол ашгийн түүх',
+    status: 'Автомат',
+    sample: false,
+    last: dividends ? formatDateTimeULAT(dividends.fetchedAt) : '—',
+  },
+];
 ---
 
-<BaseLayout title="Харьцуулалт" description="2–5 хувьцааг зэрэгцүүлж харьцуулах.">
-  <div class="space-y-5">
-    <header>
-      <h1 class="text-2xl font-semibold tracking-tight sm:text-3xl">Харьцуулалт</h1>
-      <p class="mt-1 text-fg-muted">
-        2–5 хувьцааг зэрэгцүүлнэ. Хамгийн сайн утга тодорно. Линкээр хуваалцаж болно.
-      </p>
-    </header>
+<BaseLayout
+  title="Харьцуулалт"
+  description="2–5 хувьцааг олон жилийн үзүүлэлтээр зэрэгцүүлж харьцуулах."
+>
+  <div class="space-y-6">
     {metrics?.sample && <SampleBanner />}
-    {metrics?.rows.length ? (
-      <CompareView client:load rows={metrics.rows} basePath={basePath} />
+    {data && data.companies.length ? (
+      <CompareDashboard client:load data={data} basePath={basePath} />
     ) : (
       <EmptyState title="Харьцуулах өгөгдөл алга" />
     )}
+    <section class="glass rounded-3xl p-5" aria-labelledby="sources-title">
+      <div class="mb-3 flex items-center justify-between gap-2">
+        <h2 id="sources-title" class="text-lg font-bold">
+          Өгөгдлийн эх сурвалж
+        </h2>
+        <a href={url('/status')} class="text-sm font-semibold text-accent hover:underline">
+          Төлөв харах →
+        </a>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-border text-xs text-fg-muted">
+              <th scope="col" class="py-2 text-left font-semibold">
+                Эх сурвалж
+              </th>
+              <th scope="col" class="py-2 text-left font-semibold">
+                Төлөв
+              </th>
+              <th scope="col" class="py-2 text-left font-semibold">
+                Юунд ашиглана
+              </th>
+              <th scope="col" class="py-2 text-right font-semibold">
+                Сүүлд
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {sources.map((x) => (
+              <tr class="border-b border-border last:border-0">
+                <th scope="row" class="py-2 text-left font-medium">
+                  {x.name}
+                </th>
+                <td class="py-2">
+                  <Badge tone={x.sample ? 'warn' : 'up'}>{x.status}</Badge>
+                </td>
+                <td class="py-2 text-fg-muted">{x.what}</td>
+                <td class="num py-2 text-right text-fg-muted">{x.last}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
   </div>
 </BaseLayout>
