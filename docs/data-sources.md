@@ -56,6 +56,24 @@
 
 ---
 
+## 1b. open.mse.mn (MSE Open System)
+
+> Хэрэглэгчийн санал болгосноор 2026-12-05-нд судалсан.
+
+- `robots.txt`: `User-agent: * / Disallow:` (бүгдийг зөвшөөрсөн). Laravel маягийн server-rendered HTML + Bootstrap.
+- **Гэхдээ** `/securities/` замд MSE өөрөө **anti-scraping хамгаалалт** суулгасан (`/assets/js/botblock.js`, `window.MSE_BOTBLOCK = {"enabled":true,"prefixes":["/securities/"]}`). Тайлбар нь *"Anti-scraping client"*. Энэ нь:
+  1. headless browser (`navigator.webdriver`, Puppeteer, Playwright)-ийг илрүүлбэл `/error?reason=automated-access` руу чиглүүлдэг,
+  2. `/securities/*` доорх өгөгдлийн fetch бүрт `POST /api/auth/session-token`-оос авсан `X-Session-Token` шаарддаг (403 `SESSION_REQUIRED`).
+- ➡️ Эзэмшигч автомат хандалтыг **илт хориглосон** тул энэ хамгаалалтыг тойрох (token-ийг програмаар авах, headless шинжийг нуух) scraper **бичихгүй**. Хамгаалагдсан өгөгдөл: арилжаа/ханшийн chart (`stock-chart.js`, amCharts), санхүүгийн тайлан (`/securities/{id}/financials/filter`), хувьцаа эзэмшигчид, ТУЗ (`/securities/{id}/tab/*`).
+
+| Хуудас | Хамгаалалт | Агуулга | Ашиглах эсэх |
+|---|---|---|---|
+| `/` (хайлтын хуудас) | Prefix-д ороогүй | 278 үнэт цаасны `<select>` (дотоод id → `UYN - Монгол савхи ХК`), 24 мэдээллийн ангилал | ✅ Master жагсаалт, alias |
+| `/?security={id}&category={c}&range=…&startdate=&enddate=` | Prefix-д ороогүй | Мэдээллийн жагсаалт: үнэт цаас, төрөл, **нийтлэгдсэн огноо** (жишээ: АПУ, "Санхүү тайлан", 2026-07-28 / 2026-02-28 / 2025-07-21…). Ангилал 9 = Санхүү тайлан, 14 = Ногдол ашиг | ✅ Тайлан, ногдол ашиг **хэзээ нийтлэгдсэн** (look-ahead bias-д хэрэгтэй). Агуулга нь `/securities/` руу холбогддог |
+| `/securities` (жагсаалт), `/securities/{id}` | ⚠️ Prefix дотор | Ангилал (I/II/III, хасагдсан), компанийн хаяг, захирал, мэдээний жагсаалт | ❌ Эзэмшигчийн хүсэл зоригийг хүндэтгэж ашиглахгүй (Q1) |
+
+Иймд open.mse.mn нь **ханш, санхүүгийн тайлангийн blocker-ийг шийдэхгүй**. Харин MSE-д хандах албан хүсэлтэд "open.mse.mn-ийн өгөгдлийг API/CSV хэлбэрээр авах" гэдгийг тодорхой оруулах үндэслэл болно.
+
 ## 2. mongolbank.mn ✅
 
 `robots.txt`: `User-agent: * / Allow: /`. Хуудсууд нь Vue template (`${ … }`), өгөгдөл нь `bom.http(1, "/<lang>/<page>/data", "post", params)`-аар ирдэг. **Параметрүүд query string-ээр** дамждаг (axios `params`).
