@@ -1,0 +1,8 @@
+dist
+.astro
+coverage
+node_modules
+pnpm-lock.yaml
+data
+public/data
+tests/fixtures
