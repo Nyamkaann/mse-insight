@@ -1,90 +1,102 @@
 /*
- * MSE Insight design tokens.
- * Dark бол үндсэн горим. <html data-theme="light|dark">.
- * Contrast-ийг (WCAG AA) шилний ард байгаа хамгийн цайвар gradient цэг дээр тооцоолсон.
+ * MSE Insight design tokens: Tavan Bogd Capital brand palette.
+ * Brand: #1F78D9 → #0A4C9E (logo gradient), primary #1565C8, deep #0B3F8C, navy #0B2550.
+ * <html data-theme="light|dark">. Хэрэглэгч сонгоогүй бол prefers-color-scheme-ийг дагана.
+ * Contrast (WCAG AA)-ийг шилний ард байгаа хамгийн цайвар mesh цэг болон *-soft дэвсгэр дээр тооцоолсон.
  */
 
+:root {
+  --brand-300: #9cc3f2;
+  --brand-400: #5b9be6;
+  --brand-500: #1f78d9;
+  --brand-600: #1565c8;
+  --brand-700: #0b3f8c;
+  --brand-800: #0a4c9e;
+  --brand-900: #0b2550;
+  --brand-gradient: linear-gradient(180deg, var(--brand-500), var(--brand-800));
+}
+
 :root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f2f6fb;
+  --bg-mesh-1: rgb(31 120 217 / 0.14);
+  --bg-mesh-2: rgb(91 155 230 / 0.12);
+  --bg-mesh-3: rgb(156 195 242 / 0.22);
+  --noise-opacity: 0.02;
+
+  --fg: #0b2550; /* 14:1 */
+  --fg-muted: #52657d; /* 5.5:1 */
+  --fg-subtle: #6b7c93; /* зөвхөн ≥18px / чимэглэл */
+
+  --surface: rgb(255 255 255 / 0.72);
+  --surface-hover: rgb(255 255 255 / 0.88);
+  --surface-strong: rgb(234 241 250 / 0.9);
+  --overlay: rgb(255 255 255 / 0.9);
+  --surface-solid: #ffffff;
+  --overlay-solid: #ffffff;
+  --border: rgb(11 37 80 / 0.08);
+  --border-strong: rgb(11 37 80 / 0.16);
+  --highlight: inset 0 1px 0 rgb(255 255 255 / 0.8);
+  --shadow: 0 1px 2px rgb(11 37 80 / 0.04), 0 10px 30px rgb(11 37 80 / 0.06);
+  --shadow-lg: 0 2px 4px rgb(11 37 80 / 0.05), 0 16px 40px rgb(11 37 80 / 0.1);
+
+  --accent: #1565c8; /* 5.2:1, soft дээр 4.6:1 */
+  --accent-strong: #0b3f8c;
+  --accent-fg: #ffffff;
+  --accent-soft: rgb(21 101 200 / 0.1);
+  --up: #046c4e;
+  --up-soft: rgb(4 108 78 / 0.1);
+  --down: #be123c;
+  --down-soft: rgb(190 18 60 / 0.08);
+  --warn: #8a4b0f;
+  --warn-soft: rgb(217 130 43 / 0.14);
+  --focus: #1565c8;
+  --skeleton: rgb(11 37 80 / 0.07);
+
+  --blur: 20px;
+  --blur-overlay: 28px;
+}
+
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  /* Base */
-  --bg: #070b14;
-  --bg-mesh-1: rgb(79 70 229 / 0.22); /* indigo */
-  --bg-mesh-2: rgb(20 184 166 / 0.16); /* teal */
-  --bg-mesh-3: rgb(139 92 246 / 0.14); /* violet */
+  --bg: #06101f;
+  --bg-mesh-1: rgb(21 101 200 / 0.2);
+  --bg-mesh-2: rgb(10 76 158 / 0.22);
+  --bg-mesh-3: rgb(31 120 217 / 0.12);
   --noise-opacity: 0.035;
 
-  /* Text: fg-muted ≥ 4.5:1 on surface */
   --fg: #e8eef7;
   --fg-muted: #a3b1c6;
-  --fg-subtle: #7d8ba1; /* зөвхөн ≥18px эсвэл чимэглэлийн текст */
+  --fg-subtle: #7d8ba1;
 
-  /* Glass layers: base → surface → overlay */
   --surface: rgb(255 255 255 / 0.06);
   --surface-hover: rgb(255 255 255 / 0.09);
   --surface-strong: rgb(255 255 255 / 0.1);
-  --overlay: rgb(15 20 33 / 0.78);
-  --surface-solid: #111827; /* fallback: backdrop-filter / reduced-transparency */
-  --overlay-solid: #161e2e;
+  --overlay: rgb(9 20 40 / 0.82);
+  --surface-solid: #0e1b30;
+  --overlay-solid: #12223b;
   --border: rgb(255 255 255 / 0.1);
   --border-strong: rgb(255 255 255 / 0.18);
   --highlight: inset 0 1px 0 rgb(255 255 255 / 0.08);
   --shadow: 0 8px 32px rgb(0 0 0 / 0.35);
   --shadow-lg: 0 16px 48px rgb(0 0 0 / 0.5);
 
-  /* Semantic */
-  --accent: #2dd4bf; /* teal-400 */
-  --accent-fg: #042f2e;
-  --accent-soft: rgb(45 212 191 / 0.14);
-  --up: #34d399; /* emerald-400 */
+  --accent: #8dbdf3; /* 7:1, soft дээр 5.2:1 */
+  --accent-strong: #9cc3f2;
+  --accent-fg: #06101f;
+  --accent-soft: rgb(141 189 243 / 0.14);
+  --up: #34d399;
   --up-soft: rgb(52 211 153 / 0.14);
-  --down: #fd8a9b; /* rose-400+ (AA on down-soft) */
+  --down: #fd8a9b;
   --down-soft: rgb(253 138 155 / 0.14);
   --warn: #fbbf24;
   --warn-soft: rgb(251 191 36 / 0.14);
-  --focus: #5eead4;
-
+  --focus: #9cc3f2;
   --skeleton: rgb(255 255 255 / 0.1);
 
   --blur: 24px;
   --blur-overlay: 32px;
-}
-
-:root[data-theme='light'] {
-  color-scheme: light;
-
-  --bg: #eef2f8;
-  --bg-mesh-1: rgb(99 102 241 / 0.18);
-  --bg-mesh-2: rgb(45 212 191 / 0.16);
-  --bg-mesh-3: rgb(167 139 250 / 0.14);
-  --noise-opacity: 0.025;
-
-  --fg: #0b1220;
-  --fg-muted: #44526a;
-  --fg-subtle: #64748b;
-
-  --surface: rgb(255 255 255 / 0.6);
-  --surface-hover: rgb(255 255 255 / 0.75);
-  --surface-strong: rgb(255 255 255 / 0.8);
-  --overlay: rgb(255 255 255 / 0.85);
-  --surface-solid: #ffffff;
-  --overlay-solid: #ffffff;
-  --border: rgb(15 23 42 / 0.1);
-  --border-strong: rgb(15 23 42 / 0.18);
-  --highlight: inset 0 1px 0 rgb(255 255 255 / 0.7);
-  --shadow: 0 8px 32px rgb(15 23 42 / 0.08);
-  --shadow-lg: 0 16px 48px rgb(15 23 42 / 0.14);
-
-  --accent: #0e6b64; /* teal-700+ (AA on accent-soft) */
-  --accent-fg: #ffffff;
-  --accent-soft: rgb(15 118 110 / 0.1);
-  --up: #046c4e; /* emerald-700 (AA on up-soft) */
-  --up-soft: rgb(4 120 87 / 0.1);
-  --down: #be123c; /* rose-700 */
-  --down-soft: rgb(190 18 60 / 0.08);
-  --warn: #92400e; /* amber-800 */
-  --warn-soft: rgb(180 83 9 / 0.1);
-  --focus: #0d9488;
-  --skeleton: rgb(15 23 42 / 0.08);
 }

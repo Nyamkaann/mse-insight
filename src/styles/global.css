@@ -4,7 +4,7 @@
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 @theme inline {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 
   --color-bg: var(--bg);
@@ -18,6 +18,10 @@
   --color-border-strong: var(--border-strong);
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
+  --color-accent-strong: var(--accent-strong);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-900: var(--brand-900);
   --color-accent-soft: var(--accent-soft);
   --color-up: var(--up);
   --color-up-soft: var(--up-soft);
@@ -109,6 +113,19 @@
       var(--highlight),
       var(--shadow-lg),
       0 0 0 1px var(--accent-soft);
+  }
+
+  /* Ноорогийн жижиг uppercase label */
+  .lbl {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+
+  .brand-mark {
+    background: var(--brand-gradient);
   }
 
   .num {
