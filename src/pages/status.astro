@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import GlassPanel from '@/components/ui/GlassPanel.astro';
+import DashCard from '@/components/ui/DashCard.astro';
+import KpiCard from '@/components/ui/KpiCard.astro';
 import Badge from '@/components/ui/Badge.astro';
 import EmptyState from '@/components/ui/EmptyState.astro';
 import DataFreshness from '@/components/ui/DataFreshness';
@@ -16,7 +17,7 @@ import {
   loadSecurities,
   loadStatus,
 } from '@/lib/data/load';
-import { formatDateTimeULAT } from '@/lib/time';
+import { formatDateTimeULAT, formatDateULAT, formatTimeULAT } from '@/lib/time';
 
 const status = loadStatus();
 const JOB_INFO: Record<string, { label: string; schedule: string }> = {
@@ -57,17 +58,46 @@ const datasets = [
 ];
 const metrics = loadMetrics();
 const scores = loadScores();
+
+// ---- Хураангуй ----
+const inactive = Object.entries(JOB_INFO).filter(([id]) => !status?.jobs[id]);
+const okJobs = jobs.filter(([, j]) => j.ok).length;
+const allSources = jobs.flatMap(([, j]) => Object.values(j.sources));
+const okSources = allSources.filter((s) => s.ok).length;
+const changedSources = allSources.filter((s) => s.changed).length;
+const lastRun = jobs
+  .map(([, j]) => j.lastRun)
+  .sort()
+  .at(-1);
+const sampleSets = [...datasets.map((d) => d.file), metrics, scores].filter(
+  (f) => f?.sample,
+).length;
+const allOk = jobs.length > 0 && okJobs === jobs.length;
 ---
 
 <BaseLayout title="Төлөв" description="Өгөгдөл татах ажлуудын сүүлийн төлөв, алдаа.">
   <div class="space-y-6">
-    <header>
-      <h1 class="text-2xl font-semibold tracking-tight sm:text-3xl">Системийн төлөв</h1>
-      <p class="mt-1 text-fg-muted">
-        GitHub Actions-ийн ажил бүрийн сүүлийн ажиллагаа. Алдаа гарвал сайт хуучин өгөгдлөөрөө
-        ажилласаар байна.
-      </p>
+    <header class="flex flex-wrap items-center gap-3">
+      <h1 class="mr-1 text-3xl font-bold tracking-tight">Системийн төлөв</h1>
+      {jobs.length > 0 && (
+        <span
+          class:list={[
+            'inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold',
+            allOk ? 'bg-up-soft text-up' : 'bg-down-soft text-down',
+          ]}
+        >
+          <span
+            aria-hidden="true"
+            class:list={['size-2 rounded-full', allOk ? 'bg-up' : 'bg-down']}
+          ></span>
+          {allOk ? 'Бүх ажил хэвийн' : `${jobs.length - okJobs} ажил алдаатай`}
+        </span>
+      )}
+      <span class="glass-flat rounded-full px-4 py-1.5 text-sm font-bold">GitHub Actions</span>
     </header>
+    <p class="-mt-3 max-w-3xl text-sm text-fg-muted">
+      Ажил бүрийн сүүлийн ажиллагаа. Алдаа гарвал сайт хуучин өгөгдлөөрөө ажилласаар байна.
+    </p>
 
     {jobs.length === 0 ? (
       <EmptyState
@@ -75,58 +105,110 @@ const scores = loadScores();
         description="data/meta/status.json үүсээгүй байна."
       />
     ) : (
-      <div class="grid gap-4 lg:grid-cols-2">
-        {jobs.map(([id, job]) => (
-          <GlassPanel
-            id={`job-${id}`}
-            title={JOB_INFO[id]?.label ?? id}
-            subtitle={JOB_INFO[id]?.schedule}
-          >
-            <Badge slot="actions" tone={job.ok ? 'up' : 'down'} size="md">
-              {job.ok ? '✓ Хэвийн' : '✕ Алдаатай'}
-            </Badge>
-            <dl class="mb-3 grid grid-cols-2 gap-3 text-sm">
-              <div>
-                <dt class="text-xs text-fg-muted">Сүүлд ажилласан</dt>
-                <dd class="num">{formatDateTimeULAT(job.lastRun)}</dd>
-              </div>
-              <div>
-                <dt class="text-xs text-fg-muted">Сүүлд амжилттай</dt>
-                <dd class="num">{job.lastSuccess ? formatDateTimeULAT(job.lastSuccess) : '—'}</dd>
-              </div>
-            </dl>
-            <ul class="divide-y divide-border text-sm">
-              {Object.entries(job.sources).map(([name, s]) => (
-                <li class="py-2">
-                  <div class="flex items-center justify-between gap-3">
-                    <span class="flex items-center gap-2">
-                      <span
-                        aria-hidden="true"
-                        class:list={['size-2 rounded-full', s.ok ? 'bg-up' : 'bg-down']}
-                      />
-                      <span>{SOURCE_LABEL[name] ?? name}</span>
-                      <span class="sr-only">{s.ok ? 'амжилттай' : 'алдаатай'}</span>
-                    </span>
-                    <span class="num text-xs text-fg-muted">
-                      {s.records !== undefined && `${s.records} бичлэг · `}
-                      {s.changed ? 'шинэчлэгдсэн' : 'өөрчлөлтгүй'}
-                    </span>
-                  </div>
-                  {s.error && (
-                    <p class="mt-1 rounded-lg bg-down-soft px-2 py-1 font-mono text-xs break-all text-down">
-                      {s.error}
+      <>
+        <section aria-label="Хураангуй" class="grid grid-cols-2 gap-4 xl:grid-cols-4">
+          <KpiCard
+            label="Ажил"
+            value={`${okJobs}/${jobs.length}`}
+            note={inactive.length ? `хэвийн · ${inactive.length} ажиллаагүй` : 'хэвийн'}
+          />
+          <KpiCard
+            label="Эх сурвалж"
+            value={`${okSources}/${allSources.length}`}
+            note={`амжилттай · ${changedSources} шинэчлэгдсэн`}
+          />
+          <KpiCard
+            label="Сүүлд ажилласан"
+            value={lastRun ? formatTimeULAT(lastRun) : '—'}
+            note={lastRun ? `${formatDateULAT(lastRun)} · ULAT` : undefined}
+          />
+          <KpiCard
+            label="Жишээ өгөгдөл"
+            value={String(sampleSets)}
+            note="багц бодит эх сурвалж хүлээж байна"
+          />
+        </section>
+
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {jobs.map(([id, job]) => (
+            <DashCard id={`job-${id}`} title={JOB_INFO[id]?.label ?? id}>
+              <Badge slot="actions" tone={job.ok ? 'up' : 'down'} size="md">
+                {job.ok ? '✓ Хэвийн' : '✕ Алдаатай'}
+              </Badge>
+              <dl class="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div class="rounded-2xl bg-surface-strong px-4 py-3">
+                  <dt class="lbl">Хуваарь</dt>
+                  <dd class="mt-1 text-sm font-semibold">{JOB_INFO[id]?.schedule ?? '—'}</dd>
+                </div>
+                <div class="rounded-2xl bg-surface-strong px-4 py-3">
+                  <dt class="lbl">Сүүлд ажилласан</dt>
+                  <dd class="num mt-1 text-sm font-semibold">{formatDateTimeULAT(job.lastRun)}</dd>
+                </div>
+                <div class="rounded-2xl bg-surface-strong px-4 py-3">
+                  <dt class="lbl">Сүүлд амжилттай</dt>
+                  <dd class="num mt-1 text-sm font-semibold">
+                    {job.lastSuccess ? formatDateTimeULAT(job.lastSuccess) : '—'}
+                  </dd>
+                </div>
+              </dl>
+              <ul class="space-y-2 text-sm">
+                {Object.entries(job.sources).map(([name, s]) => (
+                  <li class="rounded-2xl border border-border px-4 py-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                      <span class="flex min-w-0 items-center gap-2 font-semibold">
+                        <span
+                          aria-hidden="true"
+                          class:list={['size-2 shrink-0 rounded-full', s.ok ? 'bg-up' : 'bg-down']}
+                        />
+                        <span>{SOURCE_LABEL[name] ?? name}</span>
+                        <span class="sr-only">{s.ok ? 'амжилттай' : 'алдаатай'}</span>
+                      </span>
+                      <span class="flex items-center gap-2 text-xs">
+                        {s.records !== undefined && (
+                          <span class="num text-fg-muted">{s.records} бичлэг</span>
+                        )}
+                        <Badge tone={s.changed ? 'accent' : 'neutral'}>
+                          {s.changed ? 'шинэчлэгдсэн' : 'өөрчлөлтгүй'}
+                        </Badge>
+                      </span>
+                    </div>
+                    {s.error && (
+                      <p class="mt-2 rounded-xl bg-down-soft px-3 py-1.5 font-mono text-xs break-all text-down">
+                        {s.error}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </DashCard>
+          ))}
+          {inactive.length > 0 && (
+            <DashCard id="jobs-inactive" title="Ажиллаагүй ажлууд">
+              <Badge slot="actions" tone="neutral" size="md">
+                {inactive.length}
+              </Badge>
+              <ul class="space-y-2 text-sm">
+                {inactive.map(([id, info]) => (
+                  <li id={`job-${id}`} class="rounded-2xl bg-surface-strong px-4 py-3">
+                    <p class="flex items-center gap-2 font-bold">
+                      <span aria-hidden="true" class="size-2 rounded-full bg-border-strong"></span>
+                      {info.label}
                     </p>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </GlassPanel>
-        ))}
-      </div>
+                    <p class="mt-1 text-fg-muted">{info.schedule}</p>
+                  </li>
+                ))}
+              </ul>
+              <Fragment slot="footer">
+                Workflow бий ч хуваарь нь идэвхгүй, эсвэл хараахан нэг ч удаа ажиллаагүй.
+              </Fragment>
+            </DashCard>
+          )}
+        </div>
+      </>
     )}
 
-    <GlassPanel id="datasets" title="Өгөгдлийн багцууд">
-      <div class="overflow-x-auto">
+    <DashCard id="datasets" title="Өгөгдлийн багцууд" meta={`${datasets.length + 2} файл`}>
+      <div class="relative overflow-x-auto">
         <table class="w-full text-sm">
           <thead>
             <tr class="border-b border-border text-xs text-fg-muted">
@@ -147,10 +229,10 @@ const scores = loadScores();
           <tbody>
             {datasets.map((d) => (
               <tr class="border-b border-border last:border-0">
-                <th scope="row" class="py-2 text-left font-medium">
+                <th scope="row" class="py-3 text-left font-bold whitespace-nowrap">
                   {d.name} {d.file?.sample && <Badge tone="warn">жишээ</Badge>}
                 </th>
-                <td class="py-2 text-fg-muted">
+                <td class="py-3 text-fg-muted">
                   {d.file ? (
                     <a class="hover:underline" href={d.file.sourceUrl} rel="noopener">
                       {d.file.source}
@@ -159,8 +241,8 @@ const scores = loadScores();
                     '—'
                   )}
                 </td>
-                <td class="num py-2 text-right">{d.count ?? '—'}</td>
-                <td class="py-2 text-right">
+                <td class="num py-3 text-right font-semibold">{d.count ?? '—'}</td>
+                <td class="py-3 text-right whitespace-nowrap">
                   {d.file ? (
                     <DataFreshness
                       client:visible
@@ -175,32 +257,32 @@ const scores = loadScores();
               </tr>
             ))}
             <tr class="border-b border-border">
-              <th scope="row" class="py-2 text-left font-medium">
+              <th scope="row" class="py-3 text-left font-bold whitespace-nowrap">
                 Тооцоолсон үзүүлэлт {metrics?.sample && <Badge tone="warn">жишээ</Badge>}
               </th>
-              <td class="py-2 text-fg-muted">compute-metrics</td>
-              <td class="num py-2 text-right">{metrics?.rows.length ?? '—'}</td>
-              <td class="num py-2 text-right text-xs text-fg-muted">
+              <td class="py-3 text-fg-muted">compute-metrics</td>
+              <td class="num py-3 text-right font-semibold">{metrics?.rows.length ?? '—'}</td>
+              <td class="num py-3 text-right text-xs whitespace-nowrap text-fg-muted">
                 {metrics ? formatDateTimeULAT(metrics.generatedAt) : '—'}
               </td>
             </tr>
             <tr>
-              <th scope="row" class="py-2 text-left font-medium">
+              <th scope="row" class="py-3 text-left font-bold whitespace-nowrap">
                 Factor оноо {scores?.sample && <Badge tone="warn">жишээ</Badge>}
               </th>
-              <td class="py-2 text-fg-muted">compute-scores</td>
-              <td class="num py-2 text-right">{scores?.rows.length ?? '—'}</td>
-              <td class="num py-2 text-right text-xs text-fg-muted">
+              <td class="py-3 text-fg-muted">compute-scores</td>
+              <td class="num py-3 text-right font-semibold">{scores?.rows.length ?? '—'}</td>
+              <td class="num py-3 text-right text-xs whitespace-nowrap text-fg-muted">
                 {scores ? formatDateTimeULAT(scores.generatedAt) : '—'}
               </td>
             </tr>
           </tbody>
         </table>
       </div>
-      <span slot="footer">
+      <Fragment slot="footer">
         Live ханш GitHub Actions-ийн хуваарийн дагуу 5–15 минут хоцорч болно. Алдааны дэлгэрэнгүйг
         repo-ийн Issues (label: scrape-failure)-ээс харна.
-      </span>
-    </GlassPanel>
+      </Fragment>
+    </DashCard>
   </div>
 </BaseLayout>
