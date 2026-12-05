@@ -123,10 +123,18 @@ test('харьцуулалт: 5-аас олон компани сонгохгү�
   await expect(page.locator('canvas').first()).toBeVisible();
 });
 
-test('ногдол ашиг: хүснэгт, жишээ ханшаар өгөөж нуугдсан', async ({ page }) => {
+test('ногдол ашиг: dashboard, түүх, жилийн сонголт, хүүгийн chart', async ({ page }) => {
   await page.goto('/dividends');
-  await expect(page.locator('#companies table tbody tr').first()).toBeVisible();
-  await expect(page.getByText('Өгөөж: бодит ханш холбогдсоны дараа')).toBeVisible();
+  await hydrated(page);
+  const history = page.locator('#history-title').locator('xpath=ancestor::section');
+  await expect(history.locator('tbody tr')).toHaveCount(5);
+  await expect(page.locator('aside input[type=checkbox]:checked')).toHaveCount(5);
+  const prevYear = page.getByRole('radiogroup', { name: 'Тайлант жил' }).getByRole('radio').nth(-2);
+  await prevYear.click();
+  await expect(page).toHaveURL(/y=\d{4}/);
+  await page.getByRole('radio', { name: 'Нийт дүн' }).click();
+  await expect(page).toHaveURL(/m=total/);
+  await expect(page.getByRole('radio', { name: /Дугуй/ })).toBeEnabled();
   await page.locator('#rates').scrollIntoViewIfNeeded();
   await expect(page.locator('#rates canvas').first()).toBeAttached({ timeout: 20_000 });
 });

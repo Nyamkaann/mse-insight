@@ -12,7 +12,8 @@ const H = 240;
 const PAD_T = 24;
 const PAD_B = 28;
 const max = Math.max(1, ...rows.map((r) => r.interim + r.final));
-const bw = W / Math.max(rows.length, 1);
+const PAD_R = 78; // тэнхлэгийн тэмдэглэгээнд зай
+const bw = (W - PAD_R) / Math.max(rows.length, 1);
 const y = (v: number) => PAD_T + (1 - v / max) * (H - PAD_T - PAD_B);
 const gridVals = [0.25, 0.5, 0.75, 1].map((f) => f * max);
 ---

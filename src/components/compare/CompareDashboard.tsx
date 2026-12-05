@@ -17,16 +17,17 @@ import MultiLineChart from '@/components/charts/svg/MultiLineChart';
 import BarChart from '@/components/charts/svg/BarChart';
 import DonutChart from '@/components/charts/svg/DonutChart';
 import CompareChart from '@/components/charts/CompareChart';
+import {
+  chipClass,
+  Delta,
+  getInitialSearch,
+  noopSubscribe,
+  segClass,
+  SERIES_VARS,
+} from '@/components/ui/dash';
 import { normalizeTo100 } from '@/lib/core/metrics';
 
 const MAX = 5;
-const SERIES = [
-  'var(--series-1)',
-  'var(--series-2)',
-  'var(--series-3)',
-  'var(--series-4)',
-  'var(--series-5)',
-];
 
 interface MetricSpec {
   label: string;
@@ -119,10 +120,6 @@ function writeState(s: State, data: CompareDataset) {
   window.history.replaceState(null, '', `${window.location.pathname}?${p.toString()}`);
 }
 
-let initialSearch: string | null = null;
-const getInitialSearch = () => (initialSearch ??= window.location.search);
-const noop = () => () => {};
-
 export default function CompareDashboard({
   data,
   basePath,
@@ -130,44 +127,9 @@ export default function CompareDashboard({
   data: CompareDataset;
   basePath: string;
 }) {
-  const search = useSyncExternalStore(noop, getInitialSearch, () => '');
+  const search = useSyncExternalStore(noopSubscribe, getInitialSearch, () => '');
   return (
     <Dashboard key={search} initial={readState(search, data)} data={data} basePath={basePath} />
-  );
-}
-
-/** Өөрчлөлтийн шошго: ▲/▼ нь утгын чиглэл, өнгө нь сайн/муу */
-function Delta({
-  value,
-  points,
-  higherIsBetter,
-  suffix,
-}: {
-  value: number | null;
-  points: boolean;
-  higherIsBetter: boolean | null;
-  suffix?: string;
-}) {
-  if (value === null || !Number.isFinite(value)) return <span className="text-fg-muted">—</span>;
-  const up = value > 0;
-  const good = higherIsBetter === null ? null : up === higherIsBetter;
-  const color =
-    Math.abs(value) < 1e-9
-      ? 'text-fg-muted'
-      : good === null
-        ? 'text-fg-muted'
-        : good
-          ? 'text-accent'
-          : 'text-warn';
-  const body = points
-    ? `${Math.abs(value * 100).toFixed(1)} п.п.`
-    : `${Math.abs(value * 100).toFixed(0)}%`;
-  return (
-    <span className={`num font-semibold ${color}`}>
-      <span aria-hidden="true">{up ? '▲' : '▼'}</span>
-      <span className="sr-only">{up ? 'өссөн' : 'буурсан'}</span> {body}
-      {suffix && <span className="font-medium"> · {suffix}</span>}
-    </span>
   );
 }
 
@@ -281,7 +243,7 @@ function Dashboard({
 
   const byTicker = useMemo(() => new Map(data.companies.map((c) => [c.ticker, c])), [data]);
   const selected = s.tickers.map((t) => byTicker.get(t)).filter((c): c is CompareCompany => !!c);
-  const colorOf = (t: string) => SERIES[s.tickers.indexOf(t) % SERIES.length]!;
+  const colorOf = (t: string) => SERIES_VARS[s.tickers.indexOf(t) % SERIES_VARS.length]!;
   const sectors = [
     'Бүгд',
     ...[...new Set(data.companies.map((c) => c.sector))].sort((a, b) => a.localeCompare(b, 'mn')),
@@ -362,10 +324,8 @@ function Dashboard({
     );
   };
 
-  const chip = (on: boolean) =>
-    `rounded-full px-4 py-2 text-sm font-semibold transition-colors ${on ? 'bg-accent text-accent-fg shadow-sm' : 'bg-surface-strong text-fg hover:bg-surface-hover'}`;
-  const seg = (on: boolean) =>
-    `rounded-full px-3 py-1.5 text-sm font-semibold transition-colors ${on ? 'bg-surface-solid text-accent shadow-sm' : 'text-fg-muted hover:text-fg'}`;
+  const chip = chipClass;
+  const seg = segClass;
 
   return (
     <div className="space-y-6">
