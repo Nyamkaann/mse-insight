@@ -2,9 +2,6 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import DashCard from '@/components/ui/DashCard.astro';
 import KpiCard from '@/components/ui/KpiCard.astro';
-import GlassCard from '@/components/ui/GlassCard.astro';
-import GlassPanel from '@/components/ui/GlassPanel.astro';
-import StatTile from '@/components/ui/StatTile.astro';
 import PriceChange from '@/components/ui/PriceChange.astro';
 import Badge from '@/components/ui/Badge.astro';
 import Skeleton from '@/components/ui/Skeleton.astro';
@@ -38,7 +35,6 @@ const toc = [
   ['flash', 'Мөрийн гэрэлтэлт'],
   ['interactive', 'Interactive'],
   ['states', 'Skeleton, EmptyState'],
-  ['legacy', 'Хуучин component'],
 ] as const;
 const num = (id: (typeof toc)[number][0]) =>
   String(toc.findIndex(([t]) => t === id) + 1).padStart(2, '0');
@@ -324,23 +320,6 @@ const num = (id: (typeof toc)[number][0]) =>
             </div>
           </DashCard>
         </div>
-
-        <DashCard id="legacy" title="Хуучин component" meta={num('legacy')}>
-          <p class="mb-4 rounded-2xl bg-warn-soft px-4 py-3 text-sm text-warn">
-            Эдгээрийг одоо ямар ч хуудас ашигладаггүй (KpiCard, DashCard-аар солигдсон). Шинэ
-            хуудсанд ашиглахгүй.
-          </p>
-          <div class="grid grid-cols-1 gap-4 xl:grid-cols-3">
-            <StatTile label="StatTile" value="50,870.86" change={-0.0087} source="MSE" />
-            <GlassCard>
-              <p class="font-medium">GlassCard</p>
-              <p class="text-sm text-fg-muted">rounded-2xl, padding props.</p>
-            </GlassCard>
-            <GlassPanel title="GlassPanel" subtitle="border-тэй толгой">
-              <p class="text-sm text-fg-muted">Агуулга</p>
-            </GlassPanel>
-          </div>
-        </DashCard>
       </div>
     </div>
   </div>
