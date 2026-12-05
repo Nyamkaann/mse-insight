@@ -20,17 +20,21 @@
     "test:coverage": "vitest run --coverage",
     "prepare": "husky",
     "scrape:intraday": "tsx scripts/jobs/intraday.ts",
-    "scrape:daily": "tsx scripts/jobs/daily.ts",
+    "scrape:daily": "tsx scripts/jobs/daily.ts; s=$?; tsx scripts/jobs/compute-metrics.ts && exit $s",
     "scrape:weekly": "tsx scripts/jobs/weekly.ts",
     "scrape:monthly": "tsx scripts/jobs/monthly.ts",
-    "typecheck:scripts": "tsc --noEmit -p tsconfig.scripts.json"
+    "typecheck:scripts": "tsc --noEmit -p tsconfig.scripts.json",
+    "seed:sample": "tsx scripts/seed/generate-sample.ts",
+    "compute:metrics": "tsx scripts/jobs/compute-metrics.ts"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@fontsource-variable/montserrat": "^5.3.0",
     "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/react-table": "^9.3.1",
     "astro": "^7.4.14",
+    "lightweight-charts": "^5.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5",

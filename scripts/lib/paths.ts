@@ -14,5 +14,11 @@ export const DATA_PATHS = {
   depositRate: d('macro', 'deposit-rate.json'),
   gdp: d('macro', 'gdp.json'),
   status: d('meta', 'status.json'),
+  sectors: d('sectors.json'),
+  top20: d('market', 'top20.json'),
+  metrics: d('derived', 'metrics.json'),
+  sectorMedians: d('derived', 'sector-medians.json'),
+  pricesDir: d('prices', 'daily'),
+  financialsDir: d('financials'),
   quotes: join(ROOT, 'public', 'data', 'live', 'quotes.json'),
 } as const;
