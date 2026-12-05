@@ -8,11 +8,10 @@
     "noUncheckedIndexedAccess": true,
     "noImplicitOverride": true,
     "noFallthroughCasesInSwitch": true,
-    "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"],
-      "@config/*": ["config/*"],
-      "@data/*": ["data/*"]
+      "@/*": ["./src/*"],
+      "@config/*": ["./config/*"],
+      "@data/*": ["./data/*"]
     }
   }
 }

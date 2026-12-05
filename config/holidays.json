@@ -1,0 +1,32 @@
+{
+  "$comment": "MSE арилжаа хийхгүй өдрүүд (ULAT). verified=false бол сарны тооллоор тооцсон, MSE-ийн албан хуанлиар баталгаажуулах шаардлагатай (docs/assumptions.md A11).",
+  "holidays": [
+    { "date": "2026-01-01", "name": "Шинэ жил", "verified": true },
+    { "date": "2026-02-18", "name": "Цагаан сар", "verified": false },
+    { "date": "2026-02-19", "name": "Цагаан сар", "verified": false },
+    { "date": "2026-02-20", "name": "Цагаан сар", "verified": false },
+    { "date": "2026-03-08", "name": "Эмэгтэйчүүдийн баяр", "verified": true },
+    { "date": "2026-06-01", "name": "Хүүхдийн баяр", "verified": true },
+    { "date": "2026-07-10", "name": "Наадам", "verified": true },
+    { "date": "2026-07-11", "name": "Наадам", "verified": true },
+    { "date": "2026-07-12", "name": "Наадам", "verified": true },
+    { "date": "2026-07-13", "name": "Наадам", "verified": true },
+    { "date": "2026-07-14", "name": "Наадам", "verified": true },
+    { "date": "2026-07-15", "name": "Наадам", "verified": true },
+    { "date": "2026-11-26", "name": "Тусгаар тогтнолын өдөр", "verified": true },
+    { "date": "2026-12-29", "name": "Үндэсний эрх чөлөөний өдөр", "verified": true },
+    { "date": "2027-01-01", "name": "Шинэ жил", "verified": true },
+    { "date": "2027-02-07", "name": "Цагаан сар", "verified": false },
+    { "date": "2027-02-08", "name": "Цагаан сар", "verified": false },
+    { "date": "2027-02-09", "name": "Цагаан сар", "verified": false },
+    { "date": "2027-03-08", "name": "Эмэгтэйчүүдийн баяр", "verified": true },
+    { "date": "2027-06-01", "name": "Хүүхдийн баяр", "verified": true },
+    { "date": "2027-07-11", "name": "Наадам", "verified": true },
+    { "date": "2027-07-12", "name": "Наадам", "verified": true },
+    { "date": "2027-07-13", "name": "Наадам", "verified": true },
+    { "date": "2027-07-14", "name": "Наадам", "verified": true },
+    { "date": "2027-07-15", "name": "Наадам", "verified": true },
+    { "date": "2027-11-26", "name": "Тусгаар тогтнолын өдөр", "verified": true },
+    { "date": "2027-12-29", "name": "Үндэсний эрх чөлөөний өдөр", "verified": true }
+  ]
+}
