@@ -71,8 +71,10 @@ export function parseNumber(
   } else if (lastComma >= 0) {
     // Зөвхөн таслал: "1,234" (мянгат) эсвэл "1234,5" (бутархай)
     const parts = num.split(',');
+    // "0,226" (тэгээр эхэлсэн) бол үргэлж бутархай
     const isThousands =
-      parts.length > 2 || (parts.length === 2 && parts[1]!.length === 3 && parts[0]!.length <= 3);
+      parts.length > 2 ||
+      (parts.length === 2 && parts[1]!.length === 3 && parts[0]!.length <= 3 && parts[0] !== '0');
     num = isThousands ? num.replace(/,/g, '') : num.replace(',', '.');
   } else if ((num.match(/\./g) ?? []).length > 1) {
     // "1.234.567" (мянгат цэг)

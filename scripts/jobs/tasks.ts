@@ -243,6 +243,7 @@ export async function taskDividends(
           payBy: r.value.payBy,
           announcedAt: r.value.announcedAt,
           sourceUrl: url,
+          ...(r.value.additional && { additional: true }),
         });
       }
     } catch (err) {

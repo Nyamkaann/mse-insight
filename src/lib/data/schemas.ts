@@ -84,6 +84,8 @@ export const dividend = z.object({
   payBy: isoDate.nullable(),
   announcedAt: isoDate,
   sourceUrl: z.url(),
+  /** "нэмж хуваарилна": өмнөх шийдвэр дээр нэмэгдэнэ (засвар биш) */
+  additional: z.boolean().optional(),
 });
 export const dividendsFile = fileMeta.extend({ dividends: z.array(dividend) });
 

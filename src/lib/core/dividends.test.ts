@@ -163,3 +163,34 @@ describe('calendarEvents', () => {
     ]);
   });
 });
+
+describe('dedupeDividends: corrections and additional dividends', () => {
+  it('keeps only the latest decision for the same period (correction)', () => {
+    const d = dedupeDividends([
+      D({ ticker: 'TTL', period: 'FY2020', dps: 357, announcedAt: '2021-03-09' }),
+      D({ ticker: 'TTL', period: 'FY2020', dps: 535, announcedAt: '2021-05-04' }),
+    ]);
+    expect(d.map((x) => x.dps)).toEqual([535]);
+    expect([...annualDps(d)]).toEqual([[2020, 535]]);
+  });
+
+  it('keeps additional dividends and interim + final separately', () => {
+    const d = dedupeDividends([
+      D({ ticker: 'BTG', period: 'FY2025', dps: 3960, announcedAt: '2026-02-24' }),
+      {
+        ...D({
+          ticker: 'BTG',
+          period: 'FY2025',
+          dps: 3960,
+          announcedAt: '2026-06-24',
+          id: 'extra',
+        }),
+        additional: true,
+      },
+      D({ ticker: 'XAC', period: '2025H1', dps: 18, announcedAt: '2025-10-07' }),
+      D({ ticker: 'XAC', period: 'FY2025', dps: 30, announcedAt: '2026-02-23' }),
+    ]);
+    expect(d).toHaveLength(4);
+    expect([...annualDps(d.filter((x) => x.ticker === 'BTG'))]).toEqual([[2025, 7920]]);
+  });
+});

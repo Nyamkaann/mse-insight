@@ -27,6 +27,7 @@ describe('mse.mn dividend news (real fixtures)', () => {
         totalAmount: 85_134_524_240,
         recordDate: '2026-09-03',
         payBy: '2026-12-31',
+        additional: false,
       },
     });
   });
@@ -72,5 +73,58 @@ describe('mse.mn dividend news (real fixtures)', () => {
     expect(a.date).toBe('2026-04-27');
     expect(a.body).toContain('MSE Top 20 index');
     expect(a.body).not.toContain('© 2026');
+  });
+});
+
+describe('mse.mn dividend news: data audit regressions (real fixtures)', () => {
+  const parse = (n: string) => {
+    const r = parseDividendNews(read(`news-dividend-${n}.html`));
+    if (!r.ok) throw new Error(`not parsed: ${r.reason}`);
+    return r.value;
+  };
+
+  it('adds мөнгө (1/100 ₮) to DPS: "37 төгрөг 73 мөнгө" → 37.73', () => {
+    expect(parse('dss-2019-mongo')).toMatchObject({ dps: 37.73, period: 'FY2019' });
+  });
+
+  it('reads Mongolian decimal comma: "0,226 төгрөг" → 0.226', () => {
+    expect(parse('neh-2025-decimal-comma')).toMatchObject({
+      dps: 0.226,
+      totalAmount: 250_000_000,
+      period: 'FY2025',
+    });
+  });
+
+  it('treats "жилийн эцсийн цэвэр ашгаас" as full year even if H1 is mentioned', () => {
+    expect(parse('xac-2024-final')).toMatchObject({ period: 'FY2024', dps: 27 });
+  });
+
+  it('recognizes "татварын дараах цэвэр ашгаас" as full year', () => {
+    expect(parse('ttl-2024-after-tax')).toMatchObject({ period: 'FY2024', dps: 6960 });
+  });
+
+  it('parses totals with units: "нийт 28,1 тэрбум төгрөг"', () => {
+    expect(parse('ttl-2020-total-billion')).toMatchObject({
+      dps: 535,
+      totalAmount: 28_100_000_000,
+      period: 'FY2020',
+    });
+  });
+
+  it('takes the period from the DPS sentence ("2014 оны ... үр дүнгээс")', () => {
+    expect(parse('ttl-2014-result')).toMatchObject({ period: 'FY2014', dps: 59 });
+  });
+
+  it('parses "нийт 252.6 сая төгрөг"', () => {
+    expect(parse('btg-2017-total-million')).toMatchObject({
+      dps: 100,
+      totalAmount: 252_600_000,
+      period: 'FY2017',
+    });
+  });
+
+  it('flags additional ("нэмж") dividends', () => {
+    expect(parse('btg-2026-additional')).toMatchObject({ dps: 3960, additional: true });
+    expect(parse('ttl-2020-total-billion').additional).toBe(false);
   });
 });

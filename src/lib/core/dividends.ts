@@ -24,16 +24,29 @@ export function isInterim(period: string | null): boolean {
 }
 
 /**
- * Давхардсан мэдээг (нэг компани, нэг үе, ижил DPS) нэг болгоно.
- * MSE ижил шийдвэрийг Монгол/Англи хэлээр эсвэл засвартайгаар дахин нийтэлдэг.
+ * Давхардал ба засварыг цэгцэлнэ:
+ * 1) Нэг компани, нэг үе, ижил DPS-тэй мэдээ (Монгол/Англи, дахин нийтлэл) → эхнийх нь.
+ * 2) Нэг компани, нэг тодорхой үед өөр DPS-тэй хэд хэдэн шийдвэр → хамгийн сүүлийнх нь
+ *    (жишээ: ТУЗ-ийн санал 357₮ → хувьцаа эзэмшигчдийн хурал 535₮). "Нэмж" (additional) мэдээг хасахгүй.
  */
-export function dedupeDividends<T extends DividendLike>(list: readonly T[]): T[] {
+export function dedupeDividends<T extends DividendLike & { additional?: boolean }>(
+  list: readonly T[],
+): T[] {
+  const sorted = [...list].sort((a, b) => a.announcedAt.localeCompare(b.announcedAt));
   const seen = new Map<string, T>();
-  for (const d of [...list].sort((a, b) => a.announcedAt.localeCompare(b.announcedAt))) {
-    const key = `${d.ticker ?? '?'}|${d.period ?? d.announcedAt.slice(0, 7)}|${d.dps}`;
+  for (const d of sorted) {
+    const key = `${d.ticker ?? '?'}|${d.period ?? d.announcedAt.slice(0, 7)}|${d.dps}|${d.additional ? 'add' : ''}`;
     if (!seen.has(key)) seen.set(key, d);
   }
-  return [...seen.values()];
+  const latestByPeriod = new Map<string, T>();
+  const out: T[] = [];
+  for (const d of seen.values()) {
+    if (d.ticker && d.period && !d.additional) latestByPeriod.set(`${d.ticker}|${d.period}`, d);
+    else out.push(d);
+  }
+  return [...out, ...latestByPeriod.values()].sort((a, b) =>
+    a.announcedAt.localeCompare(b.announcedAt),
+  );
 }
 
 /** Тайлант жил бүрийн нийт DPS (бүтэн жил + хагас жилүүд) */
