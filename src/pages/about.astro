@@ -1,0 +1,56 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GlassPanel from '@/components/ui/GlassPanel.astro';
+---
+
+<BaseLayout title="Тухай" description="MSE Insight-ийн зорилго, эх сурвалж, анхааруулга.">
+  <div class="mx-auto max-w-3xl space-y-6">
+    <h1 class="text-2xl font-semibold tracking-tight sm:text-3xl">Тухай</h1>
+    <GlassPanel id="disclaimer" title="Анхааруулга">
+      <div class="space-y-3 text-sm leading-relaxed">
+        <p>
+          Энэхүү мэдээлэл нь зөвхөн мэдээллийн зорилготой бөгөөд хөрөнгө оруулалтын зөвлөгөө биш.
+          Хөрөнгө оруулалтын шийдвэрийг өөрөө гаргана уу.
+        </p>
+        <p class="text-fg-muted">
+          MSE Insight нь Санхүүгийн зохицуулах хорооны тусгай зөвшөөрөлтэй хөрөнгө оруулалтын зөвлөх
+          биш. Харуулж буй тоонууд хоцрогдсон эсвэл алдаатай байж болно.
+        </p>
+      </div>
+    </GlassPanel>
+    <GlassPanel id="sources" title="Эх сурвалжууд">
+      <ul class="list-disc space-y-1.5 pl-5 text-sm">
+        <li>
+          <a class="underline" href="https://mse.mn" rel="noopener">
+            mse.mn
+          </a>
+          : арилжааны хураангуй, ногдол ашгийн мэдэгдэл
+        </li>
+        <li>
+          <a class="underline" href="https://open.mse.mn" rel="noopener">
+            open.mse.mn
+          </a>
+          : үнэт цаасны жагсаалт, мэдээлэл нийтлэгдсэн огноо
+        </li>
+        <li>
+          <a class="underline" href="https://www.mongolbank.mn" rel="noopener">
+            mongolbank.mn
+          </a>
+          : албан ханш, бодлогын хүү, инфляци
+        </li>
+        <li>
+          <a class="underline" href="https://stat.mongolbank.mn" rel="noopener">
+            stat.mongolbank.mn
+          </a>
+          : хадгаламжийн хүү
+        </li>
+        <li>
+          <a class="underline" href="https://www.1212.mn" rel="noopener">
+            1212.mn
+          </a>
+          : ДНБ
+        </li>
+      </ul>
+    </GlassPanel>
+  </div>
+</BaseLayout>

@@ -1,0 +1,90 @@
+/*
+ * MSE Insight design tokens.
+ * Dark бол үндсэн горим. <html data-theme="light|dark">.
+ * Contrast-ийг (WCAG AA) шилний ард байгаа хамгийн цайвар gradient цэг дээр тооцоолсон.
+ */
+
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Base */
+  --bg: #070b14;
+  --bg-mesh-1: rgb(79 70 229 / 0.22); /* indigo */
+  --bg-mesh-2: rgb(20 184 166 / 0.16); /* teal */
+  --bg-mesh-3: rgb(139 92 246 / 0.14); /* violet */
+  --noise-opacity: 0.035;
+
+  /* Text: fg-muted ≥ 4.5:1 on surface */
+  --fg: #e8eef7;
+  --fg-muted: #a3b1c6;
+  --fg-subtle: #7d8ba1; /* зөвхөн ≥18px эсвэл чимэглэлийн текст */
+
+  /* Glass layers: base → surface → overlay */
+  --surface: rgb(255 255 255 / 0.06);
+  --surface-hover: rgb(255 255 255 / 0.09);
+  --surface-strong: rgb(255 255 255 / 0.1);
+  --overlay: rgb(15 20 33 / 0.78);
+  --surface-solid: #111827; /* fallback: backdrop-filter / reduced-transparency */
+  --overlay-solid: #161e2e;
+  --border: rgb(255 255 255 / 0.1);
+  --border-strong: rgb(255 255 255 / 0.18);
+  --highlight: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  --shadow: 0 8px 32px rgb(0 0 0 / 0.35);
+  --shadow-lg: 0 16px 48px rgb(0 0 0 / 0.5);
+
+  /* Semantic */
+  --accent: #2dd4bf; /* teal-400 */
+  --accent-fg: #042f2e;
+  --accent-soft: rgb(45 212 191 / 0.14);
+  --up: #34d399; /* emerald-400 */
+  --up-soft: rgb(52 211 153 / 0.14);
+  --down: #fd8a9b; /* rose-400+ (AA on down-soft) */
+  --down-soft: rgb(253 138 155 / 0.14);
+  --warn: #fbbf24;
+  --warn-soft: rgb(251 191 36 / 0.14);
+  --focus: #5eead4;
+
+  --skeleton: rgb(255 255 255 / 0.1);
+
+  --blur: 24px;
+  --blur-overlay: 32px;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #eef2f8;
+  --bg-mesh-1: rgb(99 102 241 / 0.18);
+  --bg-mesh-2: rgb(45 212 191 / 0.16);
+  --bg-mesh-3: rgb(167 139 250 / 0.14);
+  --noise-opacity: 0.025;
+
+  --fg: #0b1220;
+  --fg-muted: #44526a;
+  --fg-subtle: #64748b;
+
+  --surface: rgb(255 255 255 / 0.6);
+  --surface-hover: rgb(255 255 255 / 0.75);
+  --surface-strong: rgb(255 255 255 / 0.8);
+  --overlay: rgb(255 255 255 / 0.85);
+  --surface-solid: #ffffff;
+  --overlay-solid: #ffffff;
+  --border: rgb(15 23 42 / 0.1);
+  --border-strong: rgb(15 23 42 / 0.18);
+  --highlight: inset 0 1px 0 rgb(255 255 255 / 0.7);
+  --shadow: 0 8px 32px rgb(15 23 42 / 0.08);
+  --shadow-lg: 0 16px 48px rgb(15 23 42 / 0.14);
+
+  --accent: #0e6b64; /* teal-700+ (AA on accent-soft) */
+  --accent-fg: #ffffff;
+  --accent-soft: rgb(15 118 110 / 0.1);
+  --up: #046c4e; /* emerald-700 (AA on up-soft) */
+  --up-soft: rgb(4 120 87 / 0.1);
+  --down: #be123c; /* rose-700 */
+  --down-soft: rgb(190 18 60 / 0.08);
+  --warn: #92400e; /* amber-800 */
+  --warn-soft: rgb(180 83 9 / 0.1);
+  --focus: #0d9488;
+  --skeleton: rgb(15 23 42 / 0.08);
+}

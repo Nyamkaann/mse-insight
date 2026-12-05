@@ -1,0 +1,193 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GlassCard from '@/components/ui/GlassCard.astro';
+import GlassPanel from '@/components/ui/GlassPanel.astro';
+import StatTile from '@/components/ui/StatTile.astro';
+import PriceChange from '@/components/ui/PriceChange.astro';
+import Badge from '@/components/ui/Badge.astro';
+import Skeleton from '@/components/ui/Skeleton.astro';
+import EmptyState from '@/components/ui/EmptyState.astro';
+import Sparkline from '@/components/ui/Sparkline.astro';
+import Ticker from '@/components/ui/Ticker.astro';
+import ShowcaseIslands from '@/components/ui/ShowcaseIslands';
+import { abbreviateMNT, formatMNT, formatPercent } from '@/lib/format';
+
+// Энэ хуудасны бүх тоо нь UI жишээ (бодит өгөгдөл биш)
+const demoTicker = [
+  { ticker: 'APU', price: 1234.5, changePct: 0.0123 },
+  { ticker: 'TDB', price: 405, changePct: -0.0087 },
+  { ticker: 'MSE', price: 910, changePct: 0 },
+  { ticker: 'TTL', price: 15800, changePct: 0.034 },
+  { ticker: 'GOV', price: 6850, changePct: -0.021 },
+];
+const now = new Date();
+const freshAsOf = new Date(now.getTime() - 4 * 60_000).toISOString();
+const staleAsOf = new Date(now.getTime() - 55 * 60_000).toISOString();
+const swatches = ['bg', 'surface', 'surface-strong', 'accent', 'up', 'down', 'warn'];
+---
+
+<BaseLayout title="UI showcase">
+  <Ticker slot="ticker" items={demoTicker} />
+
+  <div class="space-y-8">
+    <header>
+      <Badge tone="warn" size="md">
+        Хөгжүүлэлтийн хуудас · жишээ тоо
+      </Badge>
+      <h1 class="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Design system</h1>
+      <p class="mt-1 text-fg-muted">
+        Glass давхарга, token, component-ууд. Theme-ийг дээд баруун буланд солино.
+      </p>
+    </header>
+
+    <GlassPanel id="tokens" title="Өнгөний token">
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+        {swatches.map((s) => (
+          <div class="space-y-1.5">
+            <div class="h-12 rounded-xl border border-border" style={`background: var(--${s})`} />
+            <p class="font-mono text-xs text-fg-muted">--{s}</p>
+          </div>
+        ))}
+      </div>
+    </GlassPanel>
+
+    <section aria-labelledby="layers-title" class="space-y-3">
+      <h2 id="layers-title" class="text-lg font-semibold">
+        Шилний давхарга
+      </h2>
+      <div class="grid gap-4 sm:grid-cols-3">
+        <GlassCard flat>
+          <p class="font-medium">glass-flat</p>
+          <p class="text-sm text-fg-muted">Blur-гүй. Урт жагсаалт, хүснэгтийн мөрөнд.</p>
+        </GlassCard>
+        <GlassCard>
+          <p class="font-medium">glass (surface)</p>
+          <p class="text-sm text-fg-muted">Карт, panel. blur 24px.</p>
+        </GlassCard>
+        <GlassCard interactive>
+          <p class="font-medium">glass-interactive</p>
+          <p class="text-sm text-fg-muted">Hover дээр өргөгдөж, border гэрэлтэнэ.</p>
+        </GlassCard>
+      </div>
+      <div class="glass-overlay max-w-sm rounded-2xl p-4">
+        <p class="font-medium">glass-overlay</p>
+        <p class="text-sm text-fg-muted">Modal, popover, tooltip. blur 32px, илүү тунгалаг бус.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="stats-title" class="space-y-3">
+      <h2 id="stats-title" class="text-lg font-semibold">
+        StatTile
+      </h2>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StatTile
+          label="MSE TOP-20"
+          value="50,870.86"
+          change={-0.0087}
+          spark={[51200, 51050, 51320, 51100, 50980, 50870]}
+          source="MSE"
+          asOf="2026-12-05"
+        />
+        <StatTile
+          label="Арилжааны дүн"
+          value={abbreviateMNT(14_119_403_207)}
+          change={0.31}
+          changeLabel="өмнөх өдрөөс"
+        />
+        <StatTile
+          label="Бодлогын хүү"
+          value={formatPercent(0.12, { digits: 1 })}
+          source="Монголбанк"
+          asOf="2026-09-18"
+          href="#"
+        />
+        <StatTile
+          label="USD/MNT"
+          value={formatMNT(3613.08)}
+          change={0.0011}
+          spark={[3598, 3601, 3605, 3604, 3610, 3613]}
+          source="Монголбанк"
+        />
+      </div>
+    </section>
+
+    <section aria-labelledby="atoms-title" class="space-y-3">
+      <h2 id="atoms-title" class="text-lg font-semibold">
+        PriceChange · Badge · Sparkline
+      </h2>
+      <GlassCard class="flex flex-wrap items-center gap-4">
+        <PriceChange pct={0.0123} />
+        <PriceChange pct={-0.0456} />
+        <PriceChange pct={0} />
+        <PriceChange abs={12.5} pct={0.0102} pill />
+        <PriceChange abs={-30} pct={-0.0321} pill size="lg" />
+        <Badge>Салбар</Badge>
+        <Badge tone="accent">TOP-20</Badge>
+        <Badge tone="warn" title="30 хоногийн дундаж арилжаа босгоос доош">
+          Хөрвөх чадвар сул
+        </Badge>
+        <Badge tone="up">Ногдол ашиг ↑</Badge>
+        <Badge tone="down">Алдагдалтай</Badge>
+        <Sparkline values={[3, 4, 3.5, 5, 4.8, 6, 5.5]} label="Өсөх хандлага" />
+        <Sparkline values={[6, 5.4, 5.8, 4.2, 4.5, 3]} label="Буурах хандлага" />
+      </GlassCard>
+    </section>
+
+    <section aria-labelledby="flash-title" class="space-y-3">
+      <h2 id="flash-title" class="text-lg font-semibold">
+        Ханшийн мөрийн гэрэлтэлт
+      </h2>
+      <GlassCard flat padding="none">
+        <ul class="divide-y divide-border">
+          <li class="flash-row num flex justify-between px-4 py-2.5" data-dir="up">
+            <span>APU</span>
+            <span>1,234.50</span>
+          </li>
+          <li class="flash-row num flex justify-between px-4 py-2.5" data-dir="down">
+            <span>TDB</span>
+            <span>405.00</span>
+          </li>
+        </ul>
+      </GlassCard>
+      <button
+        id="flash-btn"
+        type="button"
+        class="rounded-lg bg-accent px-3 py-1.5 text-sm font-medium text-accent-fg"
+      >
+        Гэрэлтүүлэх
+      </button>
+    </section>
+
+    <div class="grid gap-4 lg:grid-cols-2">
+      <GlassPanel id="interactive" title="Interactive (React islands)">
+        <ShowcaseIslands client:visible freshAsOf={freshAsOf} staleAsOf={staleAsOf} />
+      </GlassPanel>
+      <div class="space-y-4">
+        <GlassPanel id="skeleton" title="Skeleton">
+          <Skeleton lines={3} />
+        </GlassPanel>
+        <GlassPanel id="empty" title="EmptyState">
+          <EmptyState
+            title="Хувьцаа олдсонгүй"
+            description="Шүүлтүүрээ өөрчилж дахин оролдоно уу."
+            icon="⌕"
+          />
+        </GlassPanel>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  function bind() {
+    document.getElementById('flash-btn')?.addEventListener('click', () => {
+      document.querySelectorAll<HTMLElement>('.flash-row').forEach((row) => {
+        const cls = row.dataset.dir === 'up' ? 'flash-up' : 'flash-down';
+        row.classList.remove(cls);
+        void row.offsetWidth; // animation-ийг дахин эхлүүлэх
+        row.classList.add(cls);
+      });
+    });
+  }
+  document.addEventListener('astro:page-load', bind);
+</script>

@@ -1,0 +1,29 @@
+---
+interface Props {
+  tone?: 'neutral' | 'accent' | 'up' | 'down' | 'warn';
+  size?: 'sm' | 'md';
+  title?: string;
+  class?: string;
+}
+const { tone = 'neutral', size = 'sm', title, class: className } = Astro.props;
+const tones = {
+  neutral: 'bg-surface-strong text-fg-muted border-border',
+  accent: 'bg-accent-soft text-accent border-transparent',
+  up: 'bg-up-soft text-up border-transparent',
+  down: 'bg-down-soft text-down border-transparent',
+  warn: 'bg-warn-soft text-warn border-transparent',
+};
+const sizes = { sm: 'px-2 py-0.5 text-xs', md: 'px-2.5 py-1 text-sm' };
+---
+
+<span
+  title={title}
+  class:list={[
+    'inline-flex items-center gap-1 rounded-full border font-medium whitespace-nowrap',
+    tones[tone],
+    sizes[size],
+    className,
+  ]}
+>
+  <slot />
+</span>

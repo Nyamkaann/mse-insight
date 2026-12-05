@@ -1,0 +1,50 @@
+---
+import { arrow, direction, formatNumber, formatPercent } from '@/lib/format';
+import { url } from '@/lib/url';
+
+export interface TickerItem {
+  ticker: string;
+  price: number;
+  changePct: number;
+}
+interface Props {
+  items: TickerItem[];
+}
+const { items } = Astro.props;
+// Тасралтгүй гүйлгэхийн тулд хоёр давтана (хоёр дахь нь screen reader-аас нуугдана)
+const loops = [items, items];
+---
+
+{items.length > 0 && (
+  <div class="glass-flat relative overflow-hidden border-x-0 border-t-0" aria-label="Ханшийн мөр">
+    <div class="ticker-track flex w-max">
+      {loops.map((list, loop) => (
+        <ul class="flex shrink-0 items-center" aria-hidden={loop === 1 ? 'true' : undefined}>
+          {list.map((it) => {
+            const dir = direction(it.changePct);
+            return (
+              <li>
+                <a
+                  href={url(`/stocks/${it.ticker}`)}
+                  tabindex={loop === 1 ? -1 : undefined}
+                  class="num flex items-center gap-2 px-4 py-2 text-sm whitespace-nowrap hover:bg-surface-hover"
+                >
+                  <span class="font-semibold">{it.ticker}</span>
+                  <span class="text-fg-muted">{formatNumber(it.price)}</span>
+                  <span
+                    class:list={[
+                      dir === 'up' ? 'text-up' : dir === 'down' ? 'text-down' : 'text-fg-muted',
+                    ]}
+                  >
+                    <span aria-hidden="true">{arrow(dir)}</span>{' '}
+                    {formatPercent(it.changePct, { signed: true })}
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      ))}
+    </div>
+  </div>
+)}

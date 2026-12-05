@@ -1,0 +1,15 @@
+---
+interface Props {
+  class?: string;
+  lines?: number;
+  label?: string;
+}
+const { class: className, lines = 1, label = 'Ачаалж байна' } = Astro.props;
+---
+
+<div role="status" aria-label={label} class="space-y-2">
+  {Array.from({ length: lines }, (_, i) => (
+    <div class:list={['skeleton h-4', i === lines - 1 && lines > 1 && 'w-2/3', className]} />
+  ))}
+  <span class="sr-only">{label}…</span>
+</div>

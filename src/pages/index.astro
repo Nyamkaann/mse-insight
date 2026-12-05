@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GlassPanel from '@/components/ui/GlassPanel.astro';
+import EmptyState from '@/components/ui/EmptyState.astro';
+import Badge from '@/components/ui/Badge.astro';
+import { url } from '@/lib/url';
+---
+
+<BaseLayout title="Зах зээлийн тойм">
+  <div class="space-y-6">
+    <header>
+      <h1 class="text-2xl font-semibold tracking-tight sm:text-3xl">Зах зээлийн тойм</h1>
+      <p class="mt-1 text-fg-muted">
+        Монголын хөрөнгийн бирж: индекс, ханш, ногдол ашиг, макро үзүүлэлт.
+      </p>
+    </header>
+    <GlassPanel id="soon" title="Хөгжүүлэлт явагдаж байна">
+      <EmptyState
+        title="Өгөгдлийн давхарга Phase 2-т холбогдоно"
+        description="Одоогоор design system бэлэн болсон."
+        icon="◎"
+      >
+        <a href={url('/dev/ui')} class="mt-2">
+          <Badge tone="accent" size="md">
+            UI showcase харах →
+          </Badge>
+        </a>
+      </EmptyState>
+    </GlassPanel>
+  </div>
+</BaseLayout>

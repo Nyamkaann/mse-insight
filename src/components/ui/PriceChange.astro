@@ -1,0 +1,43 @@
+---
+import { arrow, direction, formatChange, formatPercent } from '@/lib/format';
+
+interface Props {
+  /** Бутархай хувь (0.0123 = +1.23%) */
+  pct?: number | null;
+  /** Абсолют өөрчлөлт (₮) */
+  abs?: number | null;
+  size?: 'sm' | 'md' | 'lg';
+  /** Badge маягийн дэвсгэртэй */
+  pill?: boolean;
+  class?: string;
+}
+const { pct, abs, size = 'md', pill = false, class: className } = Astro.props;
+const dir = direction(pct ?? abs ?? 0);
+const color = { up: 'text-up', down: 'text-down', flat: 'text-fg-muted' }[dir];
+const bg = { up: 'bg-up-soft', down: 'bg-down-soft', flat: 'bg-surface-strong' }[dir];
+const sizes = { sm: 'text-xs', md: 'text-sm', lg: 'text-base' };
+const label = { up: 'өссөн', down: 'буурсан', flat: 'өөрчлөлтгүй' }[dir];
+---
+
+<span
+  class:list={[
+    'num inline-flex items-center gap-1 font-medium',
+    color,
+    sizes[size],
+    pill && ['rounded-md px-1.5 py-0.5', bg],
+    className,
+  ]}
+>
+  <span aria-hidden="true" class="text-[0.75em]">
+    {arrow(dir)}
+  </span>
+  <span class="sr-only">{label}</span>
+  {abs !== undefined && abs !== null && <span>{formatChange(abs)}</span>}
+  {pct !== undefined && pct !== null && (
+    <span>
+      {abs !== undefined && abs !== null
+        ? `(${formatPercent(pct, { signed: true })})`
+        : formatPercent(pct, { signed: true })}
+    </span>
+  )}
+</span>
