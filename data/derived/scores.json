@@ -1,0 +1,761 @@
+{
+  "asOf": "2026-12-04",
+  "generatedAt": "2026-12-05T08:28:01.667Z",
+  "rows": [
+    {
+      "avgValue30": 5391902.366666666,
+      "components": {
+        "avgValue30": 33.3,
+        "bookYield": 100,
+        "debtToEquity": 33.3,
+        "dividendStability": 16.7,
+        "dividendYield": 16.7,
+        "earningsCv": 33.3,
+        "earningsYield": 66.7,
+        "return12m": 66.7,
+        "return6m": 0,
+        "roe": 0,
+        "tradedDaysPct90": 0
+      },
+      "factors": {
+        "dividend": 16.7,
+        "liquidity": 16.7,
+        "momentum": 33.4,
+        "quality": 22.2,
+        "value": 83.4
+      },
+      "missing": [],
+      "name": "Ард санхүүгийн нэгдэл ХК",
+      "price": 3455,
+      "sector": "Санхүүгийн үйлчилгээ",
+      "ticker": "AARD",
+      "tradedDaysPct90": 0.36666666666666664
+    },
+    {
+      "avgValue30": 159609845.26666668,
+      "components": {
+        "avgValue30": 93.8,
+        "bookYield": 18.8,
+        "debtToEquity": 12.5,
+        "dividendStability": 12.5,
+        "dividendYield": 18.8,
+        "earningsCv": 75,
+        "earningsYield": 18.8,
+        "return12m": 56.3,
+        "return6m": 100,
+        "roe": 31.3,
+        "tradedDaysPct90": 37.5
+      },
+      "factors": {
+        "dividend": 15.7,
+        "liquidity": 65.7,
+        "momentum": 78.2,
+        "quality": 39.6,
+        "value": 18.8
+      },
+      "missing": [],
+      "name": "Ард кредит ББСБ ХК",
+      "price": 22383,
+      "sector": "ББСБ",
+      "ticker": "ADB",
+      "tradedDaysPct90": 0.6444444444444445
+    },
+    {
+      "avgValue30": 29166645.3,
+      "components": {
+        "avgValue30": 43.8,
+        "bookYield": 81.3,
+        "debtToEquity": 18.8,
+        "dividendStability": 21.9,
+        "dividendYield": 37.5,
+        "earningsCv": 93.8,
+        "earningsYield": 81.3,
+        "return12m": 62.5,
+        "return6m": 37.5,
+        "roe": 56.3,
+        "tradedDaysPct90": 56.3
+      },
+      "factors": {
+        "dividend": 29.7,
+        "liquidity": 50.1,
+        "momentum": 50,
+        "quality": 56.3,
+        "value": 81.3
+      },
+      "missing": [],
+      "name": "Ард Даатгал ХК",
+      "price": 7893,
+      "sector": "Даатгал",
+      "ticker": "AIC",
+      "tradedDaysPct90": 0.6666666666666666
+    },
+    {
+      "avgValue30": 129344001.53333333,
+      "components": {
+        "avgValue30": 75,
+        "bookYield": 43.8,
+        "debtToEquity": 75,
+        "dividendStability": 68.8,
+        "dividendYield": 50,
+        "earningsCv": 68.8,
+        "earningsYield": 68.8,
+        "return12m": 25,
+        "return6m": 18.8,
+        "roe": 87.5,
+        "tradedDaysPct90": 81.3
+      },
+      "factors": {
+        "dividend": 59.4,
+        "liquidity": 78.2,
+        "momentum": 21.9,
+        "quality": 77.1,
+        "value": 56.3
+      },
+      "missing": [],
+      "name": "АПУ ХК",
+      "price": 5690,
+      "sector": "Хүнс, ундаа",
+      "ticker": "APU",
+      "tradedDaysPct90": 0.8777777777777778
+    },
+    {
+      "avgValue30": 27609321.2,
+      "components": {
+        "avgValue30": 100,
+        "bookYield": 0,
+        "debtToEquity": 100,
+        "dividendStability": 66.7,
+        "dividendYield": 66.7,
+        "earningsCv": 66.7,
+        "earningsYield": 0,
+        "return12m": 33.3,
+        "return6m": 66.7,
+        "roe": 33.3,
+        "tradedDaysPct90": 33.3
+      },
+      "factors": {
+        "dividend": 66.7,
+        "liquidity": 66.7,
+        "momentum": 50,
+        "quality": 66.7,
+        "value": 0
+      },
+      "missing": [],
+      "name": "Би ди сек ХК",
+      "price": 22091,
+      "sector": "Санхүүгийн үйлчилгээ",
+      "ticker": "BDS",
+      "tradedDaysPct90": 0.3888888888888889
+    },
+    {
+      "avgValue30": 46454106.53333333,
+      "components": {
+        "avgValue30": 62.5,
+        "bookYield": 12.5,
+        "debtToEquity": 50,
+        "dividendStability": 87.5,
+        "dividendYield": 62.5,
+        "earningsCv": 6.3,
+        "earningsYield": 37.5,
+        "return12m": 31.3,
+        "return6m": 75,
+        "roe": 100,
+        "tradedDaysPct90": 28.1
+      },
+      "factors": {
+        "dividend": 75,
+        "liquidity": 45.3,
+        "momentum": 53.2,
+        "quality": 52.1,
+        "value": 25
+      },
+      "missing": [],
+      "name": "Баянгол зочид буудал ХК",
+      "price": 9942,
+      "sector": "Зочид буудал, аялал",
+      "ticker": "BNG",
+      "tradedDaysPct90": 0.6333333333333333
+    },
+    {
+      "avgValue30": 6007254.9,
+      "components": {
+        "avgValue30": 18.8,
+        "bookYield": 87.5,
+        "debtToEquity": 93.8,
+        "dividendStability": 56.3,
+        "dividendYield": 100,
+        "earningsCv": 100,
+        "earningsYield": 87.5,
+        "return12m": 50,
+        "return6m": 56.3,
+        "roe": 43.8,
+        "tradedDaysPct90": 46.9
+      },
+      "factors": {
+        "dividend": 78.2,
+        "liquidity": 32.9,
+        "momentum": 53.2,
+        "quality": 79.2,
+        "value": 87.5
+      },
+      "missing": [],
+      "name": "Баянтээг ХК",
+      "price": 1478,
+      "sector": "Уул уурхай",
+      "ticker": "BTG",
+      "tradedDaysPct90": 0.6555555555555556
+    },
+    {
+      "avgValue30": 159284656.6,
+      "components": {
+        "avgValue30": 87.5,
+        "bookYield": 93.8,
+        "debtToEquity": 100,
+        "dividendStability": 78.1,
+        "dividendYield": 81.3,
+        "earningsCv": 50,
+        "earningsYield": 100,
+        "return12m": 12.5,
+        "return6m": 6.3,
+        "roe": 93.8,
+        "tradedDaysPct90": 75
+      },
+      "factors": {
+        "dividend": 79.7,
+        "liquidity": 81.3,
+        "momentum": 9.4,
+        "quality": 81.3,
+        "value": 96.9
+      },
+      "missing": [],
+      "name": "Монгол алт ХК",
+      "price": 6574,
+      "sector": "Уул уурхай",
+      "ticker": "ERS",
+      "tradedDaysPct90": 0.8444444444444444
+    },
+    {
+      "avgValue30": 41103693.93333333,
+      "components": {
+        "avgValue30": 75,
+        "bookYield": 100,
+        "debtToEquity": 100,
+        "dividendStability": 100,
+        "dividendYield": 50,
+        "earningsCv": 0,
+        "earningsYield": 100,
+        "return12m": 100,
+        "return6m": 50,
+        "roe": 100,
+        "tradedDaysPct90": 50
+      },
+      "factors": {
+        "dividend": 75,
+        "liquidity": 62.5,
+        "momentum": 75,
+        "quality": 66.7,
+        "value": 100
+      },
+      "missing": [],
+      "name": "Голомт Банк ХК",
+      "price": 12443,
+      "sector": "Банк",
+      "ticker": "GLMT",
+      "tradedDaysPct90": 0.6666666666666666
+    },
+    {
+      "avgValue30": 5328855.6,
+      "components": {
+        "avgValue30": 12.5,
+        "bookYield": 31.3,
+        "debtToEquity": 37.5,
+        "dividendStability": 3.1,
+        "dividendYield": 6.3,
+        "earningsCv": 31.3,
+        "earningsYield": 31.3,
+        "return12m": 87.5,
+        "return6m": 93.8,
+        "roe": 25,
+        "tradedDaysPct90": 6.3
+      },
+      "factors": {
+        "dividend": 4.7,
+        "liquidity": 9.4,
+        "momentum": 90.7,
+        "quality": 31.3,
+        "value": 31.3
+      },
+      "missing": [],
+      "name": "Говь ХК",
+      "price": 2151,
+      "sector": "Хөнгөн үйлдвэр",
+      "ticker": "GOV",
+      "tradedDaysPct90": 0.5333333333333333
+    },
+    {
+      "avgValue30": 2648300.8333333335,
+      "components": {
+        "avgValue30": 0,
+        "bookYield": 50,
+        "debtToEquity": 25,
+        "dividendStability": 100,
+        "dividendYield": 43.8,
+        "earningsCv": 62.5,
+        "earningsYield": 62.5,
+        "return12m": 75,
+        "return6m": 81.3,
+        "roe": 68.8,
+        "tradedDaysPct90": 0
+      },
+      "factors": {
+        "dividend": 71.9,
+        "liquidity": 0,
+        "momentum": 78.2,
+        "quality": 52.1,
+        "value": 56.3
+      },
+      "missing": [],
+      "name": "Гермес центр ХК",
+      "price": 1637,
+      "sector": "Үл хөдлөх хөрөнгө",
+      "ticker": "HRM",
+      "tradedDaysPct90": 0.5
+    },
+    {
+      "avgValue30": 64132321.733333334,
+      "components": {
+        "avgValue30": 68.8,
+        "bookYield": 37.5,
+        "debtToEquity": 31.3,
+        "dividendStability": 78.1,
+        "dividendYield": 56.3,
+        "earningsCv": 12.5,
+        "earningsYield": 0,
+        "return12m": 18.8,
+        "return6m": 25,
+        "roe": 6.3,
+        "tradedDaysPct90": 93.8
+      },
+      "factors": {
+        "dividend": 67.2,
+        "liquidity": 81.3,
+        "momentum": 21.9,
+        "quality": 16.7,
+        "value": 18.8
+      },
+      "missing": [],
+      "name": "Инвескор ББСБ ХК",
+      "price": 4407,
+      "sector": "ББСБ",
+      "ticker": "INV",
+      "tradedDaysPct90": 0.9111111111111111
+    },
+    {
+      "avgValue30": 7593227.966666667,
+      "components": {
+        "avgValue30": 0,
+        "bookYield": 25,
+        "debtToEquity": 50,
+        "dividendStability": 75,
+        "dividendYield": 75,
+        "earningsCv": 50,
+        "earningsYield": 25,
+        "return12m": 25,
+        "return6m": 100,
+        "roe": 0,
+        "tradedDaysPct90": 25
+      },
+      "factors": {
+        "dividend": 75,
+        "liquidity": 12.5,
+        "momentum": 62.5,
+        "quality": 33.3,
+        "value": 25
+      },
+      "missing": [],
+      "name": "Хаан банк ХК",
+      "price": 6267,
+      "sector": "Банк",
+      "ticker": "KHAN",
+      "tradedDaysPct90": 0.3888888888888889
+    },
+    {
+      "avgValue30": 4861202.1,
+      "components": {
+        "avgValue30": 6.3,
+        "bookYield": 6.3,
+        "debtToEquity": 0,
+        "dividendStability": 56.3,
+        "dividendYield": 68.8,
+        "earningsCv": 18.8,
+        "earningsYield": 12.5,
+        "return12m": 93.8,
+        "return6m": 50,
+        "roe": 12.5,
+        "tradedDaysPct90": 87.5
+      },
+      "factors": {
+        "dividend": 62.6,
+        "liquidity": 46.9,
+        "momentum": 71.9,
+        "quality": 10.4,
+        "value": 9.4
+      },
+      "missing": [],
+      "name": "ЛэндМН ББСБ ХК",
+      "price": 448.5,
+      "sector": "ББСБ",
+      "ticker": "LEND",
+      "tradedDaysPct90": 0.8888888888888888
+    },
+    {
+      "avgValue30": 141829523.16666666,
+      "components": {
+        "avgValue30": 81.3,
+        "bookYield": 75,
+        "debtToEquity": 43.8,
+        "dividendStability": 21.9,
+        "dividendYield": 6.3,
+        "earningsCv": 43.8,
+        "earningsYield": 56.3,
+        "return12m": 68.8,
+        "return6m": 62.5,
+        "roe": 50,
+        "tradedDaysPct90": 100
+      },
+      "factors": {
+        "dividend": 14.1,
+        "liquidity": 90.7,
+        "momentum": 65.7,
+        "quality": 45.9,
+        "value": 65.7
+      },
+      "missing": [],
+      "name": "Монголын цахилгаан холбоо ХК",
+      "price": 3407,
+      "sector": "Харилцаа холбоо",
+      "ticker": "MCH",
+      "tradedDaysPct90": 0.9888888888888889
+    },
+    {
+      "avgValue30": 5823660,
+      "components": {
+        "avgValue30": 66.7,
+        "bookYield": 66.7,
+        "debtToEquity": 0,
+        "dividendStability": 16.7,
+        "dividendYield": 16.7,
+        "earningsCv": 100,
+        "earningsYield": 100,
+        "return12m": 100,
+        "return6m": 100,
+        "roe": 66.7,
+        "tradedDaysPct90": 100
+      },
+      "factors": {
+        "dividend": 16.7,
+        "liquidity": 83.4,
+        "momentum": 100,
+        "quality": 55.6,
+        "value": 83.4
+      },
+      "missing": [],
+      "name": "Мик холдинг ХК",
+      "price": 312,
+      "sector": "Санхүүгийн үйлчилгээ",
+      "ticker": "MIK",
+      "tradedDaysPct90": 0.8888888888888888
+    },
+    {
+      "avgValue30": 32904664.733333334,
+      "components": {
+        "avgValue30": 50,
+        "bookYield": 0,
+        "debtToEquity": 6.3,
+        "dividendStability": 37.5,
+        "dividendYield": 25,
+        "earningsCv": 25,
+        "earningsYield": 25,
+        "return12m": 100,
+        "return6m": 87.5,
+        "roe": 81.3,
+        "tradedDaysPct90": 62.5
+      },
+      "factors": {
+        "dividend": 31.3,
+        "liquidity": 56.3,
+        "momentum": 93.8,
+        "quality": 37.5,
+        "value": 12.5
+      },
+      "missing": [],
+      "name": "Монгол шуудан ХК",
+      "price": 4829,
+      "sector": "Тээвэр, логистик",
+      "ticker": "MNP",
+      "tradedDaysPct90": 0.7
+    },
+    {
+      "avgValue30": 5166418.766666667,
+      "components": {
+        "avgValue30": 0,
+        "bookYield": 33.3,
+        "debtToEquity": 66.7,
+        "dividendStability": 100,
+        "dividendYield": 100,
+        "earningsCv": 0,
+        "earningsYield": 33.3,
+        "return12m": 0,
+        "return6m": 33.3,
+        "roe": 100,
+        "tradedDaysPct90": 66.7
+      },
+      "factors": {
+        "dividend": 100,
+        "liquidity": 33.4,
+        "momentum": 16.7,
+        "quality": 55.6,
+        "value": 33.3
+      },
+      "missing": [],
+      "name": "Монголын хөрөнгийн бирж ХК",
+      "price": 329.5,
+      "sector": "Санхүүгийн үйлчилгээ",
+      "ticker": "MSE",
+      "tradedDaysPct90": 0.8444444444444444
+    },
+    {
+      "avgValue30": 58449065,
+      "components": {
+        "avgValue30": 100,
+        "bookYield": 50,
+        "debtToEquity": 75,
+        "dividendStability": 0,
+        "dividendYield": 0,
+        "earningsCv": 75,
+        "earningsYield": 75,
+        "return12m": 75,
+        "return6m": 75,
+        "roe": 75,
+        "tradedDaysPct90": 100
+      },
+      "factors": {
+        "dividend": 0,
+        "liquidity": 100,
+        "momentum": 75,
+        "quality": 75,
+        "value": 62.5
+      },
+      "missing": [],
+      "name": "Төрийн Банк ХК",
+      "price": 5600,
+      "sector": "Банк",
+      "ticker": "SBM",
+      "tradedDaysPct90": 0.7888888888888889
+    },
+    {
+      "avgValue30": 7641767.4,
+      "components": {
+        "avgValue30": 25,
+        "bookYield": 68.8,
+        "debtToEquity": 56.3,
+        "dividendStability": 43.8,
+        "dividendYield": 93.8,
+        "earningsCv": 37.5,
+        "earningsYield": 43.8,
+        "return12m": 6.3,
+        "return6m": 12.5,
+        "roe": 18.8,
+        "tradedDaysPct90": 46.9
+      },
+      "factors": {
+        "dividend": 68.8,
+        "liquidity": 36,
+        "momentum": 9.4,
+        "quality": 37.5,
+        "value": 56.3
+      },
+      "missing": [],
+      "name": "Жуулчин дюти фрий ХК",
+      "price": 2239,
+      "sector": "Худалдаа",
+      "ticker": "SUL",
+      "tradedDaysPct90": 0.6555555555555556
+    },
+    {
+      "avgValue30": 11647784.033333333,
+      "components": {
+        "avgValue30": 31.3,
+        "bookYield": 62.5,
+        "debtToEquity": 81.3,
+        "dividendStability": 31.3,
+        "dividendYield": 31.3,
+        "earningsCv": 81.3,
+        "earningsYield": 75,
+        "return12m": 37.5,
+        "return6m": 43.8,
+        "roe": 62.5,
+        "tradedDaysPct90": 18.8
+      },
+      "factors": {
+        "dividend": 31.3,
+        "liquidity": 25.1,
+        "momentum": 40.7,
+        "quality": 75,
+        "value": 68.8
+      },
+      "missing": [],
+      "name": "Сүү ХК",
+      "price": 3184,
+      "sector": "Хүнс, ундаа",
+      "ticker": "SUU",
+      "tradedDaysPct90": 0.6
+    },
+    {
+      "avgValue30": 165971271.76666668,
+      "components": {
+        "avgValue30": 100,
+        "bookYield": 25,
+        "debtToEquity": 68.8,
+        "dividendStability": 56.3,
+        "dividendYield": 75,
+        "earningsCv": 0,
+        "earningsYield": 6.3,
+        "return12m": 81.3,
+        "return6m": 68.8,
+        "roe": 0,
+        "tradedDaysPct90": 68.8
+      },
+      "factors": {
+        "dividend": 65.7,
+        "liquidity": 84.4,
+        "momentum": 75.1,
+        "quality": 22.9,
+        "value": 15.7
+      },
+      "missing": [],
+      "name": "Талх чихэр ХК",
+      "price": 11718,
+      "sector": "Хүнс, ундаа",
+      "ticker": "TCK",
+      "tradedDaysPct90": 0.7444444444444445
+    },
+    {
+      "avgValue30": 7919910.066666666,
+      "components": {
+        "avgValue30": 25,
+        "bookYield": 75,
+        "debtToEquity": 0,
+        "dividendStability": 25,
+        "dividendYield": 100,
+        "earningsCv": 25,
+        "earningsYield": 50,
+        "return12m": 50,
+        "return6m": 0,
+        "roe": 50,
+        "tradedDaysPct90": 75
+      },
+      "factors": {
+        "dividend": 62.5,
+        "liquidity": 50,
+        "momentum": 25,
+        "quality": 25,
+        "value": 62.5
+      },
+      "missing": [],
+      "name": "Худалдаа Хөгжлийн банк",
+      "price": 1363,
+      "sector": "Банк",
+      "ticker": "TDB",
+      "tradedDaysPct90": 0.7666666666666667
+    },
+    {
+      "avgValue30": 15033394.233333332,
+      "components": {
+        "avgValue30": 37.5,
+        "bookYield": 100,
+        "debtToEquity": 87.5,
+        "dividendStability": 93.8,
+        "dividendYield": 87.5,
+        "earningsCv": 87.5,
+        "earningsYield": 93.8,
+        "return12m": 0,
+        "return6m": 0,
+        "roe": 75,
+        "tradedDaysPct90": 12.5
+      },
+      "factors": {
+        "dividend": 90.7,
+        "liquidity": 25,
+        "momentum": 0,
+        "quality": 83.3,
+        "value": 96.9
+      },
+      "missing": [],
+      "name": "Таван толгой ХК",
+      "price": 2965,
+      "sector": "Уул уурхай",
+      "ticker": "TTL",
+      "tradedDaysPct90": 0.5888888888888889
+    },
+    {
+      "avgValue30": 44265361.13333333,
+      "components": {
+        "avgValue30": 56.3,
+        "bookYield": 56.3,
+        "debtToEquity": 62.5,
+        "dividendStability": 3.1,
+        "dividendYield": 6.3,
+        "earningsCv": 56.3,
+        "earningsYield": 50,
+        "return12m": 43.8,
+        "return6m": 31.3,
+        "roe": 37.5,
+        "tradedDaysPct90": 28.1
+      },
+      "factors": {
+        "dividend": 4.7,
+        "liquidity": 42.2,
+        "momentum": 37.6,
+        "quality": 52.1,
+        "value": 53.2
+      },
+      "missing": [],
+      "name": "Улсын их дэлгүүр ХК",
+      "price": 13394,
+      "sector": "Худалдаа",
+      "ticker": "UID",
+      "tradedDaysPct90": 0.6333333333333333
+    },
+    {
+      "avgValue30": 8334613.033333333,
+      "components": {
+        "avgValue30": 50,
+        "bookYield": 0,
+        "debtToEquity": 25,
+        "dividendStability": 50,
+        "dividendYield": 25,
+        "earningsCv": 100,
+        "earningsYield": 0,
+        "return12m": 0,
+        "return6m": 25,
+        "roe": 25,
+        "tradedDaysPct90": 0
+      },
+      "factors": {
+        "dividend": 37.5,
+        "liquidity": 25,
+        "momentum": 12.5,
+        "quality": 50,
+        "value": 0
+      },
+      "missing": [],
+      "name": "Хас Банк",
+      "price": 25884,
+      "sector": "Банк",
+      "ticker": "XAC",
+      "tradedDaysPct90": 0.28888888888888886
+    }
+  ],
+  "sample": true
+}
