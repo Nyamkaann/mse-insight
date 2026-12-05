@@ -1,0 +1,206 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GlassPanel from '@/components/ui/GlassPanel.astro';
+import Badge from '@/components/ui/Badge.astro';
+import EmptyState from '@/components/ui/EmptyState.astro';
+import DataFreshness from '@/components/ui/DataFreshness';
+import {
+  loadDepositRate,
+  loadDividends,
+  loadFx,
+  loadInflation,
+  loadMetrics,
+  loadPolicyRate,
+  loadQuotes,
+  loadScores,
+  loadSecurities,
+  loadStatus,
+} from '@/lib/data/load';
+import { formatDateTimeULAT } from '@/lib/time';
+
+const status = loadStatus();
+const JOB_INFO: Record<string, { label: string; schedule: string }> = {
+  daily: { label: 'Өдөр бүр', schedule: '13:30 ба 04:00 ULAT' },
+  weekly: { label: 'Долоо хоног бүр', schedule: 'Даваа 09:00 ULAT' },
+  monthly: { label: 'Сар бүр', schedule: 'Сарын 3-нд 10:00 ULAT' },
+  compute: { label: 'Тооцоолол', schedule: 'daily-ийн дараа' },
+  intraday: { label: 'Арилжааны цагаар', schedule: 'Идэвхгүй (эх сурвалж хүлээгдэж байна)' },
+};
+const SOURCE_LABEL: Record<string, string> = {
+  fx: 'Албан ханш (Монголбанк)',
+  securities: 'Үнэт цаасны жагсаалт (open.mse.mn)',
+  disclosures: 'Мэдээлэл ил тод болгол (open.mse.mn)',
+  dividends: 'Ногдол ашгийн мэдээ (mse.mn)',
+  policyRate: 'Бодлогын хүү (Монголбанк)',
+  inflation: 'Инфляци (Монголбанк)',
+  depositRate: 'Хадгаламжийн хүү (stat.mongolbank.mn)',
+  gdp: 'ДНБ (гараар)',
+  metrics: 'Санхүүгийн үзүүлэлт',
+  scores: 'Factor оноо',
+  backtest: 'Backtest',
+};
+const jobs = Object.entries(status?.jobs ?? {}).sort(([a], [b]) => a.localeCompare(b));
+
+// Өгөгдлийн файлуудын шинэчлэлт
+const datasets = [
+  {
+    name: 'Үнэт цаасны жагсаалт',
+    file: loadSecurities(),
+    count: loadSecurities()?.securities.length,
+  },
+  { name: 'Ногдол ашиг', file: loadDividends(), count: loadDividends()?.dividends.length },
+  { name: 'Албан ханш', file: loadFx(), count: loadFx()?.series.length },
+  { name: 'Бодлогын хүү', file: loadPolicyRate(), count: loadPolicyRate()?.changes.length },
+  { name: 'Инфляци', file: loadInflation(), count: loadInflation()?.monthly.length },
+  { name: 'Хадгаламжийн хүү', file: loadDepositRate(), count: loadDepositRate()?.monthly.length },
+  { name: 'Live ханш', file: loadQuotes(), count: loadQuotes()?.quotes.length },
+];
+const metrics = loadMetrics();
+const scores = loadScores();
+---
+
+<BaseLayout title="Төлөв" description="Өгөгдөл татах ажлуудын сүүлийн төлөв, алдаа.">
+  <div class="space-y-6">
+    <header>
+      <h1 class="text-2xl font-semibold tracking-tight sm:text-3xl">Системийн төлөв</h1>
+      <p class="mt-1 text-fg-muted">
+        GitHub Actions-ийн ажил бүрийн сүүлийн ажиллагаа. Алдаа гарвал сайт хуучин өгөгдлөөрөө
+        ажилласаар байна.
+      </p>
+    </header>
+
+    {jobs.length === 0 ? (
+      <EmptyState
+        title="Төлвийн мэдээлэл алга"
+        description="data/meta/status.json үүсээгүй байна."
+      />
+    ) : (
+      <div class="grid gap-4 lg:grid-cols-2">
+        {jobs.map(([id, job]) => (
+          <GlassPanel
+            id={`job-${id}`}
+            title={JOB_INFO[id]?.label ?? id}
+            subtitle={JOB_INFO[id]?.schedule}
+          >
+            <Badge slot="actions" tone={job.ok ? 'up' : 'down'} size="md">
+              {job.ok ? '✓ Хэвийн' : '✕ Алдаатай'}
+            </Badge>
+            <dl class="mb-3 grid grid-cols-2 gap-3 text-sm">
+              <div>
+                <dt class="text-xs text-fg-muted">Сүүлд ажилласан</dt>
+                <dd class="num">{formatDateTimeULAT(job.lastRun)}</dd>
+              </div>
+              <div>
+                <dt class="text-xs text-fg-muted">Сүүлд амжилттай</dt>
+                <dd class="num">{job.lastSuccess ? formatDateTimeULAT(job.lastSuccess) : '—'}</dd>
+              </div>
+            </dl>
+            <ul class="divide-y divide-border text-sm">
+              {Object.entries(job.sources).map(([name, s]) => (
+                <li class="py-2">
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="flex items-center gap-2">
+                      <span
+                        aria-hidden="true"
+                        class:list={['size-2 rounded-full', s.ok ? 'bg-up' : 'bg-down']}
+                      />
+                      <span>{SOURCE_LABEL[name] ?? name}</span>
+                      <span class="sr-only">{s.ok ? 'амжилттай' : 'алдаатай'}</span>
+                    </span>
+                    <span class="num text-xs text-fg-muted">
+                      {s.records !== undefined && `${s.records} бичлэг · `}
+                      {s.changed ? 'шинэчлэгдсэн' : 'өөрчлөлтгүй'}
+                    </span>
+                  </div>
+                  {s.error && (
+                    <p class="mt-1 rounded-lg bg-down-soft px-2 py-1 font-mono text-xs break-all text-down">
+                      {s.error}
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </GlassPanel>
+        ))}
+      </div>
+    )}
+
+    <GlassPanel id="datasets" title="Өгөгдлийн багцууд">
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-border text-xs text-fg-muted">
+              <th scope="col" class="py-2 text-left font-semibold">
+                Өгөгдөл
+              </th>
+              <th scope="col" class="py-2 text-left font-semibold">
+                Эх сурвалж
+              </th>
+              <th scope="col" class="py-2 text-right font-semibold">
+                Бичлэг
+              </th>
+              <th scope="col" class="py-2 text-right font-semibold">
+                Татсан
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {datasets.map((d) => (
+              <tr class="border-b border-border last:border-0">
+                <th scope="row" class="py-2 text-left font-medium">
+                  {d.name} {d.file?.sample && <Badge tone="warn">жишээ</Badge>}
+                </th>
+                <td class="py-2 text-fg-muted">
+                  {d.file ? (
+                    <a class="hover:underline" href={d.file.sourceUrl} rel="noopener">
+                      {d.file.source}
+                    </a>
+                  ) : (
+                    '—'
+                  )}
+                </td>
+                <td class="num py-2 text-right">{d.count ?? '—'}</td>
+                <td class="py-2 text-right">
+                  {d.file ? (
+                    <DataFreshness
+                      client:visible
+                      asOf={d.file.fetchedAt}
+                      staleAfter={60 * 24 * 8}
+                      verbose={false}
+                    />
+                  ) : (
+                    '—'
+                  )}
+                </td>
+              </tr>
+            ))}
+            <tr class="border-b border-border">
+              <th scope="row" class="py-2 text-left font-medium">
+                Тооцоолсон үзүүлэлт {metrics?.sample && <Badge tone="warn">жишээ</Badge>}
+              </th>
+              <td class="py-2 text-fg-muted">compute-metrics</td>
+              <td class="num py-2 text-right">{metrics?.rows.length ?? '—'}</td>
+              <td class="num py-2 text-right text-xs text-fg-muted">
+                {metrics ? formatDateTimeULAT(metrics.generatedAt) : '—'}
+              </td>
+            </tr>
+            <tr>
+              <th scope="row" class="py-2 text-left font-medium">
+                Factor оноо {scores?.sample && <Badge tone="warn">жишээ</Badge>}
+              </th>
+              <td class="py-2 text-fg-muted">compute-scores</td>
+              <td class="num py-2 text-right">{scores?.rows.length ?? '—'}</td>
+              <td class="num py-2 text-right text-xs text-fg-muted">
+                {scores ? formatDateTimeULAT(scores.generatedAt) : '—'}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <span slot="footer">
+        Live ханш GitHub Actions-ийн хуваарийн дагуу 5–15 минут хоцорч болно. Алдааны дэлгэрэнгүйг
+        repo-ийн Issues (label: scrape-failure)-ээс харна.
+      </span>
+    </GlassPanel>
+  </div>
+</BaseLayout>

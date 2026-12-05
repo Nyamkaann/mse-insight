@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import EmptyState from '@/components/ui/EmptyState.astro';
+import { url } from '@/lib/url';
+---
+
+<BaseLayout title="Хуудас олдсонгүй">
+  <h1 class="sr-only">Хуудас олдсонгүй</h1>
+  <div class="glass mx-auto max-w-lg rounded-2xl">
+    <EmptyState
+      title="Хуудас олдсонгүй"
+      description="Хаяг буруу эсвэл хувьцаа бүртгэлээс хасагдсан байж магадгүй."
+      icon="?"
+    >
+      <a
+        href={url('/stocks')}
+        class="mt-3 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-fg"
+      >
+        Хувьцааны жагсаалт руу
+      </a>
+    </EmptyState>
+  </div>
+</BaseLayout>
