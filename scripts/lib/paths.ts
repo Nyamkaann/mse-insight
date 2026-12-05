@@ -18,6 +18,8 @@ export const DATA_PATHS = {
   top20: d('market', 'top20.json'),
   metrics: d('derived', 'metrics.json'),
   sectorMedians: d('derived', 'sector-medians.json'),
+  scores: d('derived', 'scores.json'),
+  backtest: d('derived', 'backtest.json'),
   pricesDir: d('prices', 'daily'),
   financialsDir: d('financials'),
   quotes: join(ROOT, 'public', 'data', 'live', 'quotes.json'),

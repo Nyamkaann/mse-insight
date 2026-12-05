@@ -20,12 +20,14 @@
     "test:coverage": "vitest run --coverage",
     "prepare": "husky",
     "scrape:intraday": "tsx scripts/jobs/intraday.ts",
-    "scrape:daily": "tsx scripts/jobs/daily.ts; s=$?; tsx scripts/jobs/compute-metrics.ts && exit $s",
+    "scrape:daily": "tsx scripts/jobs/daily.ts; s=$?; tsx scripts/jobs/compute-metrics.ts && tsx scripts/jobs/compute-scores.ts && exit $s",
     "scrape:weekly": "tsx scripts/jobs/weekly.ts",
     "scrape:monthly": "tsx scripts/jobs/monthly.ts",
     "typecheck:scripts": "tsc --noEmit -p tsconfig.scripts.json",
     "seed:sample": "tsx scripts/seed/generate-sample.ts",
-    "compute:metrics": "tsx scripts/jobs/compute-metrics.ts"
+    "compute:metrics": "tsx scripts/jobs/compute-metrics.ts",
+    "backfill:dividends": "tsx scripts/jobs/backfill-dividends.ts",
+    "compute:scores": "tsx scripts/jobs/compute-scores.ts"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",

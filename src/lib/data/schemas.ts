@@ -209,6 +209,54 @@ export const sectorMediansFile = z.object({
   sectors: z.record(z.string(), z.record(z.string(), z.number().nullable())),
 });
 
+// ---------- Factor оноо ----------
+const factorRecord = z.object({
+  value: z.number(),
+  quality: z.number(),
+  dividend: z.number(),
+  liquidity: z.number(),
+  momentum: z.number(),
+});
+export const scoreRow = z.object({
+  ticker,
+  name: z.string(),
+  sector: z.string().nullable(),
+  price: z.number().nullable(),
+  avgValue30: z.number().nullable(),
+  tradedDaysPct90: z.number().nullable(),
+  factors: factorRecord,
+  missing: z.array(z.string()),
+  components: z.record(z.string(), z.number()),
+});
+export const scoresFile = z.object({
+  asOf: isoDate,
+  generatedAt: isoDateTime,
+  sample: z.boolean(),
+  rows: z.array(scoreRow),
+});
+
+// ---------- Backtest ----------
+const stats = z.object({
+  months: z.number().int(),
+  totalReturn: z.number(),
+  cagr: z.number().nullable(),
+  volatility: z.number().nullable(),
+  maxDrawdown: z.number(),
+});
+export const backtestFile = z.object({
+  asOf: isoDate,
+  generatedAt: isoDateTime,
+  sample: z.boolean(),
+  profile: z.string(),
+  costPerTrade: z.number(),
+  rebalance: z.literal('monthly'),
+  series: z.array(z.object({ date: isoDate, strategy: z.number(), top20: z.number().nullable(), deposit: z.number() })),
+  stats: z.object({ strategy: stats, top20: stats.nullable(), deposit: stats }),
+  avgHoldings: z.number(),
+  avgTurnover: z.number(),
+  lastHoldings: z.record(z.string(), z.number()),
+});
+
 // ---------- Job төлөв ----------
 export const sourceStatus = z.object({
   ok: z.boolean(),
@@ -247,6 +295,9 @@ export type IndexFile = z.infer<typeof indexFile>;
 export type StockMetricsRow = z.infer<typeof stockMetricsRow>;
 export type MetricsFile = z.infer<typeof metricsFile>;
 export type SectorMediansFile = z.infer<typeof sectorMediansFile>;
+export type ScoreRow = z.infer<typeof scoreRow>;
+export type ScoresFile = z.infer<typeof scoresFile>;
+export type BacktestFile = z.infer<typeof backtestFile>;
 export type StatusFile = z.infer<typeof statusFile>;
 export type JobStatus = z.infer<typeof jobStatus>;
 export type SourceStatus = z.infer<typeof sourceStatus>;
