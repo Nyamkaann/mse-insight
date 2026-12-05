@@ -33,6 +33,7 @@ jobs:
       - run: pnpm typecheck:scripts
       - run: pnpm verify:data
       - run: pnpm test:coverage
+      - run: pnpm test:py
       - run: pnpm build
 
   e2e:

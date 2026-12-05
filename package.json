@@ -29,7 +29,9 @@
     "backfill:dividends": "tsx scripts/jobs/backfill-dividends.ts",
     "compute:scores": "tsx scripts/jobs/compute-scores.ts",
     "test:e2e": "playwright test",
-    "verify:data": "tsx scripts/jobs/verify-data.ts"
+    "verify:data": "tsx scripts/jobs/verify-data.ts",
+    "import:prices": "python3 scripts/py/import_prices.py prices imports/prices && pnpm compute:metrics && pnpm compute:scores && pnpm verify:data",
+    "test:py": "python3 -m unittest discover -s scripts/py"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
