@@ -18,16 +18,15 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
   description="MSE хувьцааг санхүүгийн үзүүлэлтээр шүүх, эрэмбэлэх."
 >
   <div class="space-y-5">
-    <header>
-      <h1 class="text-2xl font-semibold tracking-tight sm:text-3xl">Хувьцааны жагсаалт</h1>
-      <p class="mt-1 text-fg-muted">
-        Үзүүлэлтээр шүүж эрэмбэлнэ. Шүүлтүүр URL-д хадгалагдах тул линкээр хуваалцаж болно.
-        {metrics && <span class="lbl ml-1">· {metrics.asOf}</span>}
-      </p>
-    </header>
     {metrics?.sample && <SampleBanner />}
     {rows.length ? (
-      <Screener client:load rows={rows} sectors={sectors} basePath={basePath} />
+      <Screener
+        client:load
+        asOf={metrics?.asOf ?? null}
+        rows={rows}
+        sectors={sectors}
+        basePath={basePath}
+      />
     ) : (
       <EmptyState
         title="Үзүүлэлт тооцоогүй байна"

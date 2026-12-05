@@ -17,10 +17,12 @@ import {
   metricSourceNote,
   type MetricKey,
 } from '@/lib/metric-defs';
-import { direction } from '@/lib/format';
-import { InfoTip } from '@/components/ui/Tooltip';
+import { chipClass, Delta } from '@/components/ui/dash';
+import { median } from '@/lib/core/metrics';
+import { abbreviate, direction, formatNumber, formatPercent } from '@/lib/format';
 
 interface Props {
+  asOf?: string | null;
   rows: StockMetricsRow[];
   sectors: string[];
   basePath: string;
@@ -52,6 +54,7 @@ const MAX_COMPARE = 5;
 const features = tableFeatures({ rowSortingFeature, sortedRowModel: createSortedRowModel() });
 type Features = typeof features;
 
+const MONEY = new Set(['money', 'moneyShort']);
 const COLORED: MetricKey[] = ['change1d', 'epsGrowth', 'return6m', 'return12m'];
 
 export function readUrl(search: string): {
@@ -143,6 +146,7 @@ export default function Screener(props: Props) {
 }
 
 function ScreenerInner({
+  asOf,
   rows,
   sectors,
   basePath,
@@ -152,6 +156,8 @@ function ScreenerInner({
   const [cols, setCols] = useState<MetricKey[]>(initial.cols);
   const [sorting, setSorting] = useState<SortingState>(initial.sorting);
   const [selected, setSelected] = useState<string[]>([]);
+  // Mobile дээр шүүлтүүрийг анхдагчаар нуух (жагсаалт эхэнд харагдана)
+  const [showFilters, setShowFilters] = useState(false);
 
   // state → URL (mount үед бичихгүй: state нь URL-тэй аль хэдийн ижил)
   const mounted = useRef(false);
@@ -195,20 +201,20 @@ function ScreenerInner({
         cell: ({ row }) => (
           <a
             href={`${basePath}/stocks/${row.original.ticker}`}
-            className="group flex min-w-40 flex-col"
+            className="group flex min-w-28 flex-col"
           >
-            <span className="flex items-center gap-1.5 font-semibold group-hover:text-accent">
-              {row.original.ticker}
+            <span className="font-bold group-hover:text-accent">{row.original.ticker}</span>
+            <span className="flex items-center gap-1.5 text-xs whitespace-nowrap text-fg-muted">
+              {row.original.sector ?? '—'}
               {row.original.illiquid && (
                 <span
-                  className="rounded-full bg-warn-soft px-1.5 py-px text-[10px] font-medium text-warn"
+                  className="rounded-full bg-warn-soft px-1.5 py-px text-[10px] font-semibold text-warn"
                   title="Хөрвөх чадвар сул: 30 өдрийн дундаж арилжаа эсвэл арилжаа хийгдсэн өдрийн хувь босгоос доош"
                 >
-                  Хөрвөх чадвар сул
+                  Сул арилжаа
                 </span>
               )}
             </span>
-            <span className="truncate text-xs text-fg-muted">{row.original.sector ?? '—'}</span>
           </a>
         ),
       },
@@ -228,6 +234,7 @@ function ScreenerInner({
           header: () => (
             <span className="inline-flex items-center gap-1" title={def.label}>
               {def.short}
+              {MONEY.has(def.format) && <span className="font-normal">₮</span>}
             </span>
           ),
           cell: ({ row }) => {
@@ -240,6 +247,9 @@ function ScreenerInner({
               >
                 {key === 'pe' && row.original.negativeEarnings ? (
                   <span className="text-fg-muted">алдагдал</span>
+                ) : MONEY.has(def.format) ? (
+                  // ₮ тэмдгийг толгойд нэг удаа харуулна (хүснэгтийг нягт байлгах)
+                  formatMetric(v, def.format).replace(/\s?₮$/, '')
                 ) : (
                   formatMetric(v, def.format)
                 )}
@@ -263,245 +273,355 @@ function ScreenerInner({
 
   const inputCls =
     'glass-flat w-full rounded-xl px-3 py-2 text-sm placeholder:text-fg-muted focus:border-[var(--accent)] focus:outline-none';
+  const activeFilters =
+    filters.sectors.length +
+    [filters.peMax, filters.pbMax, filters.roeMin, filters.dyMin, filters.deMax].filter(Boolean)
+      .length +
+    Number(filters.liquidOnly) +
+    Number(!!filters.q);
+
+  // KPI: шүүлтүүрт тэнцсэн хувьцаанууд
+  const kpi = {
+    cap: data.reduce((a, r) => a + (r.marketCap ?? 0), 0),
+    pe: median(data.map((r) => r.pe)),
+    roe: median(data.map((r) => r.roe)),
+    dy: median(data.map((r) => r.dividendYield)),
+    illiquid: data.filter((r) => r.illiquid).length,
+  };
+  const all = {
+    pe: median(rows.map((r) => r.pe)),
+    roe: median(rows.map((r) => r.roe)),
+    dy: median(rows.map((r) => r.dividendYield)),
+  };
+  const vsAll = (v: number | null, base: number | null, points: boolean, hib: boolean) => (
+    <Delta
+      value={v === null || base === null ? null : points ? v - base : base ? v / base - 1 : null}
+      points={points}
+      higherIsBetter={hib}
+      suffix="зах зээлээс"
+    />
+  );
 
   return (
-    <div className="space-y-4">
-      {/* Шүүлтүүр */}
-      <div className="glass space-y-4 rounded-2xl p-4">
-        <div className="flex flex-wrap items-end gap-3">
-          <label className="min-w-48 flex-1">
-            <span className="lbl">Хайх</span>
-            <input
-              className={`${inputCls} mt-1`}
-              type="search"
-              placeholder="Тикер эсвэл нэр"
-              value={filters.q}
-              onChange={(e) => set('q', e.target.value)}
-            />
-          </label>
-          {(
-            [
-              ['peMax', 'P/E ≤'],
-              ['pbMax', 'P/B ≤'],
-              ['roeMin', 'ROE ≥ %'],
-              ['dyMin', 'Өгөөж ≥ %'],
-              ['deMax', 'D/E ≤'],
-            ] as const
-          ).map(([k, label]) => (
-            <label key={k} className="w-24">
-              <span className="lbl">{label}</span>
-              <input
-                className={`${inputCls} num mt-1`}
-                inputMode="decimal"
-                value={filters[k]}
-                onChange={(e) => set(k, e.target.value.replace(/[^\d.]/g, ''))}
-              />
-            </label>
-          ))}
-          <label className="flex items-center gap-2 pb-2 text-sm">
-            <input
-              type="checkbox"
-              className="size-4 accent-[var(--accent)]"
-              checked={filters.liquidOnly}
-              onChange={(e) => set('liquidOnly', e.target.checked)}
-            />
-            Хөрвөх чадвар сайныг л харуулах
-          </label>
-        </div>
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center gap-3 lg:pl-[304px]">
+        <h1 className="mr-2 text-3xl font-bold tracking-tight">Хувьцааны жагсаалт</h1>
+        <span
+          className="glass-flat num rounded-full px-4 py-1.5 text-sm font-bold"
+          aria-live="polite"
+        >
+          {data.length} <span className="font-medium text-fg-muted">/ {rows.length}</span>
+        </span>
+        {activeFilters > 0 && (
+          <button
+            type="button"
+            onClick={() => setFilters(EMPTY)}
+            className="text-sm font-semibold text-accent hover:underline"
+          >
+            Цэвэрлэх ({activeFilters})
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={() => setShowFilters((v) => !v)}
+          aria-expanded={showFilters}
+          aria-controls="screener-filters"
+          className={`${chipClass(showFilters)} lg:hidden`}
+        >
+          Шүүлтүүр{activeFilters > 0 ? ` (${activeFilters})` : ''}
+        </button>
+        <label className="ml-auto w-full sm:w-72">
+          <span className="sr-only">Хайх</span>
+          <input
+            className={inputCls}
+            type="search"
+            placeholder="Тикер эсвэл нэрээр хайх…"
+            value={filters.q}
+            onChange={(e) => set('q', e.target.value)}
+          />
+        </label>
+      </div>
 
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Салбар">
-          <span className="lbl mr-1">Салбар</span>
-          {sectors.map((s) => {
-            const on = filters.sectors.includes(s);
-            return (
-              <button
-                key={s}
-                type="button"
-                aria-pressed={on}
-                onClick={() =>
-                  set(
-                    'sectors',
-                    on ? filters.sectors.filter((x) => x !== s) : [...filters.sectors, s],
-                  )
-                }
-                className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${on ? 'border-transparent bg-accent text-accent-fg' : 'border-border text-fg-muted hover:text-fg'}`}
-              >
-                {s}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
-          <p className="text-sm text-fg-muted" aria-live="polite">
-            <span className="num font-semibold text-fg">{data.length}</span> / {rows.length} хувьцаа
-          </p>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setFilters(EMPTY)}
-              className="rounded-lg px-3 py-1.5 text-sm text-fg-muted hover:text-fg"
-            >
-              Цэвэрлэх
-            </button>
-            <details className="relative">
-              <summary className="glass-flat cursor-pointer list-none rounded-lg px-3 py-1.5 text-sm">
-                Багана ▾
-              </summary>
-              <div className="glass-overlay absolute right-0 z-30 mt-2 grid max-h-80 w-64 gap-1 overflow-auto rounded-xl p-3">
-                {METRICS.map((m) => (
-                  <label key={m.key} className="flex items-center gap-2 text-sm">
-                    <input
-                      type="checkbox"
-                      className="size-4 accent-[var(--accent)]"
-                      checked={cols.includes(m.key)}
-                      onChange={(e) =>
-                        setCols((c) =>
-                          e.target.checked ? [...c, m.key] : c.filter((x) => x !== m.key),
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
+        <aside
+          id="screener-filters"
+          className={`min-w-0 space-y-6 lg:sticky lg:top-20 lg:block lg:self-start ${showFilters ? '' : 'hidden'}`}
+          aria-label="Шүүлтүүр"
+        >
+          <section className="glass space-y-5 rounded-3xl p-5">
+            <div>
+              <h2 className="lbl mb-3">Салбар</h2>
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Салбар">
+                <button
+                  type="button"
+                  aria-pressed={filters.sectors.length === 0}
+                  onClick={() => set('sectors', [])}
+                  className={chipClass(filters.sectors.length === 0)}
+                >
+                  Бүгд
+                </button>
+                {sectors.map((x) => {
+                  const on = filters.sectors.includes(x);
+                  return (
+                    <button
+                      key={x}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() =>
+                        set(
+                          'sectors',
+                          on ? filters.sectors.filter((y) => y !== x) : [...filters.sectors, x],
                         )
                       }
+                      className={chipClass(on)}
+                    >
+                      {x}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="border-t border-border pt-4">
+              <h2 className="lbl mb-3">Үзүүлэлтийн муж</h2>
+              <div className="grid grid-cols-2 gap-3">
+                {(
+                  [
+                    ['peMax', 'P/E ≤'],
+                    ['pbMax', 'P/B ≤'],
+                    ['roeMin', 'ROE ≥ %'],
+                    ['dyMin', 'Өгөөж ≥ %'],
+                    ['deMax', 'D/E ≤'],
+                  ] as const
+                ).map(([k, label]) => (
+                  <label key={k}>
+                    <span className="text-xs font-semibold text-fg-muted">{label}</span>
+                    <input
+                      className={`${inputCls} num mt-1`}
+                      inputMode="decimal"
+                      placeholder="—"
+                      value={filters[k]}
+                      onChange={(e) => set(k, e.target.value.replace(/[^\d.]/g, ''))}
                     />
-                    {m.label}
                   </label>
                 ))}
               </div>
-            </details>
-          </div>
+              <label className="mt-4 flex cursor-pointer items-center gap-3 rounded-xl bg-surface-strong px-3 py-2.5 text-sm font-semibold">
+                <input
+                  type="checkbox"
+                  className="size-5 accent-[var(--accent)]"
+                  checked={filters.liquidOnly}
+                  onChange={(e) => set('liquidOnly', e.target.checked)}
+                />
+                Хөрвөх чадвар сайныг л
+              </label>
+            </div>
+          </section>
+
+          <section className="glass rounded-3xl p-5">
+            <h2 className="lbl mb-3">Багана</h2>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Багана">
+              {METRICS.map((m) => {
+                const on = cols.includes(m.key);
+                return (
+                  <button
+                    key={m.key}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() =>
+                      setCols((c) => (on ? c.filter((x) => x !== m.key) : [...c, m.key]))
+                    }
+                    className={chipClass(on)}
+                  >
+                    {m.short}
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        </aside>
+
+        <div className="min-w-0 space-y-6">
+          <section
+            className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4"
+            aria-label="Шүүлтүүрийн нэгтгэл"
+          >
+            <div className="glass rounded-3xl p-4 sm:p-5">
+              <p className="lbl">Үнэлгээ, ₮</p>
+              <p className="num mt-2 text-xl font-bold whitespace-nowrap sm:text-3xl">
+                {abbreviate(kpi.cap)}
+              </p>
+              <p className="mt-1 text-xs text-fg-muted sm:text-sm">
+                {data.length} хувьцаа{kpi.illiquid > 0 && ` · ${kpi.illiquid} нь хөрвөх чадвар сул`}
+              </p>
+            </div>
+            <div className="glass rounded-3xl p-4 sm:p-5">
+              <p className="lbl">Медиан P/E</p>
+              <p className="num mt-2 text-xl font-bold sm:text-3xl">
+                {kpi.pe === null ? '—' : `${formatNumber(kpi.pe, { min: 1, max: 1 })}x`}
+              </p>
+              <p className="mt-1 text-xs sm:text-sm">{vsAll(kpi.pe, all.pe, false, false)}</p>
+            </div>
+            <div className="glass rounded-3xl p-4 sm:p-5">
+              <p className="lbl">Медиан ROE</p>
+              <p className="num mt-2 text-xl font-bold sm:text-3xl">
+                {formatPercent(kpi.roe, { digits: 1 })}
+              </p>
+              <p className="mt-1 text-xs sm:text-sm">{vsAll(kpi.roe, all.roe, true, true)}</p>
+            </div>
+            <div className="glass rounded-3xl p-4 sm:p-5">
+              <p className="lbl">Медиан ногдол ашгийн өгөөж</p>
+              <p className="num mt-2 text-xl font-bold sm:text-3xl">
+                {formatPercent(kpi.dy, { digits: 1 })}
+              </p>
+              <p className="mt-1 text-xs sm:text-sm">{vsAll(kpi.dy, all.dy, true, true)}</p>
+            </div>
+          </section>
+
+          <section className="glass overflow-hidden rounded-3xl" aria-labelledby="screener-title">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-5">
+              <h2 id="screener-title" className="text-lg font-bold">
+                Хувьцаа{' '}
+                {asOf && <span className="text-sm font-normal text-fg-muted">· {asOf}</span>}
+              </h2>
+              <span className="lbl">Толгой дээр дарж эрэмбэлнэ · ☐ харьцуулах</span>
+            </div>
+
+            <div className="relative mt-3 hidden overflow-x-auto md:block">
+              <table className="w-full text-sm">
+                <thead>
+                  {table.getHeaderGroups().map((hg) => (
+                    <tr key={hg.id} className="border-b border-border">
+                      {hg.headers.map((h) => {
+                        const sorted = h.column.getIsSorted();
+                        const canSort = h.column.getCanSort();
+                        const def = METRIC_BY_KEY[h.column.id as MetricKey];
+                        return (
+                          <th
+                            key={h.id}
+                            scope="col"
+                            aria-sort={
+                              sorted === 'asc'
+                                ? 'ascending'
+                                : sorted === 'desc'
+                                  ? 'descending'
+                                  : undefined
+                            }
+                            className={`px-2 py-3 text-xs font-semibold whitespace-nowrap text-fg-muted first:pl-5 last:pr-5 ${h.column.id === 'ticker' || h.column.id === 'select' ? 'text-left' : 'text-right'}`}
+                          >
+                            <span className="inline-flex items-center gap-1">
+                              {canSort ? (
+                                <button
+                                  type="button"
+                                  onClick={h.column.getToggleSortingHandler()}
+                                  title={def ? `${def.label}: ${def.formula}` : undefined}
+                                  className="inline-flex items-center gap-1 hover:text-fg"
+                                >
+                                  {flexRender(h.column.columnDef.header, h.getContext())}
+                                  <span aria-hidden="true">
+                                    {sorted === 'asc' ? '↑' : sorted === 'desc' ? '↓' : '↕'}
+                                  </span>
+                                </button>
+                              ) : (
+                                flexRender(h.column.columnDef.header, h.getContext())
+                              )}
+                            </span>
+                          </th>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                </thead>
+                <tbody>
+                  {sortedRows.map((row) => (
+                    <tr
+                      key={row.id}
+                      className={`border-b border-border last:border-0 hover:bg-surface-hover ${selected.includes(row.original.ticker) ? 'bg-accent-soft' : ''}`}
+                    >
+                      {row.getAllCells().map((cell) => (
+                        <td
+                          key={cell.id}
+                          className={`px-2 py-3 first:pl-5 last:pr-5 ${cell.column.id === 'ticker' || cell.column.id === 'select' ? 'text-left' : 'text-right'}`}
+                        >
+                          {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {sortedRows.length === 0 && (
+                <p className="py-10 text-center text-sm text-fg-muted">
+                  Шүүлтүүрт тохирох хувьцаа алга
+                </p>
+              )}
+            </div>
+
+            <ul className="space-y-3 p-4 md:hidden">
+              {sortedRows.map(({ original: r }) => (
+                <li key={r.ticker} className="rounded-2xl bg-surface-strong p-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <a href={`${basePath}/stocks/${r.ticker}`} className="min-w-0">
+                      <p className="font-bold">{r.ticker}</p>
+                      <p className="truncate text-xs text-fg-muted">{r.name}</p>
+                    </a>
+                    <div className="text-right">
+                      <p className="num font-bold">{formatMetric(r.price, 'money')}</p>
+                      <p
+                        className={`num text-xs font-semibold ${valueClass('change1d', r.change1d)}`}
+                      >
+                        {formatMetric(r.change1d, 'percentSigned')}
+                      </p>
+                    </div>
+                  </div>
+                  {r.illiquid && (
+                    <p className="mt-2 inline-block rounded-full bg-warn-soft px-2 py-0.5 text-[11px] font-semibold text-warn">
+                      Хөрвөх чадвар сул
+                    </p>
+                  )}
+                  <dl className="mt-3 grid grid-cols-3 gap-2 text-xs">
+                    {cols
+                      .filter((k) => k !== 'price' && k !== 'change1d')
+                      .slice(0, 6)
+                      .map((k) => (
+                        <div key={k}>
+                          <dt className="text-fg-muted">{METRIC_BY_KEY[k].short}</dt>
+                          <dd className={`num font-semibold ${valueClass(k, r[k])}`}>
+                            {formatMetric(r[k], METRIC_BY_KEY[k].format)}
+                          </dd>
+                        </div>
+                      ))}
+                  </dl>
+                  <label className="mt-3 flex items-center gap-2 text-xs text-fg-muted">
+                    <input
+                      type="checkbox"
+                      className="size-4 accent-[var(--accent)]"
+                      checked={selected.includes(r.ticker)}
+                      disabled={!selected.includes(r.ticker) && selected.length >= MAX_COMPARE}
+                      onChange={() => toggleSelect(r.ticker)}
+                    />
+                    Харьцуулах
+                  </label>
+                </li>
+              ))}
+              {sortedRows.length === 0 && (
+                <li className="py-6 text-center text-sm text-fg-muted">
+                  Шүүлтүүрт тохирох хувьцаа алга
+                </li>
+              )}
+            </ul>
+            <p className="px-5 py-4 text-xs text-fg-muted">
+              Хөрвөх чадвар сул: 30 өдрийн дундаж арилжаа эсвэл арилжаа хийгдсэн өдрийн хувь босгоос
+              доош. Томьёо: баганын толгой дээр hover хийх эсвэл /methodology.
+            </p>
+          </section>
         </div>
       </div>
 
-      {/* Desktop хүснэгт */}
-      <div className="glass hidden overflow-x-auto rounded-2xl md:block">
-        <table className="w-full text-sm">
-          <thead>
-            {table.getHeaderGroups().map((hg) => (
-              <tr key={hg.id} className="border-b border-border">
-                {hg.headers.map((h) => {
-                  const sorted = h.column.getIsSorted();
-                  const canSort = h.column.getCanSort();
-                  const def = METRIC_BY_KEY[h.column.id as MetricKey];
-                  return (
-                    <th
-                      key={h.id}
-                      scope="col"
-                      aria-sort={
-                        sorted === 'asc'
-                          ? 'ascending'
-                          : sorted === 'desc'
-                            ? 'descending'
-                            : undefined
-                      }
-                      className={`px-3 py-2.5 text-xs font-semibold text-fg-muted ${h.column.id === 'ticker' || h.column.id === 'select' ? 'text-left' : 'text-right'}`}
-                    >
-                      <span className="inline-flex items-center gap-1">
-                        {canSort ? (
-                          <button
-                            type="button"
-                            onClick={h.column.getToggleSortingHandler()}
-                            className="inline-flex items-center gap-1 hover:text-fg"
-                          >
-                            {flexRender(h.column.columnDef.header, h.getContext())}
-                            <span aria-hidden="true">
-                              {sorted === 'asc' ? '▲' : sorted === 'desc' ? '▼' : ''}
-                            </span>
-                          </button>
-                        ) : (
-                          flexRender(h.column.columnDef.header, h.getContext())
-                        )}
-                        {def && (
-                          <InfoTip
-                            label={`${def.label}: томьёо`}
-                            content={
-                              <>
-                                <strong>{def.label}</strong>
-                                <br />
-                                {def.formula}
-                              </>
-                            }
-                          />
-                        )}
-                      </span>
-                    </th>
-                  );
-                })}
-              </tr>
-            ))}
-          </thead>
-          <tbody>
-            {sortedRows.map((row) => (
-              <tr
-                key={row.id}
-                className="border-b border-border last:border-0 hover:bg-surface-hover"
-              >
-                {row.getAllCells().map((cell) => (
-                  <td
-                    key={cell.id}
-                    className={`px-3 py-2.5 ${cell.column.id === 'ticker' || cell.column.id === 'select' ? 'text-left' : 'text-right'}`}
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {sortedRows.length === 0 && (
-          <p className="py-10 text-center text-sm text-fg-muted">Шүүлтүүрт тохирох хувьцаа алга</p>
-        )}
-      </div>
-
-      {/* Mobile карт */}
-      <ul className="space-y-3 md:hidden">
-        {sortedRows.map(({ original: r }) => (
-          <li key={r.ticker} className="glass-flat rounded-2xl p-4">
-            <div className="flex items-start justify-between gap-3">
-              <a href={`${basePath}/stocks/${r.ticker}`} className="min-w-0">
-                <p className="font-semibold">{r.ticker}</p>
-                <p className="truncate text-xs text-fg-muted">{r.name}</p>
-              </a>
-              <div className="text-right">
-                <p className="num font-semibold">{formatMetric(r.price, 'money')}</p>
-                <p className={`num text-xs ${valueClass('change1d', r.change1d)}`}>
-                  {formatMetric(r.change1d, 'percentSigned')}
-                </p>
-              </div>
-            </div>
-            {r.illiquid && (
-              <p className="mt-2 inline-block rounded-full bg-warn-soft px-2 py-0.5 text-[11px] font-medium text-warn">
-                Хөрвөх чадвар сул
-              </p>
-            )}
-            <dl className="mt-3 grid grid-cols-3 gap-2 text-xs">
-              {cols
-                .filter((k) => k !== 'price' && k !== 'change1d')
-                .slice(0, 6)
-                .map((k) => (
-                  <div key={k}>
-                    <dt className="text-fg-muted">{METRIC_BY_KEY[k].short}</dt>
-                    <dd className={`num font-medium ${valueClass(k, r[k])}`}>
-                      {formatMetric(r[k], METRIC_BY_KEY[k].format)}
-                    </dd>
-                  </div>
-                ))}
-            </dl>
-            <label className="mt-3 flex items-center gap-2 text-xs text-fg-muted">
-              <input
-                type="checkbox"
-                className="size-4 accent-[var(--accent)]"
-                checked={selected.includes(r.ticker)}
-                disabled={!selected.includes(r.ticker) && selected.length >= MAX_COMPARE}
-                onChange={() => toggleSelect(r.ticker)}
-              />
-              Харьцуулах
-            </label>
-          </li>
-        ))}
-      </ul>
-
       {selected.length > 0 && (
-        <div className="glass-overlay fixed inset-x-4 bottom-20 z-40 mx-auto flex max-w-xl items-center justify-between gap-3 rounded-2xl px-4 py-3 md:bottom-6">
+        <div className="glass-overlay fixed inset-x-4 bottom-20 z-40 mx-auto flex max-w-xl items-center justify-between gap-3 rounded-full py-2 pr-2 pl-5 md:bottom-6">
           <p className="text-sm">
-            <span className="font-semibold">{selected.join(', ')}</span>
+            <span className="font-bold">{selected.join(', ')}</span>
             <span className="text-fg-muted">
               {' '}
               · {selected.length}/{MAX_COMPARE}
@@ -511,16 +631,16 @@ function ScreenerInner({
             <button
               type="button"
               onClick={() => setSelected([])}
-              className="rounded-lg px-3 py-1.5 text-sm text-fg-muted hover:text-fg"
+              className="rounded-full px-3 py-1.5 text-sm font-semibold text-fg-muted hover:text-fg"
             >
               Болих
             </button>
             <a
               href={`${basePath}/compare?t=${selected.join(',')}`}
               aria-disabled={selected.length < 2}
-              className={`rounded-lg bg-accent px-3 py-1.5 text-sm font-medium text-accent-fg ${selected.length < 2 ? 'pointer-events-none opacity-50' : ''}`}
+              className={`rounded-full bg-accent px-4 py-1.5 text-sm font-semibold text-accent-fg ${selected.length < 2 ? 'pointer-events-none opacity-50' : ''}`}
             >
-              Харьцуулах
+              Харьцуулах →
             </a>
           </div>
         </div>

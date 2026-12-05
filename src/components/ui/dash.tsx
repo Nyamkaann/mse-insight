@@ -13,6 +13,14 @@ export function Delta({
   suffix?: string;
 }) {
   if (value === null || !Number.isFinite(value)) return <span className="text-fg-muted">—</span>;
+  if (Math.abs(value) < 5e-4)
+    return (
+      <span className="num font-semibold text-fg-muted">
+        <span aria-hidden="true">●</span> <span>{points ? '0.0 п.п.' : '0%'}</span>
+        <span className="sr-only">өөрчлөлтгүй</span>
+        {suffix && <span className="font-medium"> · {suffix}</span>}
+      </span>
+    );
   const up = value > 0;
   const good = higherIsBetter === null ? null : up === higherIsBetter;
   const color =

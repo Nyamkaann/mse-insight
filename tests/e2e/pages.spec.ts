@@ -78,7 +78,7 @@ test('screener: салбараар шүүхэд URL шинэчлэгдэж, ли
 test('screener: багана дарж эрэмбэлнэ', async ({ page }) => {
   await page.goto('/stocks');
   await expect(page.locator('table tbody tr').first()).toBeVisible();
-  await page.getByRole('button', { name: /^P\/E/ }).click();
+  await page.locator('thead').getByRole('button', { name: /^P\/E/ }).click();
   await expect(page).toHaveURL(/sort=pe/);
   await expect(page.locator('th[aria-sort]')).toHaveCount(1);
 });

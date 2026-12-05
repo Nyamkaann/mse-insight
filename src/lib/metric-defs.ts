@@ -285,6 +285,5 @@ export const DEFAULT_SCREENER_COLUMNS: MetricKey[] = [
   'pb',
   'roe',
   'dividendYield',
-  'debtToEquity',
   'avgValue30',
 ];
