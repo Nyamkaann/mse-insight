@@ -64,9 +64,13 @@ describe('buildAliasIndex', () => {
     const find = buildAliasIndex([
       { ticker: 'APU', aliases: [normalizeCompanyName('АПУ ХК')] },
       { ticker: 'SUU', aliases: [normalizeCompanyName('Сүү ХК')] },
+      { ticker: 'XAC', aliases: [normalizeCompanyName('Хас Банк')] },
+      { ticker: 'ZGEB', aliases: [normalizeCompanyName('АПУ бонд')], kind: 'bond' },
     ]);
     expect(find('“АПУ” ХК')).toBe('APU');
     expect(find('СҮҮ')).toBe('SUU');
+    expect(find('ХАСБАНК')).toBe('XAC');
+    expect(find('АПУ')).toBe('APU');
     expect(find('Тодорхойгүй ХК')).toBeNull();
   });
 });

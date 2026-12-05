@@ -5,7 +5,7 @@
 import { z } from 'zod';
 import { parseNumber } from '../../../src/lib/core/normalize';
 
-const envelope = <T extends z.ZodTypeAny>(item: T) =>
+const envelope = <T extends z.ZodType>(item: T) =>
   z.object({ success: z.literal(true), data: z.array(item) });
 
 const errorEnvelope = z.object({ success: z.literal(false), data: z.string() });
@@ -17,7 +17,7 @@ export class SourceResponseError extends Error {
   }
 }
 
-function unwrap<T extends z.ZodTypeAny>(raw: unknown, item: T): z.infer<T>[] {
+function unwrap<T extends z.ZodType>(raw: unknown, item: T): z.infer<T>[] {
   const err = errorEnvelope.safeParse(raw);
   if (err.success) throw new SourceResponseError(`mongolbank: ${err.data.data}`);
   return envelope(item).parse(raw).data;

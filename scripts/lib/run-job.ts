@@ -32,7 +32,7 @@ export async function runJob(job: string, tasks: Record<string, Task>): Promise<
       const message = err instanceof Error ? `${err.name}: ${err.message}` : String(err);
       results[name] = { ok: false, at, error: message.slice(0, 500) };
       failures.push(`${name}: ${message}`);
-      log.error(`${job}/${name} failed`, { error: message });
+      log.error(`${job}/${name} failed`, { error: message.slice(0, 500) });
     }
   }
   await recordJob(job, results);

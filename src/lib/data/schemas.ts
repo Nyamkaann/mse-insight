@@ -7,14 +7,14 @@ import { z } from 'zod';
 
 export const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'YYYY-MM-DD');
 export const isoMonth = z.string().regex(/^\d{4}-\d{2}$/, 'YYYY-MM');
-export const isoDateTime = z.string().datetime({ offset: true });
+export const isoDateTime = z.iso.datetime({ offset: true });
 export const ticker = z.string().regex(/^[A-Z0-9]{2,6}$/);
 const rate = z.number().min(-1).max(5); // бутархай, -100% .. 500%
 
 /** Бүх файлд байх нийтлэг meta */
 export const fileMeta = z.object({
   source: z.string().min(1),
-  sourceUrl: z.string().url(),
+  sourceUrl: z.url(),
   fetchedAt: isoDateTime,
   /** true бол бодит биш жишээ өгөгдөл (UI-д тод тэмдэглэнэ) */
   sample: z.boolean().optional(),
@@ -29,6 +29,8 @@ export const security = z.object({
   /** normalizeCompanyName()-ийн үр дүн, эх сурвалж хоорондын тааруулалтад */
   aliases: z.array(z.string().min(1)).min(1),
   sector: z.string().nullable().optional(),
+  /** Хувьцаа эсвэл бонд/ЗГҮЦ (BD-/BL- угтвартай) */
+  kind: z.enum(['equity', 'bond']),
 });
 export const securitiesFile = fileMeta.extend({ securities: z.array(security).min(1) });
 
@@ -81,7 +83,7 @@ export const dividend = z.object({
   recordDate: isoDate.nullable(),
   payBy: isoDate.nullable(),
   announcedAt: isoDate,
-  sourceUrl: z.string().url(),
+  sourceUrl: z.url(),
 });
 export const dividendsFile = fileMeta.extend({ dividends: z.array(dividend) });
 
@@ -107,6 +109,105 @@ export const quote = z.object({
   value: z.number().nonnegative().nullable(),
 });
 export const quotesFile = fileMeta.extend({ asOf: isoDateTime, quotes: z.array(quote) });
+
+// ---------- Салбар (гараар хөтөлнө) ----------
+export const sectorsFile = z.object({
+  source: z.string(),
+  note: z.string().optional(),
+  sectors: z.record(ticker, z.string().min(1)),
+});
+
+// ---------- Ханшийн түүх ----------
+/** Өдрийн OHLCV. Арилжаа хийгдээгүй өдөр мөр байхгүй (MSE-д түгээмэл). */
+export const priceBar = z.object({
+  d: isoDate,
+  o: z.number().positive(),
+  h: z.number().positive(),
+  l: z.number().positive(),
+  c: z.number().positive(),
+  /** ширхэг */
+  v: z.number().nonnegative(),
+  /** арилжааны дүн ₮ */
+  val: z.number().nonnegative(),
+});
+export const priceHistoryFile = fileMeta.extend({ ticker, bars: z.array(priceBar) });
+
+// ---------- Санхүүгийн тайлан ----------
+export const financialPeriod = z.object({
+  /** "FY2025" эсвэл "2026H1" */
+  period: z.string().regex(/^(FY\d{4}|\d{4}H[12])$/),
+  periodEnd: isoDate,
+  /** Тайлан нийтлэгдсэн огноо (look-ahead bias-аас сэргийлнэ) */
+  publishedAt: isoDate,
+  revenue: z.number().nullable(),
+  netIncome: z.number().nullable(),
+  totalAssets: z.number().nullable(),
+  totalEquity: z.number().nullable(),
+  totalDebt: z.number().nullable(),
+  sharesOutstanding: z.number().positive(),
+  /** Тухайн үеийн нэгж хувьцаанд ногдох ногдол ашиг ₮ */
+  dps: z.number().nonnegative().nullable(),
+});
+export const financialsFile = fileMeta.extend({
+  ticker,
+  currency: z.literal('MNT'),
+  periods: z.array(financialPeriod),
+});
+
+// ---------- Индекс ----------
+export const indexFile = fileMeta.extend({
+  name: z.string(),
+  series: z.array(z.object({ d: isoDate, value: z.number().positive() })),
+});
+
+// ---------- Тооцоолсон үзүүлэлт ----------
+const n = z.number().nullable();
+export const stockMetricsRow = z.object({
+  ticker,
+  name: z.string(),
+  sector: z.string().nullable(),
+  sample: z.boolean(),
+  price: n,
+  priceDate: isoDate.nullable(),
+  change1d: n,
+  marketCap: n,
+  eps: n,
+  epsGrowth: n,
+  pe: n,
+  negativeEarnings: z.boolean(),
+  pb: n,
+  roe: n,
+  roa: n,
+  netMargin: n,
+  debtToEquity: n,
+  dps: n,
+  dividendYield: n,
+  payoutRatio: n,
+  avgValue30: n,
+  avgValue90: n,
+  tradedDaysPct90: n,
+  high52: n,
+  low52: n,
+  return6m: n,
+  return12m: n,
+  illiquid: z.boolean(),
+  basis: z.object({
+    ttm: z.string().nullable(),
+    balance: z.string().nullable(),
+    publishedAt: isoDate.nullable(),
+    periodEnd: isoDate.nullable(),
+  }),
+});
+export const metricsFile = z.object({
+  asOf: isoDate,
+  generatedAt: isoDateTime,
+  sample: z.boolean(),
+  rows: z.array(stockMetricsRow),
+});
+export const sectorMediansFile = z.object({
+  asOf: isoDate,
+  sectors: z.record(z.string(), z.record(z.string(), z.number().nullable())),
+});
 
 // ---------- Job төлөв ----------
 export const sourceStatus = z.object({
@@ -137,6 +238,15 @@ export type Disclosure = z.infer<typeof disclosure>;
 export type DisclosuresFile = z.infer<typeof disclosuresFile>;
 export type Quote = z.infer<typeof quote>;
 export type QuotesFile = z.infer<typeof quotesFile>;
+export type SectorsFile = z.infer<typeof sectorsFile>;
+export type PriceBar = z.infer<typeof priceBar>;
+export type PriceHistoryFile = z.infer<typeof priceHistoryFile>;
+export type FinancialPeriod = z.infer<typeof financialPeriod>;
+export type FinancialsFile = z.infer<typeof financialsFile>;
+export type IndexFile = z.infer<typeof indexFile>;
+export type StockMetricsRow = z.infer<typeof stockMetricsRow>;
+export type MetricsFile = z.infer<typeof metricsFile>;
+export type SectorMediansFile = z.infer<typeof sectorMediansFile>;
 export type StatusFile = z.infer<typeof statusFile>;
 export type JobStatus = z.infer<typeof jobStatus>;
 export type SourceStatus = z.infer<typeof sourceStatus>;

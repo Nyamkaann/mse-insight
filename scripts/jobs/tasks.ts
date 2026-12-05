@@ -153,6 +153,10 @@ export async function taskSecurities(http: HttpClient): Promise<TaskResult> {
         name: p.name,
         aliases,
         sector: prev?.sector ?? null,
+        kind:
+          /^B[DL]-/.test(p.name) || /бонд|bond/i.test(p.name)
+            ? ('bond' as const)
+            : ('equity' as const),
       };
     })
     .sort((a, b) => a.ticker.localeCompare(b.ticker));

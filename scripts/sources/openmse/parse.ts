@@ -88,11 +88,20 @@ export function parseDisclosurePage(html: string): DisclosurePage {
 
 /** Нэрээр ticker олох индекс (эх сурвалж хооронд alias) */
 export function buildAliasIndex(
-  securities: ReadonlyArray<{ ticker: string; aliases: readonly string[] }>,
+  securities: ReadonlyArray<{ ticker: string; aliases: readonly string[]; kind?: string }>,
 ) {
   const index = new Map<string, string>();
+  const compact = (s: string) => s.replace(/\s+/g, '');
   for (const s of securities) {
-    for (const a of s.aliases) index.set(a, s.ticker);
+    if (s.kind === 'bond') continue;
+    for (const a of s.aliases) {
+      index.set(a, s.ticker);
+      // "Хас Банк" ↔ "ХАСБАНК": зайгүй хувилбараар бас тааруулна
+      index.set(compact(a), s.ticker);
+    }
   }
-  return (name: string): string | null => index.get(normalizeCompanyName(name)) ?? null;
+  return (name: string): string | null => {
+    const n = normalizeCompanyName(name);
+    return index.get(n) ?? index.get(compact(n)) ?? null;
+  };
 }
