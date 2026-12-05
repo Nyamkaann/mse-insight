@@ -3,7 +3,7 @@
     {
       "announcedAt": "2026-09-02",
       "company": "ГЕРМЕС ЦЕНТР",
-      "dps": 16,
+      "dps": 16.9,
       "id": "nogdol-ashig-khuvaarilna",
       "payBy": "2026-10-10",
       "period": "2026H1",
@@ -49,6 +49,7 @@
       "totalAmount": 2830840295.3
     },
     {
+      "additional": true,
       "announcedAt": "2026-06-24",
       "company": "БАЯНТЭЭГ",
       "dps": 3960,
@@ -90,7 +91,7 @@
       "dps": 125,
       "id": "arig-gal-khk-2025-ony-uil-ajillagaany-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": null,
-      "period": null,
+      "period": "FY2025",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/arig-gal-khk-2025-ony-uil-ajillagaany-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "EER",
@@ -102,7 +103,7 @@
       "dps": 2.49,
       "id": "gazar-shim-uildver-khk-2025-ony-uil-ajillagaany-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": null,
-      "period": null,
+      "period": "FY2025",
       "recordDate": "2026-03-04",
       "sourceUrl": "https://mse.mn/news/gazar-shim-uildver-khk-2025-ony-uil-ajillagaany-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "GAZR",
@@ -114,7 +115,7 @@
       "dps": 50,
       "id": "talyn-gal-khk-2025-ony-uil-ajillagaany-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": null,
-      "period": null,
+      "period": "FY2025",
       "recordDate": "2026-04-01",
       "sourceUrl": "https://mse.mn/news/talyn-gal-khk-2025-ony-uil-ajillagaany-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "TAL",
@@ -138,7 +139,7 @@
       "dps": 500,
       "id": "mongol-alt-khk-2025-ony-uil-ajillagaany-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": null,
-      "period": null,
+      "period": "FY2025",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/mongol-alt-khk-2025-ony-uil-ajillagaany-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "ERS",
@@ -150,7 +151,7 @@
       "dps": 500,
       "id": "teever-darkhan-khk-2025-ony-uil-ajillagaany-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": null,
-      "period": null,
+      "period": "FY2025",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/teever-darkhan-khk-2025-ony-uil-ajillagaany-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "TEE",
@@ -198,7 +199,7 @@
       "dps": 30,
       "id": "khovsgol-khuns-khk-2025-ony-jiliin-etssiin-tatvaryn-daraakh-ashgaas-nogdol-ashig-khuvaaril",
       "payBy": "2026-12-31",
-      "period": null,
+      "period": "FY2025",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/khovsgol-khuns-khk-2025-ony-jiliin-etssiin-tatvaryn-daraakh-ashgaas-nogdol-ashig-khuvaaril",
       "ticker": "HHS",
@@ -210,7 +211,7 @@
       "dps": 100,
       "id": "makh-impyeks-khk-2025-ony-jiliin-etssiin-tatvaryn-daraakh-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": null,
-      "period": null,
+      "period": "FY2025",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/makh-impyeks-khk-2025-ony-jiliin-etssiin-tatvaryn-daraakh-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "MMX",
@@ -258,7 +259,7 @@
       "dps": 214,
       "id": "khaan-bank-khk-2025-ony-tatvaryn-daraakh-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": null,
-      "period": null,
+      "period": "FY2025",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/khaan-bank-khk-2025-ony-tatvaryn-daraakh-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "KHAN",
@@ -270,7 +271,7 @@
       "dps": 30,
       "id": "khasbank-khk-n-2025-ony-suuliin-khagas-jild-nogdol-ashig-khuvaarilakh-esekhiig-khuvtsaa-ez",
       "payBy": null,
-      "period": "2025H2",
+      "period": "FY2025",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/khasbank-khk-n-2025-ony-suuliin-khagas-jild-nogdol-ashig-khuvaarilakh-esekhiig-khuvtsaa-ez",
       "ticker": "XAC",
@@ -294,7 +295,7 @@
       "dps": 2.61,
       "id": "mongol-bazalt-khk-2025-ony-uil-ajillagaany-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": "2026-04-30",
-      "period": null,
+      "period": "FY2025",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/mongol-bazalt-khk-2025-ony-uil-ajillagaany-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "MBW",
@@ -318,7 +319,7 @@
       "dps": 2000,
       "id": "ulaanbaatar-khivs-khk-2025-ony-uil-ajillagaany-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": null,
-      "period": null,
+      "period": "FY2025",
       "recordDate": "2026-03-20",
       "sourceUrl": "https://mse.mn/news/ulaanbaatar-khivs-khk-2025-ony-uil-ajillagaany-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "UBH",
@@ -330,7 +331,7 @@
       "dps": 4,
       "id": "aituuls-khk-2025-ony-uil-ajillagaany-tsever-ashgiin-18-55-khuviig-nogdol-ashigt-khuvaariln",
       "payBy": "2026-04-30",
-      "period": null,
+      "period": "FY2025",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/aituuls-khk-2025-ony-uil-ajillagaany-tsever-ashgiin-18-55-khuviig-nogdol-ashigt-khuvaariln",
       "ticker": "ITLS",
@@ -342,7 +343,7 @@
       "dps": 3.04,
       "id": "ard-kryedit-bbsb-khk-2025-ony-uil-ajillagaany-tsever-ashgiin-25-khuviig-nogdol-ashigt-khuv",
       "payBy": "2026-04-30",
-      "period": null,
+      "period": "FY2025",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/ard-kryedit-bbsb-khk-2025-ony-uil-ajillagaany-tsever-ashgiin-25-khuviig-nogdol-ashigt-khuv",
       "ticker": "ADB",
@@ -354,7 +355,7 @@
       "dps": 141.75,
       "id": "bidisyek-utsk-khk-2025-ony-uil-ajillagaany-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": "2026-04-30",
-      "period": null,
+      "period": "FY2025",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/bidisyek-utsk-khk-2025-ony-uil-ajillagaany-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "BDS",
@@ -363,7 +364,7 @@
     {
       "announcedAt": "2026-02-16",
       "company": "ДАРХАН НЭХИЙ",
-      "dps": 226,
+      "dps": 0.226,
       "id": "darkhan-nekhii-khk-2025-ony-uil-ajillagaany-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": "2026-04-30",
       "period": "FY2025",
@@ -390,7 +391,7 @@
       "dps": 4.5,
       "id": "monos-khuns-khk-2025-ony-uil-ajillagaany-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": "2026-04-30",
-      "period": null,
+      "period": "FY2025",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/monos-khuns-khk-2025-ony-uil-ajillagaany-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "MFC",
@@ -402,7 +403,7 @@
       "dps": 1.3,
       "id": "tandem-invyest-bbsb-khk-2025-ony-uil-ajillagaany-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": null,
-      "period": null,
+      "period": "FY2025",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/tandem-invyest-bbsb-khk-2025-ony-uil-ajillagaany-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "TAND",
@@ -414,7 +415,7 @@
       "dps": 21.8,
       "id": "tumen-shuvuut-khk-2025-ony-uil-ajillagaany-tsever-ashgiin-30-khuviig-nogdol-ashigt-khuvaar",
       "payBy": "2026-04-30",
-      "period": null,
+      "period": "FY2025",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/tumen-shuvuut-khk-2025-ony-uil-ajillagaany-tsever-ashgiin-30-khuviig-nogdol-ashigt-khuvaar",
       "ticker": "TUM",
@@ -426,7 +427,7 @@
       "dps": 1000,
       "id": "tyekhnik-import-khk-2025-ony-uil-ajillagaany-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": "2026-04-30",
-      "period": null,
+      "period": "FY2025",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/tyekhnik-import-khk-2025-ony-uil-ajillagaany-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "TEX",
@@ -450,7 +451,7 @@
       "dps": 80,
       "id": "golomt-bank-khk-2025-ony-uil-ajillagaany-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": null,
-      "period": null,
+      "period": "FY2025",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/golomt-bank-khk-2025-ony-uil-ajillagaany-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "GLMT",
@@ -486,7 +487,7 @@
       "dps": 450,
       "id": "talkh-chikher-khk-2025-ony-uil-ajillagaany-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": null,
-      "period": null,
+      "period": "FY2025",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/talkh-chikher-khk-2025-ony-uil-ajillagaany-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "TCK",
@@ -498,7 +499,7 @@
       "dps": 3138,
       "id": "tavantolgoi-khk-2025-ony-tatvaryn-daraakh-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": null,
-      "period": null,
+      "period": "FY2025",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/tavantolgoi-khk-2025-ony-tatvaryn-daraakh-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "TTL",
@@ -627,7 +628,7 @@
     {
       "announcedAt": "2025-09-02",
       "company": "ГЕРМЕС ЦЕНТР",
-      "dps": 15,
+      "dps": 15.7,
       "id": "gyermyes-tsyentr-khk-2025-ony-ekhnii-khagas-jiliin-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": null,
       "period": "2025H1",
@@ -690,7 +691,7 @@
       "dps": 47,
       "id": "mongolyn-khorongiin-birj-khk-khuvtsaa-ezemshigchdedee-nogdol-ashig-khuvaarillaa",
       "payBy": null,
-      "period": null,
+      "period": "FY2024",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/mongolyn-khorongiin-birj-khk-khuvtsaa-ezemshigchdedee-nogdol-ashig-khuvaarillaa",
       "ticker": "MSE",
@@ -762,7 +763,7 @@
       "dps": 23.62,
       "id": "baganuur-khk-2024-ony-uil-ajillagaany-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": null,
-      "period": null,
+      "period": "FY2024",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/baganuur-khk-2024-ony-uil-ajillagaany-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "BAN",
@@ -786,7 +787,7 @@
       "dps": 8.1,
       "id": "mandal-daatgal-khk-2024-ony-tatvaryn-daraakh-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": null,
-      "period": null,
+      "period": "FY2024",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/mandal-daatgal-khk-2024-ony-tatvaryn-daraakh-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "MNDL",
@@ -798,7 +799,7 @@
       "dps": 7.61,
       "id": "sendli-bbsb-khk-2024-ony-tatvaryn-daraakh-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": null,
-      "period": null,
+      "period": "FY2024",
       "recordDate": "2025-03-17",
       "sourceUrl": "https://mse.mn/news/sendli-bbsb-khk-2024-ony-tatvaryn-daraakh-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "SEND",
@@ -846,7 +847,7 @@
       "dps": 27,
       "id": "khasbank-khk-2024-ony-jiliin-etssiin-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": null,
-      "period": "2024H1",
+      "period": "FY2024",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/khasbank-khk-2024-ony-jiliin-etssiin-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "XAC",
@@ -858,7 +859,7 @@
       "dps": 2.42,
       "id": "mongol-bazalt-khk-2024-ony-tatvaryn-daraakh-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": null,
-      "period": null,
+      "period": "FY2024",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/mongol-bazalt-khk-2024-ony-tatvaryn-daraakh-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "MBW",
@@ -882,7 +883,7 @@
       "dps": 67.12,
       "id": "tenger-daatgal-khkhk-2024-ony-tatvaryn-daraakh-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": "2025-04-30",
-      "period": null,
+      "period": "FY2024",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/tenger-daatgal-khkhk-2024-ony-tatvaryn-daraakh-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "TGI",
@@ -918,7 +919,7 @@
       "dps": 5,
       "id": "bod-daatgal-khk-2024-ony-jiliin-etssiin-tatvaryn-daraakh-tsever-ashgaas-nogdol-ashig-khuva",
       "payBy": null,
-      "period": null,
+      "period": "FY2024",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/bod-daatgal-khk-2024-ony-jiliin-etssiin-tatvaryn-daraakh-tsever-ashgaas-nogdol-ashig-khuva",
       "ticker": "BODI",
@@ -942,7 +943,7 @@
       "dps": 100,
       "id": "golomt-bank-khk-2024-ony-uil-ajillagaany-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": null,
-      "period": null,
+      "period": "FY2024",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/golomt-bank-khk-2024-ony-uil-ajillagaany-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "GLMT",
@@ -966,7 +967,7 @@
       "dps": 6960,
       "id": "tavantolgoi-khk-2024-ony-tatvaryn-daraakh-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": null,
-      "period": null,
+      "period": "FY2024",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/tavantolgoi-khk-2024-ony-tatvaryn-daraakh-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "TTL",
@@ -987,10 +988,10 @@
     {
       "announcedAt": "2025-02-17",
       "company": "ДАРХАН НЭХИЙ",
-      "dps": 226,
+      "dps": 0.226,
       "id": "darkhan-nekhii-khk-2024-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": null,
-      "period": "2025H1",
+      "period": "FY2024",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/darkhan-nekhii-khk-2024-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "NEH",
@@ -1002,7 +1003,7 @@
       "dps": 47,
       "id": "mongolyn-khorongiin-birj-khk-nogdol-ashig-khuvaarilna-13148",
       "payBy": null,
-      "period": null,
+      "period": "FY2024",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/mongolyn-khorongiin-birj-khk-nogdol-ashig-khuvaarilna-13148",
       "ticker": "MSE",
@@ -1141,6 +1142,18 @@
       "totalAmount": null
     },
     {
+      "announcedAt": "2025-02-07",
+      "company": "ЛЭНДМН ББСБ",
+      "dps": 15,
+      "id": "lendmn-bbsb-khk-2024-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
+      "payBy": "2025-04-04",
+      "period": "FY2024",
+      "recordDate": null,
+      "sourceUrl": "https://mse.mn/news/lendmn-bbsb-khk-2024-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
+      "ticker": "LEND",
+      "totalAmount": null
+    },
+    {
       "announcedAt": "2025-02-06",
       "company": "ЭРДЭНЭТ СУВАРГА",
       "dps": 5,
@@ -1153,9 +1166,21 @@
       "totalAmount": null
     },
     {
+      "announcedAt": "2024-12-05",
+      "company": "ИННОВЭЙШН ИНВЕСТМЕНТ",
+      "dps": 20,
+      "id": "innoveishn-invyestmyent-khk-2024-ony-khagas-jiliin-tsever-ashgaas-nogdol-ashig-khuvaarilna",
+      "payBy": "2025-02-10",
+      "period": null,
+      "recordDate": "2024-12-18",
+      "sourceUrl": "https://mse.mn/news/innoveishn-invyestmyent-khk-2024-ony-khagas-jiliin-tsever-ashgaas-nogdol-ashig-khuvaarilna",
+      "ticker": "QPAY",
+      "totalAmount": null
+    },
+    {
       "announcedAt": "2024-09-04",
       "company": "ГЕРМЕС ЦЕНТР",
-      "dps": 12,
+      "dps": 12.5,
       "id": "gyermyes-tsyentr-khk-2024-ony-ekhnii-khagas-jiliin-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": "2024-11-15",
       "period": "2024H1",
@@ -1201,6 +1226,18 @@
       "totalAmount": 3752801206.64
     },
     {
+      "announcedAt": "2024-05-07",
+      "company": "ШИНЭСТ",
+      "dps": 4184.2,
+      "id": "shinest-khk-nogdol-ashig-khuvaarilna",
+      "payBy": "2024-05-31",
+      "period": null,
+      "recordDate": null,
+      "sourceUrl": "https://mse.mn/news/shinest-khk-nogdol-ashig-khuvaarilna",
+      "ticker": null,
+      "totalAmount": 772919651.81
+    },
+    {
       "announcedAt": "2024-04-08",
       "company": "ХУДАЛДАА ХӨГЖЛИЙН БАНК",
       "dps": 1033,
@@ -1210,6 +1247,42 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/khudaldaa-khogjliin-bank-khk-2023-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "TDB",
+      "totalAmount": null
+    },
+    {
+      "announcedAt": "2024-02-29",
+      "company": "АРИГ ГАЛ",
+      "dps": 80,
+      "id": "arig-gal-khk-nogdol-ashig-khuvaarilna",
+      "payBy": "2024-06-30",
+      "period": "FY2023",
+      "recordDate": null,
+      "sourceUrl": "https://mse.mn/news/arig-gal-khk-nogdol-ashig-khuvaarilna",
+      "ticker": "EER",
+      "totalAmount": null
+    },
+    {
+      "announcedAt": "2024-02-29",
+      "company": "МОННООС",
+      "dps": 65,
+      "id": "monnoos-khk-nogdol-ashig-khuvaarilna",
+      "payBy": "2024-05-31",
+      "period": "FY2023",
+      "recordDate": null,
+      "sourceUrl": "https://mse.mn/news/monnoos-khk-nogdol-ashig-khuvaarilna",
+      "ticker": "MNS",
+      "totalAmount": 22807005
+    },
+    {
+      "announcedAt": "2024-02-27",
+      "company": "ЭРДЭНЭТ СУВРАГА",
+      "dps": 5,
+      "id": "erdenet-suvraga-khk-nogdol-ashig-khuvaarilna",
+      "payBy": "2024-06-30",
+      "period": null,
+      "recordDate": null,
+      "sourceUrl": "https://mse.mn/news/erdenet-suvraga-khk-nogdol-ashig-khuvaarilna",
+      "ticker": "SVR",
       "totalAmount": null
     },
     {
@@ -1238,11 +1311,23 @@
     },
     {
       "announcedAt": "2024-02-21",
+      "company": "БАРИЛГА КОРПОРАЦИ",
+      "dps": 500,
+      "id": "barilga-korporatsi-khk-nogdol-ashig-khuvaarilna",
+      "payBy": null,
+      "period": null,
+      "recordDate": null,
+      "sourceUrl": "https://mse.mn/news/barilga-korporatsi-khk-nogdol-ashig-khuvaarilna",
+      "ticker": "BRC",
+      "totalAmount": null
+    },
+    {
+      "announcedAt": "2024-02-21",
       "company": "ТАЛЫН ГАЛ",
       "dps": 45,
       "id": "talyn-gal-khk-nogdol-ashig-khuvaarilna",
       "payBy": "2024-07-31",
-      "period": null,
+      "period": "FY2023",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/talyn-gal-khk-nogdol-ashig-khuvaarilna",
       "ticker": "TAL",
@@ -1262,6 +1347,18 @@
     },
     {
       "announcedAt": "2024-02-20",
+      "company": "БИДИСЕК ҮЦК",
+      "dps": 33.91,
+      "id": "bidisyek-utsk-khk-2023-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
+      "payBy": "2024-07-30",
+      "period": "FY2023",
+      "recordDate": null,
+      "sourceUrl": "https://mse.mn/news/bidisyek-utsk-khk-2023-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
+      "ticker": "BDS",
+      "totalAmount": null
+    },
+    {
+      "announcedAt": "2024-02-20",
       "company": "ДАРХАН НЭХИЙ",
       "dps": 0.226,
       "id": "darkhan-nekhii-khk-2023-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
@@ -1274,11 +1371,23 @@
     },
     {
       "announcedAt": "2024-02-20",
+      "company": "Э-ТРАНС ЛОЖИСТИКС",
+      "dps": 6,
+      "id": "e-trans-lojistiks-khk-2023-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
+      "payBy": "2024-12-31",
+      "period": "FY2023",
+      "recordDate": null,
+      "sourceUrl": "https://mse.mn/news/e-trans-lojistiks-khk-2023-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
+      "ticker": "ETR",
+      "totalAmount": 277200000
+    },
+    {
+      "announcedAt": "2024-02-20",
       "company": "ХАС БАНК",
       "dps": 25.25,
       "id": "khas-bank-khk-2023-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": null,
-      "period": "2023H1",
+      "period": "FY2023",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/khas-bank-khk-2023-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "XAC",
@@ -1298,6 +1407,18 @@
     },
     {
       "announcedAt": "2024-02-20",
+      "company": "МОНГОЛ ШУУДАН",
+      "dps": 6,
+      "id": "mongol-shuudan-khk-2023-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
+      "payBy": null,
+      "period": "FY2023",
+      "recordDate": null,
+      "sourceUrl": "https://mse.mn/news/mongol-shuudan-khk-2023-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
+      "ticker": "MNP",
+      "totalAmount": 597518178
+    },
+    {
+      "announcedAt": "2024-02-20",
       "company": "ТАЛХ ЧИХЭР",
       "dps": 400,
       "id": "talkh-chikher-khk-nogdol-ashig-khuvaarilna",
@@ -1306,6 +1427,30 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/talkh-chikher-khk-nogdol-ashig-khuvaarilna",
       "ticker": "TCK",
+      "totalAmount": null
+    },
+    {
+      "announcedAt": "2024-02-20",
+      "company": "ТӨРИЙН БАНК",
+      "dps": 66.2,
+      "id": "toriin-bank-khk-2023-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
+      "payBy": null,
+      "period": "FY2023",
+      "recordDate": null,
+      "sourceUrl": "https://mse.mn/news/toriin-bank-khk-2023-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
+      "ticker": "SBM",
+      "totalAmount": null
+    },
+    {
+      "announcedAt": "2024-02-20",
+      "company": "ТЕХНИК ИМПОРТ",
+      "dps": 1000,
+      "id": "tyekhnik-import-khk-2023-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
+      "payBy": null,
+      "period": "FY2023",
+      "recordDate": null,
+      "sourceUrl": "https://mse.mn/news/tyekhnik-import-khk-2023-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
+      "ticker": "TEX",
       "totalAmount": null
     },
     {
@@ -1322,6 +1467,18 @@
     },
     {
       "announcedAt": "2024-02-19",
+      "company": "АПУ",
+      "dps": 44,
+      "id": "apu-khk-2023-ony-suuliin-khagas-jiliin-etssiin-tsever-ashgaas-nogdol-ashig-khuvaarilna",
+      "payBy": "2024-12-31",
+      "period": "2023H2",
+      "recordDate": null,
+      "sourceUrl": "https://mse.mn/news/apu-khk-2023-ony-suuliin-khagas-jiliin-etssiin-tsever-ashgaas-nogdol-ashig-khuvaarilna",
+      "ticker": "APU",
+      "totalAmount": null
+    },
+    {
+      "announcedAt": "2024-02-19",
       "company": "АРД ДААТГАЛ",
       "dps": 30,
       "id": "ard-daatgal-khk-2023-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
@@ -1330,7 +1487,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/ard-daatgal-khk-2023-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "AIC",
-      "totalAmount": null
+      "totalAmount": 750000000
     },
     {
       "announcedAt": "2024-02-19",
@@ -1347,7 +1504,7 @@
     {
       "announcedAt": "2024-02-19",
       "company": "ГЕРМЕС ЦЕНТР",
-      "dps": 9,
+      "dps": 9.2,
       "id": "gyermyes-tsyentr-khk-2023-ony-suuliin-khagas-jiliin-tsever-ashgaas-nogdol-ashig-khuvaariln",
       "payBy": "2024-04-15",
       "period": "2023H2",
@@ -1355,6 +1512,30 @@
       "sourceUrl": "https://mse.mn/news/gyermyes-tsyentr-khk-2023-ony-suuliin-khagas-jiliin-tsever-ashgaas-nogdol-ashig-khuvaariln",
       "ticker": "HRM",
       "totalAmount": null
+    },
+    {
+      "announcedAt": "2024-02-19",
+      "company": "ИННОВЭЙШН ИНВЕСТМЕНТ",
+      "dps": 21.63,
+      "id": "innoveishn-invyestmyent-khk-2023-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
+      "payBy": "2024-06-28",
+      "period": "FY2023",
+      "recordDate": null,
+      "sourceUrl": "https://mse.mn/news/innoveishn-invyestmyent-khk-2023-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
+      "ticker": "QPAY",
+      "totalAmount": 4000000000
+    },
+    {
+      "announcedAt": "2024-02-19",
+      "company": "ИНВЕСКОР ББСБ",
+      "dps": 53,
+      "id": "invyeskor-bbsb-khk-2023-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
+      "payBy": null,
+      "period": "FY2023",
+      "recordDate": null,
+      "sourceUrl": "https://mse.mn/news/invyeskor-bbsb-khk-2023-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
+      "ticker": "INV",
+      "totalAmount": 4014446893
     },
     {
       "announcedAt": "2024-02-19",
@@ -1366,6 +1547,30 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/khurd-khk-2023-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "HRD",
+      "totalAmount": null
+    },
+    {
+      "announcedAt": "2024-02-19",
+      "company": "МОНГОЛ БАЗАЛЬТ",
+      "dps": 21,
+      "id": "mongol-bazalt-khk-2023-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
+      "payBy": "2024-12-31",
+      "period": "FY2023",
+      "recordDate": null,
+      "sourceUrl": "https://mse.mn/news/mongol-bazalt-khk-2023-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
+      "ticker": "MBW",
+      "totalAmount": 1184757000
+    },
+    {
+      "announcedAt": "2024-02-19",
+      "company": "СЭНДЛИ",
+      "dps": 5.6,
+      "id": "sendli-khk-2023-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
+      "payBy": null,
+      "period": "FY2023",
+      "recordDate": null,
+      "sourceUrl": "https://mse.mn/news/sendli-khk-2023-ony-tsever-ashgaas-nogdol-ashig-khuvaarilna",
+      "ticker": "SEND",
       "totalAmount": null
     },
     {
@@ -1386,7 +1591,7 @@
       "dps": 90,
       "id": "golomt-bank-khk-2023-ony-uil-ajillagaany-ashgaas-nogdol-ashig-khuvaarilna",
       "payBy": null,
-      "period": null,
+      "period": "FY2023",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/golomt-bank-khk-2023-ony-uil-ajillagaany-ashgaas-nogdol-ashig-khuvaarilna",
       "ticker": "GLMT",
@@ -1395,10 +1600,10 @@
     {
       "announcedAt": "2024-02-16",
       "company": "МОНГОЛЫН ХӨРӨНГИЙН БИРЖ",
-      "dps": 12,
+      "dps": 12.41,
       "id": "mongolyn-khorongiin-birj-khk-nogdol-ashig-khuvaarilna-11870",
       "payBy": null,
-      "period": null,
+      "period": "FY2023",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/mongolyn-khorongiin-birj-khk-nogdol-ashig-khuvaarilna-11870",
       "ticker": "MSE",
@@ -1414,7 +1619,7 @@
       "recordDate": "2024-01-02",
       "sourceUrl": "https://mse.mn/news/khasbank-khk-2023-ekhnii-khagas-jiliin-tsever-ashgaas-nogdol-ashig-khuvaarillaa",
       "ticker": "XAC",
-      "totalAmount": null
+      "totalAmount": 15500000000
     },
     {
       "announcedAt": "2024-01-25",
@@ -1839,7 +2044,7 @@
     {
       "announcedAt": "2023-02-08",
       "company": "ТАНДЭМ ИНВЭСТ ББСБ",
-      "dps": 1,
+      "dps": 1.32,
       "id": "tandem-invest-bbsb-khk-nogdol-ashig-taraakhaar-bolloo-10535",
       "payBy": "2023-12-29",
       "period": "FY2022",
@@ -1918,7 +2123,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/khovsgol-gyeologi-khk-nogdol-ashig-taraakhaar-bolloo-9506",
       "ticker": "HUV",
-      "totalAmount": null
+      "totalAmount": 1439590
     },
     {
       "announcedAt": "2022-03-25",
@@ -1930,7 +2135,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/mogoin-gol-khk-nogdol-ashig-taraakhaar-bolloo",
       "ticker": "BDL",
-      "totalAmount": null
+      "totalAmount": 497773200
     },
     {
       "announcedAt": "2022-03-03",
@@ -1942,7 +2147,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/bayanteeg-khk-nogdol-ashig-taraakhaar-bolloo-9463",
       "ticker": "BTG",
-      "totalAmount": null
+      "totalAmount": 25260800
     },
     {
       "announcedAt": "2022-03-01",
@@ -2270,6 +2475,18 @@
     },
     {
       "announcedAt": "2022-02-17",
+      "company": "ГУТАЛ",
+      "dps": 1427,
+      "id": "gutal-khk-nogdol-ashig-taraakhaar-bolloo-9367",
+      "payBy": null,
+      "period": "FY2021",
+      "recordDate": null,
+      "sourceUrl": "https://mse.mn/news/gutal-khk-nogdol-ashig-taraakhaar-bolloo-9367",
+      "ticker": "GTL",
+      "totalAmount": null
+    },
+    {
+      "announcedAt": "2022-02-17",
       "company": "ТАЛХ ЧИХЭР",
       "dps": 250,
       "id": "talkh-chikher-khk-nogdol-ashig-taraakhaar-bolloo-9369",
@@ -2317,6 +2534,18 @@
       "totalAmount": null
     },
     {
+      "announcedAt": "2022-02-15",
+      "company": "УЛААНБААТАР БҮК",
+      "dps": 10,
+      "id": "ulaanbaatar-buk-khk-nogdol-ashig-taraakhaar-bolloo-9352",
+      "payBy": null,
+      "period": "FY2021",
+      "recordDate": null,
+      "sourceUrl": "https://mse.mn/news/ulaanbaatar-buk-khk-nogdol-ashig-taraakhaar-bolloo-9352",
+      "ticker": "BUK",
+      "totalAmount": 1315475000
+    },
+    {
       "announcedAt": "2022-02-09",
       "company": "ЛЭНДМН ББСБ",
       "dps": 1.5,
@@ -2350,7 +2579,7 @@
       "recordDate": "2021-09-06",
       "sourceUrl": "https://mse.mn/news/suu-khk-nogdol-ashig-taraakhaar-shiidverlelee",
       "ticker": "SUU",
-      "totalAmount": null
+      "totalAmount": 1700000000
     },
     {
       "announcedAt": "2021-08-16",
@@ -2362,7 +2591,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/apu-khk-khagas-jiliin-tsever-ashgaas-nogdol-ashig-khuvaarilna-8800",
       "ticker": "APU",
-      "totalAmount": null
+      "totalAmount": 48800000000
     },
     {
       "announcedAt": "2021-05-11",
@@ -2374,7 +2603,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/arig-gal-khk-nogdol-ashig-taraakhaar-shiidverlelee-8531",
       "ticker": "EER",
-      "totalAmount": null
+      "totalAmount": 135400000
     },
     {
       "announcedAt": "2021-05-04",
@@ -2386,7 +2615,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/tavan-tolgoi-khk-nogdol-ashig-taraakhaar-bolloo-8516",
       "ticker": "TTL",
-      "totalAmount": null
+      "totalAmount": 28100000000
     },
     {
       "announcedAt": "2021-03-22",
@@ -2398,7 +2627,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/tandem-invest-bbsb-khk-nogdol-ashig-taraakhaar-bolloo-8385",
       "ticker": "TAND",
-      "totalAmount": null
+      "totalAmount": 119500000
     },
     {
       "announcedAt": "2021-03-09",
@@ -2410,7 +2639,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/asbi-khk-nogdol-ashig-taraakhaar-bolloo",
       "ticker": "CND",
-      "totalAmount": null
+      "totalAmount": 5700000
     },
     {
       "announcedAt": "2021-03-09",
@@ -2422,7 +2651,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/tavan-tolgoi-khk-nogdol-ashig-taraakhaar-bolloo-8353",
       "ticker": "TTL",
-      "totalAmount": null
+      "totalAmount": 18800000000
     },
     {
       "announcedAt": "2021-03-03",
@@ -2446,7 +2675,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/barilga-korporatsi-khk-nogdol-ashig-khuvaarilakhaar-bolloo-8329",
       "ticker": "BRC",
-      "totalAmount": null
+      "totalAmount": 20300000
     },
     {
       "announcedAt": "2021-02-24",
@@ -2458,7 +2687,7 @@
       "recordDate": "2021-04-15",
       "sourceUrl": "https://mse.mn/news/darkhan-selengiin-tsakhilgaan-tugeekh-suljee-khk-nogdol-ashig-taraakhaar-bolloo-8307",
       "ticker": "DSS",
-      "totalAmount": null
+      "totalAmount": 1600000000
     },
     {
       "announcedAt": "2021-02-24",
@@ -2470,7 +2699,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/suu-khk-nogdol-ashig-taraakhaar-bolloo-8308",
       "ticker": "SUU",
-      "totalAmount": null
+      "totalAmount": 2500000000
     },
     {
       "announcedAt": "2021-02-24",
@@ -2482,7 +2711,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/talyn-gal-khk-nogdol-ashig-taraakhaar-bolloo",
       "ticker": "TAL",
-      "totalAmount": null
+      "totalAmount": 34700000
     },
     {
       "announcedAt": "2021-02-22",
@@ -2506,7 +2735,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/darkhan-nekhii-khk-nogdol-ashig-taraakhaar-bolloo-8274",
       "ticker": "NEH",
-      "totalAmount": null
+      "totalAmount": 250000000
     },
     {
       "announcedAt": "2021-02-19",
@@ -2518,7 +2747,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/e-trans-lojistiks-khk-nogdol-ashig-taraakhaar-bolloo-8275",
       "ticker": "ETR",
-      "totalAmount": null
+      "totalAmount": 231000000
     },
     {
       "announcedAt": "2021-02-19",
@@ -2530,7 +2759,7 @@
       "recordDate": "2021-03-11",
       "sourceUrl": "https://mse.mn/news/gyermyes-tsyentr-khk-nogdol-ashig-taraakhaar-bolloo-8280",
       "ticker": "HRM",
-      "totalAmount": null
+      "totalAmount": 377000000
     },
     {
       "announcedAt": "2021-02-19",
@@ -2542,7 +2771,7 @@
       "recordDate": "2021-03-23",
       "sourceUrl": "https://mse.mn/news/invyeskor-bbsb-khk-nogdol-ashig-taraakhaar-bolloo-8290",
       "ticker": "INV",
-      "totalAmount": null
+      "totalAmount": 1200000000
     },
     {
       "announcedAt": "2021-02-19",
@@ -2554,7 +2783,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/mandal-daatgal-khk-nogdol-ashig-taraakhaar-bolloo-8289",
       "ticker": "MNDL",
-      "totalAmount": null
+      "totalAmount": 1800000000
     },
     {
       "announcedAt": "2021-02-19",
@@ -2566,7 +2795,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/mongol-shuudan-khk-nogdol-ashig-taraakhaar-bolloo-8285",
       "ticker": "MNP",
-      "totalAmount": null
+      "totalAmount": 167300000
     },
     {
       "announcedAt": "2021-02-19",
@@ -2578,7 +2807,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/monos-khuns-khk-nogdol-ashig-taraakhaar-bolloo-8287",
       "ticker": "MFC",
-      "totalAmount": null
+      "totalAmount": 408800000
     },
     {
       "announcedAt": "2021-02-18",
@@ -2590,7 +2819,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/aduunchuluun-khk-nogdol-ashig-taraakhaar-bolloo-8270",
       "ticker": "ADL",
-      "totalAmount": null
+      "totalAmount": 126000000
     },
     {
       "announcedAt": "2021-02-18",
@@ -2602,7 +2831,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/bayanteeg-khk-nogdol-ashig-taraakhaar-bolloo-8263",
       "ticker": "BTG",
-      "totalAmount": null
+      "totalAmount": 25200000
     },
     {
       "announcedAt": "2021-02-18",
@@ -2614,7 +2843,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/mongolyn-tsakhilgaan-kholboo-khk-nogdol-ashig-taraakhaar-bolloo-8269",
       "ticker": "MCH",
-      "totalAmount": null
+      "totalAmount": 25800000
     },
     {
       "announcedAt": "2021-02-17",
@@ -2626,7 +2855,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/tumen-shuvuut-khk-nogdol-ashig-taraakhaar-shiidverlelee",
       "ticker": "TUM",
-      "totalAmount": null
+      "totalAmount": 1600000000
     },
     {
       "announcedAt": "2021-02-16",
@@ -2638,7 +2867,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/apu-khk-nogdol-ashig-taraakhaar-bolloo-8256",
       "ticker": "APU",
-      "totalAmount": null
+      "totalAmount": 61200000000
     },
     {
       "announcedAt": "2021-02-16",
@@ -2662,7 +2891,7 @@
       "recordDate": "2021-03-31",
       "sourceUrl": "https://mse.mn/news/ard-daatgal-khk-nogdol-ashig-taraakhaar-bolloo-8246",
       "ticker": "AIC",
-      "totalAmount": null
+      "totalAmount": 1000000000
     },
     {
       "announcedAt": "2021-02-15",
@@ -2670,11 +2899,11 @@
       "dps": 3.57,
       "id": "ard-kryedit-bbsb-khk-nogdol-ashig-taraakhaar-bolloo-8250",
       "payBy": "2021-06-30",
-      "period": null,
+      "period": "FY2020",
       "recordDate": "2021-04-09",
       "sourceUrl": "https://mse.mn/news/ard-kryedit-bbsb-khk-nogdol-ashig-taraakhaar-bolloo-8250",
       "ticker": "ADB",
-      "totalAmount": null
+      "totalAmount": 1000000000
     },
     {
       "announcedAt": "2021-02-11",
@@ -2698,7 +2927,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/mongol-bazalt-khk-nogdol-ashig-taraakhaar-bolloo-8236",
       "ticker": "MBW",
-      "totalAmount": null
+      "totalAmount": 160200000
     },
     {
       "announcedAt": "2021-02-10",
@@ -2710,7 +2939,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/gutal-khk-nogdol-ashig-taraakhaar-bolloo-8221",
       "ticker": "GTL",
-      "totalAmount": null
+      "totalAmount": 1700000000
     },
     {
       "announcedAt": "2021-02-10",
@@ -2722,7 +2951,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/makh-impyeks-khk-nogdol-ashig-taraakhaar-bolloo-8224",
       "ticker": "MMX",
-      "totalAmount": null
+      "totalAmount": 304000000
     },
     {
       "announcedAt": "2021-02-10",
@@ -2734,7 +2963,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/takhko-khk-nogdol-ashig-taraakhaar-bolloo-8220",
       "ticker": null,
-      "totalAmount": null
+      "totalAmount": 128500000
     },
     {
       "announcedAt": "2021-02-10",
@@ -2746,7 +2975,7 @@
       "recordDate": "2021-03-03",
       "sourceUrl": "https://mse.mn/news/ulaanbaatar-khivs-khk-nogdol-ashig-taraakhaar-bolloo-8226",
       "ticker": "UBH",
-      "totalAmount": null
+      "totalAmount": 242800000
     },
     {
       "announcedAt": "2021-02-09",
@@ -2758,7 +2987,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/talkh-chikher-khk-nogdol-ashig-taraakhaar-bolloo-8210",
       "ticker": "TCK",
-      "totalAmount": null
+      "totalAmount": 230300000
     },
     {
       "announcedAt": "2020-08-26",
@@ -2770,7 +2999,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/gyermyes-tsyentr-khk-khagas-jiliin-tsever-ashgaas-nogdol-ashig-taraana",
       "ticker": "HRM",
-      "totalAmount": null
+      "totalAmount": 518400000
     },
     {
       "announcedAt": "2020-08-18",
@@ -2782,7 +3011,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/apu-khk-khagas-jiliin-tsever-ashgaas-nogdol-ashig-khuvaarilna-7731",
       "ticker": "APU",
-      "totalAmount": null
+      "totalAmount": 39900000000
     },
     {
       "announcedAt": "2020-05-22",
@@ -2794,12 +3023,12 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/ard-kryedit-bbsb-khk-ias-nogdol-ashig-khuvaarilsan-tailan-iruullee",
       "ticker": "ADB",
-      "totalAmount": null
+      "totalAmount": 1090000000
     },
     {
       "announcedAt": "2020-02-20",
       "company": "ДАРХАН СЭЛЭНГИЙН ЦАХИЛГААН ТҮГЭЭХ СҮЛЖЭЭ",
-      "dps": 37,
+      "dps": 37.73,
       "id": "darkhan-selengiin-tsakhilgaan-tugeekh-suljee-khk-nogdol-ashig-khuvaarilna-7165",
       "payBy": null,
       "period": "FY2019",
@@ -2811,7 +3040,7 @@
     {
       "announcedAt": "2019-09-12",
       "company": "СҮҮ",
-      "dps": 3,
+      "dps": 3.33,
       "id": "suu-khk-nogdol-ashig-taraakhaar-bolloo-6730",
       "payBy": null,
       "period": "FY2018",
@@ -2823,14 +3052,14 @@
     {
       "announcedAt": "2019-08-19",
       "company": "ГЕРМЕС ЦЕНТР",
-      "dps": 5,
+      "dps": 5.7,
       "id": "gyermyes-tsyentr-khk-nogdol-ashig-taraakhaar-bolloo-6650",
       "payBy": null,
       "period": "2019H1",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/gyermyes-tsyentr-khk-nogdol-ashig-taraakhaar-bolloo-6650",
       "ticker": "HRM",
-      "totalAmount": 447695105.7
+      "totalAmount": 447700000
     },
     {
       "announcedAt": "2019-05-03",
@@ -2842,7 +3071,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/arig-gal-khk-nogdol-ashig-taraakhaar-shiidverlelee-6336",
       "ticker": "EER",
-      "totalAmount": null
+      "totalAmount": 109300000
     },
     {
       "announcedAt": "2019-05-03",
@@ -2854,7 +3083,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/tavan-tolgoi-khk-nogdol-ashig-taraakhaar-shiidverlelee",
       "ticker": "TTL",
-      "totalAmount": null
+      "totalAmount": 44900000000
     },
     {
       "announcedAt": "2019-05-01",
@@ -2866,7 +3095,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/mongol-alt-khk-nogdol-ashig-taraakhaar-shiidverlelee",
       "ticker": "ERS",
-      "totalAmount": null
+      "totalAmount": 39800000
     },
     {
       "announcedAt": "2019-05-01",
@@ -2878,7 +3107,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/teever-darkhan-khk-nogdol-ashig-taraakhaar-shiidverlelee",
       "ticker": "TEE",
-      "totalAmount": null
+      "totalAmount": 81600000
     },
     {
       "announcedAt": "2019-03-19",
@@ -2890,7 +3119,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/aduunchuluun-khk-nogdol-ashig-taraakhaar-shiidverlelee",
       "ticker": "ADL",
-      "totalAmount": null
+      "totalAmount": 409700000
     },
     {
       "announcedAt": "2019-03-19",
@@ -2902,7 +3131,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/khovsgol-gyeologi-khk-nogdol-ashig-taraakhaar-shiidverlelee",
       "ticker": "HUV",
-      "totalAmount": null
+      "totalAmount": 14400000
     },
     {
       "announcedAt": "2019-03-19",
@@ -2914,7 +3143,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/khovsgol-khuns-khk-nogdol-ashig-taraakhaar-shiidverlelee",
       "ticker": "HHS",
-      "totalAmount": null
+      "totalAmount": 2600000
     },
     {
       "announcedAt": "2019-03-15",
@@ -2926,12 +3155,12 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/bayangol-zochid-buudal-khk-nogdol-ashig-taraakhaar-bolloo-6217",
       "ticker": "BNG",
-      "totalAmount": null
+      "totalAmount": 150100000
     },
     {
       "announcedAt": "2019-03-06",
       "company": "ДАРХАН СЭЛЭНГИЙН ЦАХИЛГААН ТҮГЭЭХ СҮЛЖЭЭ",
-      "dps": 1,
+      "dps": 1.1,
       "id": "darkhan-selengiin-tsakhilgaan-tugeekh-suljee-khk-nogdol-ashig-khuvaarilna-6191",
       "payBy": null,
       "period": "FY2018",
@@ -2950,7 +3179,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/barilga-korporatsi-khk-nogdol-ashig-khuvaarilakhaar-bolloo-6176",
       "ticker": "BRC",
-      "totalAmount": null
+      "totalAmount": 40000000
     },
     {
       "announcedAt": "2019-03-04",
@@ -2962,7 +3191,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/talyn-gal-khk-nogdol-ashig-khuvaarilakhaar-shiidverlelee",
       "ticker": "TAL",
-      "totalAmount": null
+      "totalAmount": 34700000
     },
     {
       "announcedAt": "2019-02-28",
@@ -2974,7 +3203,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/ulaanbaatar-khivs-khk-nogdol-ashig-taraakhaar-bolloo-6159",
       "ticker": "UBH",
-      "totalAmount": null
+      "totalAmount": 48500000
     },
     {
       "announcedAt": "2019-02-22",
@@ -2986,7 +3215,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/tyekhnik-import-khk-nogdol-ashig-taraakhaar-bolloo-6147",
       "ticker": "TEX",
-      "totalAmount": null
+      "totalAmount": 723300000
     },
     {
       "announcedAt": "2019-02-21",
@@ -2998,7 +3227,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/gutal-khk-nogdol-ashig-taraakhaar-bolloo-6137",
       "ticker": "GTL",
-      "totalAmount": null
+      "totalAmount": 1200000000
     },
     {
       "announcedAt": "2019-02-21",
@@ -3010,7 +3239,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/ub-buk-khk-nogdol-ashig-taraakhaar-bolloo-6138",
       "ticker": "BUK",
-      "totalAmount": null
+      "totalAmount": 131500000
     },
     {
       "announcedAt": "2019-02-20",
@@ -3022,7 +3251,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/apu-khk-nogdol-ashig-taraakhaar-bolloo-6122",
       "ticker": "APU",
-      "totalAmount": null
+      "totalAmount": 48900000000
     },
     {
       "announcedAt": "2019-02-20",
@@ -3034,7 +3263,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/ard-daatgal-khk-nogdol-ashig-taraakhaar-bolloo-6128",
       "ticker": "AIC",
-      "totalAmount": null
+      "totalAmount": 631700000
     },
     {
       "announcedAt": "2019-02-20",
@@ -3046,7 +3275,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/juulchin-dyuti-frii-khk-nogdol-ashig-taraakhaar-bolloo-6130",
       "ticker": "SUL",
-      "totalAmount": null
+      "totalAmount": 653600000
     },
     {
       "announcedAt": "2019-02-20",
@@ -3058,7 +3287,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/khurd-khk-nogdol-ashig-taraakhaar-bolloo-6121",
       "ticker": "HRD",
-      "totalAmount": null
+      "totalAmount": 74400000
     },
     {
       "announcedAt": "2019-02-20",
@@ -3070,7 +3299,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/mandal-daatgal-khk-nogdol-ashig-taraakhaar-bolloo-6129",
       "ticker": "MNDL",
-      "totalAmount": null
+      "totalAmount": 624300000
     },
     {
       "announcedAt": "2019-02-19",
@@ -3082,7 +3311,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/makh-impyeks-khk-nogdol-ashig-taraakhaar-bolloo-6112",
       "ticker": "MMX",
-      "totalAmount": null
+      "totalAmount": 456000000
     },
     {
       "announcedAt": "2019-02-19",
@@ -3094,7 +3323,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/mongol-shuudan-khk-nogdol-ashig-taraakhaar-bolloo-6113",
       "ticker": "MNP",
-      "totalAmount": null
+      "totalAmount": 468000000
     },
     {
       "announcedAt": "2019-02-19",
@@ -3106,7 +3335,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/talkh-chikher-khk-nogdol-ashig-taraakhaar-bolloo-6111",
       "ticker": "TCK",
-      "totalAmount": null
+      "totalAmount": 204700000
     },
     {
       "announcedAt": "2019-02-15",
@@ -3118,7 +3347,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/khovsgol-altan-duulga-khk-nogdol-ashig-taraakhaar-bolloo",
       "ticker": "ADU",
-      "totalAmount": null
+      "totalAmount": 1880000000
     },
     {
       "announcedAt": "2019-02-14",
@@ -3130,7 +3359,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/bayan-teeg-khk-nogdol-ashig-taraakhaar-bolloo-6095",
       "ticker": "BTG",
-      "totalAmount": null
+      "totalAmount": 1000000000
     },
     {
       "announcedAt": "2019-02-14",
@@ -3142,7 +3371,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/gov-khk-nogdol-ashig-khuvaarilakhaar-shiidverlelee",
       "ticker": "GOV",
-      "totalAmount": 5304765000
+      "totalAmount": 5300000000
     },
     {
       "announcedAt": "2019-02-13",
@@ -3154,7 +3383,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/mongol-bazalt-khk-nogdol-ashig-taraakhaar-shiidverlelee",
       "ticker": "MBW",
-      "totalAmount": null
+      "totalAmount": 56400000
     },
     {
       "announcedAt": "2018-05-18",
@@ -3166,7 +3395,7 @@
       "recordDate": "2018-04-05",
       "sourceUrl": "https://mse.mn/news/mongol-alt-khk-nogdol-ashig-taraakhaar-bolloo",
       "ticker": "ERS",
-      "totalAmount": null
+      "totalAmount": 39800000
     },
     {
       "announcedAt": "2018-05-18",
@@ -3178,7 +3407,7 @@
       "recordDate": "2018-04-05",
       "sourceUrl": "https://mse.mn/news/teever-darkhan-khk-nogdol-ashig-taraakhaar-bolloo",
       "ticker": "TEE",
-      "totalAmount": null
+      "totalAmount": 81700000
     },
     {
       "announcedAt": "2018-04-25",
@@ -3190,7 +3419,7 @@
       "recordDate": "2018-02-23",
       "sourceUrl": "https://mse.mn/news/khurd-khk-nogdol-ashig-taraakhaar-bolloo-5213",
       "ticker": "HRD",
-      "totalAmount": null
+      "totalAmount": 67200000
     },
     {
       "announcedAt": "2018-03-13",
@@ -3202,7 +3431,7 @@
       "recordDate": "2018-03-27",
       "sourceUrl": "https://mse.mn/news/darkhan-selengiin-tsakhilgaan-tugeekh-suljee-khk-nogdol-ashig-taraakhaar-bolloo-5090",
       "ticker": "DSS",
-      "totalAmount": null
+      "totalAmount": 1000000000
     },
     {
       "announcedAt": "2018-03-07",
@@ -3214,7 +3443,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/suu-khk-nogdol-ashig-taraakhaar-bolloo-5079",
       "ticker": "SUU",
-      "totalAmount": null
+      "totalAmount": 1000000000
     },
     {
       "announcedAt": "2018-03-05",
@@ -3226,7 +3455,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/juulchin-dyuti-frii-khk-nogdol-ashig-taraakhaar-bolloo-5066",
       "ticker": "SUL",
-      "totalAmount": null
+      "totalAmount": 656600000
     },
     {
       "announcedAt": "2018-02-28",
@@ -3238,7 +3467,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/gutal-khk-nogdol-ashig-taraakhaar-bolloo-5050",
       "ticker": "GTL",
-      "totalAmount": null
+      "totalAmount": 2000000000
     },
     {
       "announcedAt": "2018-02-27",
@@ -3250,7 +3479,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/bayangol-zochid-buudal-khk-nogdol-ashig-taraakhaar-bolloo-5044",
       "ticker": "BNG",
-      "totalAmount": null
+      "totalAmount": 150200000
     },
     {
       "announcedAt": "2018-02-22",
@@ -3262,7 +3491,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/bayan-teeg-khk-nogdol-ashig-taraakhaar-bolloo-5034",
       "ticker": "BTG",
-      "totalAmount": null
+      "totalAmount": 252600000
     },
     {
       "announcedAt": "2018-02-20",
@@ -3274,7 +3503,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/apu-khk-nogdol-ashig-taraakhaar-bolloo-5026",
       "ticker": "APU",
-      "totalAmount": null
+      "totalAmount": 10600000000
     },
     {
       "announcedAt": "2018-02-20",
@@ -3286,7 +3515,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/matyerialimpyeks-khk-nogdol-ashig-taraakhaar-bolloo-5028",
       "ticker": "MIE",
-      "totalAmount": null
+      "totalAmount": 10300000
     },
     {
       "announcedAt": "2018-02-19",
@@ -3334,7 +3563,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/mongol-shuudan-khk-nogdol-ashig-taraakhaar-bolloo-4999",
       "ticker": "MNP",
-      "totalAmount": 273464152.8
+      "totalAmount": 273400000
     },
     {
       "announcedAt": "2018-02-12",
@@ -3346,7 +3575,7 @@
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/aduunchuluun-khk-nogdol-ashig-taraakhaar-bolloo-4990",
       "ticker": "ADL",
-      "totalAmount": 409669520
+      "totalAmount": 409700000
     },
     {
       "announcedAt": "2018-02-09",
@@ -3390,10 +3619,22 @@
       "dps": 30,
       "id": "matyerialimpyeks-khk-nogdol-ashig-taraana",
       "payBy": null,
-      "period": null,
+      "period": "FY2015",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/matyerialimpyeks-khk-nogdol-ashig-taraana",
       "ticker": "MIE",
+      "totalAmount": null
+    },
+    {
+      "announcedAt": "2016-02-24",
+      "company": "ГУТАЛ",
+      "dps": 749,
+      "id": "gutal-khk-nogdol-ashig-taraana",
+      "payBy": null,
+      "period": null,
+      "recordDate": null,
+      "sourceUrl": "https://mse.mn/news/gutal-khk-nogdol-ashig-taraana",
+      "ticker": "GTL",
       "totalAmount": null
     },
     {
@@ -3426,7 +3667,7 @@
       "dps": 59,
       "id": "tavantolgoi-jsc-decided-to-distribute-dividends-of-mnt16-7-billion",
       "payBy": null,
-      "period": null,
+      "period": "FY2014",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/tavantolgoi-jsc-decided-to-distribute-dividends-of-mnt16-7-billion",
       "ticker": "TTL",
@@ -3438,11 +3679,11 @@
       "dps": 59,
       "id": "tavan-tolgoi-khk-16-7-terbum-togrogiin-nogdol-ashig-taraakhaar-shiidverlejee",
       "payBy": null,
-      "period": "FY2013",
+      "period": "FY2014",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/tavan-tolgoi-khk-16-7-terbum-togrogiin-nogdol-ashig-taraakhaar-shiidverlejee",
       "ticker": "TTL",
-      "totalAmount": null
+      "totalAmount": 16700000000
     },
     {
       "announcedAt": "2015-02-24",
@@ -3459,16 +3700,17 @@
     {
       "announcedAt": "2015-02-23",
       "company": "ГЕРМЕС ЦЕНТР",
-      "dps": 4,
+      "dps": 4.07,
       "id": "gyermyes-tsyentr-khk-nogdol-ashig-khuvaarilakhaar-boljee",
       "payBy": null,
-      "period": null,
+      "period": "FY2014",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/gyermyes-tsyentr-khk-nogdol-ashig-khuvaarilakhaar-boljee",
       "ticker": "HRM",
       "totalAmount": null
     },
     {
+      "additional": true,
       "announcedAt": "2015-02-17",
       "company": "ТАВАНТОЛГОЙ",
       "dps": 59,
@@ -3510,7 +3752,7 @@
       "dps": 7233.39,
       "id": "nogdol-ashig-taraasan-khk-iud-752",
       "payBy": null,
-      "period": null,
+      "period": "FY2013",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/nogdol-ashig-taraasan-khk-iud-752",
       "ticker": null,
@@ -3534,7 +3776,7 @@
       "dps": 148.32,
       "id": "khyalganat-khk-nogdol-ashig-olgokhoor-shiidverlejee",
       "payBy": null,
-      "period": null,
+      "period": "FY2011",
       "recordDate": "2012-03-15",
       "sourceUrl": "https://mse.mn/news/khyalganat-khk-nogdol-ashig-olgokhoor-shiidverlejee",
       "ticker": null,
@@ -3553,12 +3795,24 @@
       "totalAmount": null
     },
     {
+      "announcedAt": "2012-03-14",
+      "company": "ГАН ХИЙЦ",
+      "dps": 150,
+      "id": "gan-khiits-khk-nogdol-ashig-olgokhoor-shiidverlejee",
+      "payBy": null,
+      "period": null,
+      "recordDate": null,
+      "sourceUrl": "https://mse.mn/news/gan-khiits-khk-nogdol-ashig-olgokhoor-shiidverlejee",
+      "ticker": "GHC",
+      "totalAmount": null
+    },
+    {
       "announcedAt": "2011-05-06",
       "company": "Ган хийц",
       "dps": 15,
       "id": "gan-khiits-khk-khuv-niiluulegchdiin-eeljit-khurlaar-nogdol-ashig-khuviarlakhaar-shiidverle",
       "payBy": null,
-      "period": null,
+      "period": "FY2010",
       "recordDate": null,
       "sourceUrl": "https://mse.mn/news/gan-khiits-khk-khuv-niiluulegchdiin-eeljit-khurlaar-nogdol-ashig-khuviarlakhaar-shiidverle",
       "ticker": "GHC",
@@ -3577,7 +3831,7 @@
       "totalAmount": null
     }
   ],
-  "fetchedAt": "2026-12-05T08:21:51.102Z",
+  "fetchedAt": "2026-12-05T09:05:08.644Z",
   "source": "Монголын хөрөнгийн бирж",
   "sourceUrl": "https://mse.mn/sitemap.xml"
 }

@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-04",
-  "generatedAt": "2026-12-05T08:28:01.667Z",
+  "generatedAt": "2026-12-05T09:05:49.847Z",
   "rows": [
     {
       "avgValue30": 5391902.366666666,
@@ -95,7 +95,7 @@
         "avgValue30": 75,
         "bookYield": 43.8,
         "debtToEquity": 75,
-        "dividendStability": 68.8,
+        "dividendStability": 56.3,
         "dividendYield": 50,
         "earningsCv": 68.8,
         "earningsYield": 68.8,
@@ -105,7 +105,7 @@
         "tradedDaysPct90": 81.3
       },
       "factors": {
-        "dividend": 59.4,
+        "dividend": 53.2,
         "liquidity": 78.2,
         "momentum": 21.9,
         "quality": 77.1,
@@ -124,7 +124,7 @@
         "avgValue30": 100,
         "bookYield": 0,
         "debtToEquity": 100,
-        "dividendStability": 66.7,
+        "dividendStability": 83.3,
         "dividendYield": 66.7,
         "earningsCv": 66.7,
         "earningsYield": 0,
@@ -134,7 +134,7 @@
         "tradedDaysPct90": 33.3
       },
       "factors": {
-        "dividend": 66.7,
+        "dividend": 75,
         "liquidity": 66.7,
         "momentum": 50,
         "quality": 66.7,
@@ -153,7 +153,7 @@
         "avgValue30": 62.5,
         "bookYield": 12.5,
         "debtToEquity": 50,
-        "dividendStability": 87.5,
+        "dividendStability": 75,
         "dividendYield": 62.5,
         "earningsCv": 6.3,
         "earningsYield": 37.5,
@@ -163,7 +163,7 @@
         "tradedDaysPct90": 28.1
       },
       "factors": {
-        "dividend": 75,
+        "dividend": 68.8,
         "liquidity": 45.3,
         "momentum": 53.2,
         "quality": 52.1,
@@ -182,7 +182,7 @@
         "avgValue30": 18.8,
         "bookYield": 87.5,
         "debtToEquity": 93.8,
-        "dividendStability": 56.3,
+        "dividendStability": 46.9,
         "dividendYield": 100,
         "earningsCv": 100,
         "earningsYield": 87.5,
@@ -192,7 +192,7 @@
         "tradedDaysPct90": 46.9
       },
       "factors": {
-        "dividend": 78.2,
+        "dividend": 73.5,
         "liquidity": 32.9,
         "momentum": 53.2,
         "quality": 79.2,
@@ -211,7 +211,7 @@
         "avgValue30": 87.5,
         "bookYield": 93.8,
         "debtToEquity": 100,
-        "dividendStability": 78.1,
+        "dividendStability": 65.6,
         "dividendYield": 81.3,
         "earningsCv": 50,
         "earningsYield": 100,
@@ -221,7 +221,7 @@
         "tradedDaysPct90": 75
       },
       "factors": {
-        "dividend": 79.7,
+        "dividend": 73.4,
         "liquidity": 81.3,
         "momentum": 9.4,
         "quality": 81.3,
@@ -298,7 +298,7 @@
         "avgValue30": 0,
         "bookYield": 50,
         "debtToEquity": 25,
-        "dividendStability": 100,
+        "dividendStability": 96.9,
         "dividendYield": 43.8,
         "earningsCv": 62.5,
         "earningsYield": 62.5,
@@ -308,7 +308,7 @@
         "tradedDaysPct90": 0
       },
       "factors": {
-        "dividend": 71.9,
+        "dividend": 70.4,
         "liquidity": 0,
         "momentum": 78.2,
         "quality": 52.1,
@@ -327,7 +327,7 @@
         "avgValue30": 68.8,
         "bookYield": 37.5,
         "debtToEquity": 31.3,
-        "dividendStability": 78.1,
+        "dividendStability": 96.9,
         "dividendYield": 56.3,
         "earningsCv": 12.5,
         "earningsYield": 0,
@@ -337,7 +337,7 @@
         "tradedDaysPct90": 93.8
       },
       "factors": {
-        "dividend": 67.2,
+        "dividend": 76.6,
         "liquidity": 81.3,
         "momentum": 21.9,
         "quality": 16.7,
@@ -385,7 +385,7 @@
         "avgValue30": 6.3,
         "bookYield": 6.3,
         "debtToEquity": 0,
-        "dividendStability": 56.3,
+        "dividendStability": 65.6,
         "dividendYield": 68.8,
         "earningsCv": 18.8,
         "earningsYield": 12.5,
@@ -395,7 +395,7 @@
         "tradedDaysPct90": 87.5
       },
       "factors": {
-        "dividend": 62.6,
+        "dividend": 67.2,
         "liquidity": 46.9,
         "momentum": 71.9,
         "quality": 10.4,
@@ -472,7 +472,7 @@
         "avgValue30": 50,
         "bookYield": 0,
         "debtToEquity": 6.3,
-        "dividendStability": 37.5,
+        "dividendStability": 81.3,
         "dividendYield": 25,
         "earningsCv": 25,
         "earningsYield": 25,
@@ -482,7 +482,7 @@
         "tradedDaysPct90": 62.5
       },
       "factors": {
-        "dividend": 31.3,
+        "dividend": 53.2,
         "liquidity": 56.3,
         "momentum": 93.8,
         "quality": 37.5,
@@ -501,7 +501,7 @@
         "avgValue30": 0,
         "bookYield": 33.3,
         "debtToEquity": 66.7,
-        "dividendStability": 100,
+        "dividendStability": 83.3,
         "dividendYield": 100,
         "earningsCv": 0,
         "earningsYield": 33.3,
@@ -511,7 +511,7 @@
         "tradedDaysPct90": 66.7
       },
       "factors": {
-        "dividend": 100,
+        "dividend": 91.7,
         "liquidity": 33.4,
         "momentum": 16.7,
         "quality": 55.6,
@@ -530,7 +530,7 @@
         "avgValue30": 100,
         "bookYield": 50,
         "debtToEquity": 75,
-        "dividendStability": 0,
+        "dividendStability": 50,
         "dividendYield": 0,
         "earningsCv": 75,
         "earningsYield": 75,
@@ -540,7 +540,7 @@
         "tradedDaysPct90": 100
       },
       "factors": {
-        "dividend": 0,
+        "dividend": 25,
         "liquidity": 100,
         "momentum": 75,
         "quality": 75,
@@ -559,7 +559,7 @@
         "avgValue30": 25,
         "bookYield": 68.8,
         "debtToEquity": 56.3,
-        "dividendStability": 43.8,
+        "dividendStability": 37.5,
         "dividendYield": 93.8,
         "earningsCv": 37.5,
         "earningsYield": 43.8,
@@ -569,7 +569,7 @@
         "tradedDaysPct90": 46.9
       },
       "factors": {
-        "dividend": 68.8,
+        "dividend": 65.7,
         "liquidity": 36,
         "momentum": 9.4,
         "quality": 37.5,
@@ -617,7 +617,7 @@
         "avgValue30": 100,
         "bookYield": 25,
         "debtToEquity": 68.8,
-        "dividendStability": 56.3,
+        "dividendStability": 46.9,
         "dividendYield": 75,
         "earningsCv": 0,
         "earningsYield": 6.3,
@@ -627,7 +627,7 @@
         "tradedDaysPct90": 68.8
       },
       "factors": {
-        "dividend": 65.7,
+        "dividend": 61,
         "liquidity": 84.4,
         "momentum": 75.1,
         "quality": 22.9,
@@ -646,7 +646,7 @@
         "avgValue30": 25,
         "bookYield": 75,
         "debtToEquity": 0,
-        "dividendStability": 25,
+        "dividendStability": 0,
         "dividendYield": 100,
         "earningsCv": 25,
         "earningsYield": 50,
@@ -656,7 +656,7 @@
         "tradedDaysPct90": 75
       },
       "factors": {
-        "dividend": 62.5,
+        "dividend": 50,
         "liquidity": 50,
         "momentum": 25,
         "quality": 25,
@@ -675,7 +675,7 @@
         "avgValue30": 37.5,
         "bookYield": 100,
         "debtToEquity": 87.5,
-        "dividendStability": 93.8,
+        "dividendStability": 87.5,
         "dividendYield": 87.5,
         "earningsCv": 87.5,
         "earningsYield": 93.8,
@@ -685,7 +685,7 @@
         "tradedDaysPct90": 12.5
       },
       "factors": {
-        "dividend": 90.7,
+        "dividend": 87.5,
         "liquidity": 25,
         "momentum": 0,
         "quality": 83.3,
@@ -733,7 +733,7 @@
         "avgValue30": 50,
         "bookYield": 0,
         "debtToEquity": 25,
-        "dividendStability": 50,
+        "dividendStability": 25,
         "dividendYield": 25,
         "earningsCv": 100,
         "earningsYield": 0,
@@ -743,7 +743,7 @@
         "tradedDaysPct90": 0
       },
       "factors": {
-        "dividend": 37.5,
+        "dividend": 25,
         "liquidity": 25,
         "momentum": 12.5,
         "quality": 50,
