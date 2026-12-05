@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import GlassPanel from '@/components/ui/GlassPanel.astro';
+import DashCard from '@/components/ui/DashCard.astro';
+import KpiCard from '@/components/ui/KpiCard.astro';
 import Badge from '@/components/ui/Badge.astro';
-import PriceChange from '@/components/ui/PriceChange.astro';
 import EmptyState from '@/components/ui/EmptyState.astro';
 import SampleBanner from '@/components/ui/SampleBanner.astro';
 import BarTrend from '@/components/charts/BarTrend.astro';
@@ -20,15 +20,15 @@ import {
   loadScores,
 } from '@/lib/data/load';
 import { median } from '@/lib/core/metrics';
-import { FACTOR_LABEL, FACTORS, type Factor } from '@/lib/core/scoring';
+import { compositeScore, FACTOR_LABEL, FACTORS, type Factor } from '@/lib/core/scoring';
 import type { Security } from '@/lib/data/schemas';
-import { abbreviateMNT, formatMNT, formatNumber, formatPercent } from '@/lib/format';
+import { abbreviate, abbreviateMNT, formatMNT, formatNumber, formatPercent } from '@/lib/format';
 import { formatMetric, METRIC_BY_KEY, type MetricKey } from '@/lib/metric-defs';
 import { isOlderThanMonths } from '@/lib/time';
 import { buildCompanyStats } from '@/lib/dividend-stats';
 import { dedupeDividends } from '@/lib/core/dividends';
 import { url } from '@/lib/url';
-import { STALE_REPORT_MONTHS } from '../../../config/scoring';
+import { RISK_PROFILES, STALE_REPORT_MONTHS } from '../../../config/scoring';
 
 export function getStaticPaths() {
   const equities = (loadSecurities()?.securities ?? []).filter((s) => s.kind === 'equity');
@@ -78,18 +78,18 @@ const trend = (pick: (p: (typeof fy)[number]) => number | null) =>
   fy.map((p) => ({ label: p.period, value: pick(p) }));
 
 const KEY_METRICS: MetricKey[] = [
-  'marketCap',
   'pe',
   'pb',
   'eps',
+  'epsGrowth',
   'roe',
+  'roa',
   'netMargin',
   'debtToEquity',
   'dividendYield',
   'payoutRatio',
   'avgValue30',
   'tradedDaysPct90',
-  'return12m',
 ];
 const COMPARE_KEYS: MetricKey[] = [
   'pe',
@@ -115,6 +115,30 @@ function verdict(
     return null;
   return v > med === dir ? 'better' : 'worse';
 }
+
+// ---- KPI ----
+const spark = (prices?.bars ?? []).slice(-60).map((b) => b.c);
+const composite = (r: (typeof scoreRows)[number]) =>
+  compositeScore(r.factors, RISK_PROFILES.moderate.weights);
+const myComposite = score ? composite(score) : null;
+const rank =
+  myComposite !== null ? scoreRows.filter((r) => composite(r) > myComposite).length + 1 : null;
+// 52 долоо хоногийн муж дахь байрлал (0–1)
+const rangePos =
+  row?.price != null && row.high52 != null && row.low52 != null && row.high52 > row.low52
+    ? Math.min(1, Math.max(0, (row.price - row.low52) / (row.high52 - row.low52)))
+    : null;
+const tradingStats = row
+  ? [
+      { label: '30 өдрийн дундаж арилжаа', value: abbreviateMNT(row.avgValue30) },
+      { label: '90 өдрийн дундаж арилжаа', value: abbreviateMNT(row.avgValue90) },
+      {
+        label: 'Арилжаа хийгдсэн өдөр (90)',
+        value: formatPercent(row.tradedDaysPct90, { digits: 0 }),
+      },
+      { label: '6 сарын өгөөж', value: formatPercent(row.return6m, { digits: 1, signed: true }) },
+    ]
+  : [];
 ---
 
 <BaseLayout
@@ -122,45 +146,43 @@ function verdict(
   description={`${security.name} (${ticker}) хувьцааны ханш, санхүүгийн үзүүлэлт, ногдол ашиг.`}
 >
   <div class="space-y-6">
-    <nav aria-label="Замын мөр" class="text-sm text-fg-muted">
-      <a href={url('/stocks')} class="hover:text-fg">
-        Хувьцаа
-      </a>{' '}
-      <span aria-hidden="true">/</span> <span>{ticker}</span>
-    </nav>
+    {isSample && <SampleBanner what="Энэ хувьцааны ханш, санхүүгийн тайлан" />}
 
-    <header class="flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <div class="flex flex-wrap items-center gap-2">
-          <h1 class="text-3xl font-semibold tracking-tight">{ticker}</h1>
-          {row?.sector && <Badge tone="accent">{row.sector}</Badge>}
-          {row?.illiquid && (
-            <Badge
-              tone="warn"
-              title="30 өдрийн дундаж арилжаа эсвэл арилжаа хийгдсэн өдрийн хувь босгоос доош"
-            >
-              Хөрвөх чадвар сул
-            </Badge>
-          )}
-        </div>
-        <p class="mt-1 text-fg-muted">{security.name}</p>
+    <header class="space-y-3">
+      <nav aria-label="Замын мөр" class="text-sm text-fg-muted">
+        <a href={url('/stocks')} class="hover:text-fg">
+          Хувьцаа
+        </a>{' '}
+        <span aria-hidden="true">/</span> <span>{ticker}</span>
+      </nav>
+      <div class="flex flex-wrap items-center gap-3">
+        <h1 class="mr-1 text-3xl font-bold tracking-tight">{ticker}</h1>
+        <span class="glass-flat rounded-full px-4 py-1.5 text-sm font-bold">{security.name}</span>
+        {row?.sector && (
+          <Badge tone="accent" size="md">
+            {row.sector}
+          </Badge>
+        )}
+        {row?.illiquid && (
+          <Badge
+            tone="warn"
+            size="md"
+            title="30 өдрийн дундаж арилжаа эсвэл арилжаа хийгдсэн өдрийн хувь босгоос доош"
+          >
+            Хөрвөх чадвар сул
+          </Badge>
+        )}
+        <a
+          href={url(`/compare?t=${ticker}`)}
+          class="ml-auto rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-fg shadow-sm hover:opacity-90"
+        >
+          Харьцуулах →
+        </a>
       </div>
-      {row?.price != null && (
-        <div class="text-right">
-          <p class="num text-3xl font-semibold">
-            {formatMNT(row.price, { max: row.price >= 100 ? 0 : 2 })}
-          </p>
-          <div class="mt-1 flex items-center justify-end gap-2 text-sm">
-            <PriceChange pct={row.change1d} pill />
-            <span class="text-fg-muted">{row.priceDate} хаалт</span>
-          </div>
-        </div>
-      )}
     </header>
 
-    {isSample && <SampleBanner what="Энэ хувьцааны ханш, санхүүгийн тайлан" />}
     {staleReport && (
-      <div role="status" class="rounded-2xl bg-warn-soft px-4 py-3 text-sm text-warn">
+      <div role="status" class="rounded-3xl bg-warn-soft px-5 py-3 text-sm text-warn">
         ⚠ Сүүлийн санхүүгийн тайлан ({row?.basis.ttm}, нийтлэгдсэн {row?.basis.publishedAt}){' '}
         {STALE_REPORT_MONTHS} сараас хуучин байна. Үзүүлэлтүүд одоогийн байдлыг илэрхийлэхгүй байж
         болно.
@@ -169,28 +191,90 @@ function verdict(
 
     {row ? (
       <>
-        <GlassPanel id="chart" title="Ханш ба арилжааны дүн">
-          <PriceChart client:visible bars={bars} ticker={ticker} />
-          <span slot="footer">
-            52 долоо хоног:{' '}
-            <span class="num">
-              {formatNumber(row.low52)} – {formatNumber(row.high52)}
-            </span>{' '}
-            · 30 өдрийн дундаж арилжаа <span class="num">{abbreviateMNT(row.avgValue30)}</span> · Эх
-            сурвалж: {prices?.source}
-          </span>
-        </GlassPanel>
+        <section
+          aria-label="Гол үзүүлэлт"
+          class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+        >
+          <KpiCard
+            label="Ханш, ₮"
+            value={
+              row.price != null ? formatNumber(row.price, { max: row.price >= 100 ? 0 : 2 }) : '—'
+            }
+            change={row.change1d}
+            higherIsBetter={true}
+            changeLabel="өмнөх өдрөөс"
+            spark={spark}
+            source={prices?.source}
+            asOf={row.priceDate ?? undefined}
+          />
+          <KpiCard
+            label="Зах зээлийн үнэлгээ, ₮"
+            value={row.marketCap != null ? abbreviate(row.marketCap) : '—'}
+            note={`Ханш × хувьцааны тоо${row.basis.balance ? ` · ${row.basis.balance}` : ''}`}
+          />
+          <KpiCard
+            label="12 сарын өгөөж"
+            value={formatPercent(row.return12m, { digits: 1, signed: true })}
+            note={`6 сар: ${formatPercent(row.return6m, { digits: 1, signed: true })}`}
+          />
+          <KpiCard
+            label="Factor оноо"
+            value={myComposite !== null ? String(Math.round(myComposite)) : '—'}
+            note={
+              rank !== null
+                ? `Тэнцвэртэй жингээр · ${scoreRows.length}-аас ${rank}-р байр`
+                : 'Оноо тооцоогүй'
+            }
+          />
+        </section>
 
-        <GlassPanel
+        <div class="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          <DashCard id="chart" title="Ханш ба арилжааны дүн" meta={prices?.source}>
+            <PriceChart client:visible bars={bars} ticker={ticker} />
+          </DashCard>
+
+          <DashCard id="trading" title="Арилжаа" meta="Хөрвөх чадвар">
+            {rangePos !== null && (
+              <div class="mb-5">
+                <p class="lbl mb-2">52 долоо хоногийн муж</p>
+                <div class="relative h-2 rounded-full bg-surface-strong" aria-hidden="true">
+                  <span
+                    class="absolute inset-y-0 left-0 rounded-full bg-accent/40"
+                    style={`width: ${rangePos * 100}%`}
+                  ></span>
+                  <span
+                    class="absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-surface-solid bg-accent shadow"
+                    style={`left: ${rangePos * 100}%`}
+                  ></span>
+                </div>
+                <div class="num mt-2 flex justify-between text-xs text-fg-muted">
+                  <span>{formatNumber(row.low52)}</span>
+                  <span class="sr-only">Одоогийн ханш мужийн {Math.round(rangePos * 100)}%-д</span>
+                  <span>{formatNumber(row.high52)}</span>
+                </div>
+              </div>
+            )}
+            <dl class="grid grid-cols-2 gap-3 xl:grid-cols-1">
+              {tradingStats.map((t) => (
+                <div class="flex flex-col gap-0.5 rounded-2xl bg-surface-strong px-4 py-3 xl:flex-row xl:items-center xl:justify-between">
+                  <dt class="text-xs text-fg-muted">{t.label}</dt>
+                  <dd class="num font-bold">{t.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </DashCard>
+        </div>
+
+        <DashCard
           id="metrics"
           title="Үндсэн үзүүлэлт"
-          subtitle={row.basis.ttm ? `Тайлан: ${row.basis.ttm} · Ханш: ${row.priceDate}` : undefined}
+          meta={row.basis.ttm ? `Тайлан ${row.basis.ttm} · ханш ${row.priceDate}` : undefined}
         >
           <MetricGrid client:idle row={row} keys={KEY_METRICS} />
-        </GlassPanel>
+        </DashCard>
 
-        <div class="grid gap-6 lg:grid-cols-2">
-          <GlassPanel id="trend" title="Санхүүгийн хандлага" subtitle="Жилийн аудитлагдсан тайлан">
+        <div class="cv-auto grid grid-cols-1 gap-6 xl:grid-cols-2">
+          <DashCard id="trend" title="Санхүүгийн хандлага" meta="Жилийн аудитлагдсан тайлан">
             {fy.length ? (
               <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <BarTrend
@@ -221,14 +305,14 @@ function verdict(
             ) : (
               <EmptyState title="Санхүүгийн тайлан алга" />
             )}
-          </GlassPanel>
+          </DashCard>
 
-          <GlassPanel
+          <DashCard
             id="peers"
             title="Салбарын медиантай харьцуулалт"
-            subtitle={row.sector ?? undefined}
+            meta={row.sector ?? undefined}
           >
-            <div class="overflow-x-auto">
+            <div class="relative overflow-x-auto">
               <table class="w-full text-sm">
                 <thead>
                   <tr class="border-b border-border text-xs text-fg-muted">
@@ -254,36 +338,38 @@ function verdict(
                       <tr class="border-b border-border last:border-0">
                         <th
                           scope="row"
-                          class="py-2 text-left font-normal text-fg-muted"
+                          class="py-2.5 text-left font-normal text-fg-muted"
                           title={def.formula}
                         >
                           {def.short}
                         </th>
-                        <td
-                          class:list={[
-                            'num py-2 text-right font-semibold',
-                            v === 'better' && 'text-up',
-                            v === 'worse' && 'text-down',
-                          ]}
-                        >
-                          {v && (
-                            <span aria-hidden="true" class="mr-1 text-[0.7em]">
-                              {v === 'better' ? '▲' : '▼'}
-                            </span>
-                          )}
-                          {v && (
-                            <span class="sr-only">
-                              {v === 'better'
-                                ? 'салбарын медианаас сайн'
-                                : 'салбарын медианаас муу'}
-                            </span>
-                          )}
-                          {formatMetric(row[k], def.format)}
+                        <td class="py-2.5 text-right">
+                          <span
+                            class:list={[
+                              'num inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-bold',
+                              v === 'better' && 'bg-accent-soft text-accent-strong',
+                              v === 'worse' && 'bg-warn-soft text-warn',
+                            ]}
+                          >
+                            {v && (
+                              <span aria-hidden="true" class="text-[0.7em]">
+                                {v === 'better' ? '▲' : '▼'}
+                              </span>
+                            )}
+                            {v && (
+                              <span class="sr-only">
+                                {v === 'better'
+                                  ? 'салбарын медианаас сайн'
+                                  : 'салбарын медианаас муу'}
+                              </span>
+                            )}
+                            {formatMetric(row[k], def.format)}
+                          </span>
                         </td>
-                        <td class="num py-2 text-right">
+                        <td class="num py-2.5 text-right">
                           {formatMetric(sectorMed[k] ?? null, def.format)}
                         </td>
-                        <td class="num py-2 text-right text-fg-muted">
+                        <td class="num py-2.5 text-right text-fg-muted">
                           {formatMetric(marketMed[k] ?? null, def.format)}
                         </td>
                       </tr>
@@ -292,26 +378,37 @@ function verdict(
                 </tbody>
               </table>
             </div>
-            <span slot="footer">▲ салбарын медианаас сайн · ▼ муу (үзүүлэлтийн чиглэлээр).</span>
-          </GlassPanel>
+            <Fragment slot="footer">
+              ▲ салбарын медианаас сайн · ▼ муу (үзүүлэлтийн чиглэлээр).
+            </Fragment>
+          </DashCard>
         </div>
 
         {score && (
-          <GlassPanel
+          <DashCard
             id="factors"
             title="Factor оноо"
-            subtitle={`Салбар дотор percentile (0–100) · ${score.sector ?? 'зах зээл'}`}
+            meta={`Салбар дотор percentile · ${score.sector ?? 'зах зээл'}`}
+            class="cv-auto"
           >
-            <div class="grid items-center gap-6 md:grid-cols-[auto_1fr]">
+            <div class="grid grid-cols-1 items-center gap-6 md:grid-cols-[auto_1fr]">
               <FactorRadar factors={score.factors} compare={sectorFactorMedian} />
-              <ul class="space-y-2 text-sm">
+              <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
                 {FACTORS.map((f) => (
-                  <li class="flex items-center gap-3">
-                    <span class="w-32 shrink-0 text-fg-muted">
-                      {FACTOR_LABEL[f].split(' (')[0]}
-                    </span>
+                  <li class="rounded-2xl bg-surface-strong px-4 py-3">
+                    <div class="mb-2 flex items-center justify-between text-sm">
+                      <span class="font-semibold">{FACTOR_LABEL[f].split(' (')[0]}</span>
+                      <span class="num font-bold">
+                        {Math.round(score.factors[f])}
+                        {sectorFactorMedian && (
+                          <span class="ml-1 text-xs font-normal text-fg-muted">
+                            / медиан {Math.round(sectorFactorMedian[f])}
+                          </span>
+                        )}
+                      </span>
+                    </div>
                     <span
-                      class="h-2 flex-1 overflow-hidden rounded-full bg-surface-strong"
+                      class="block h-2 overflow-hidden rounded-full bg-surface-solid"
                       aria-hidden="true"
                     >
                       <span
@@ -319,122 +416,120 @@ function verdict(
                         style={`width: ${score.factors[f]}%`}
                       ></span>
                     </span>
-                    <span class="num w-10 text-right font-semibold">
-                      {Math.round(score.factors[f])}
-                    </span>
                   </li>
                 ))}
               </ul>
             </div>
-            <span slot="footer">
+            <Fragment slot="footer">
               Тасархай шугам: салбарын медиан. Арга зүй:{' '}
               <a class="underline" href={url('/methodology#scoring')}>
                 /methodology
               </a>
-            </span>
-          </GlassPanel>
+            </Fragment>
+          </DashCard>
         )}
       </>
     ) : (
-      <GlassPanel id="nodata" title="Ханш, санхүүгийн үзүүлэлт">
+      <DashCard id="nodata" title="Ханш, санхүүгийн үзүүлэлт">
         <EmptyState
           title="Энэ хувьцааны ханш, тайлан хараахан ороогүй"
           description="Зөвшөөрөгдсөн эх сурвалж холбогдсоны дараа гарч ирнэ. Доорх ногдол ашиг, мэдээлэл ил тод болголт бодит өгөгдөл."
         />
-      </GlassPanel>
+      </DashCard>
     )}
 
-    <div class="grid gap-6 lg:grid-cols-2">
-      <GlassPanel id="div-history" title="Ногдол ашгийн түүх">
+    <div class="cv-auto grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <DashCard id="div-history" title="Ногдол ашгийн түүх" meta="mse.mn · бодит">
         {divStats && (
           <dl class="mb-4 grid grid-cols-3 gap-3">
-            <div class="glass-flat rounded-xl p-3">
+            <div class="rounded-2xl bg-surface-strong px-4 py-3">
               <dt
                 class="text-xs text-fg-muted"
                 title="Тасралтгүй жил 40%, DPS CAGR 30%, payout тогтвортой байдал 30%"
               >
                 Тогтвортой байдал
               </dt>
-              <dd class="num mt-1 text-lg font-semibold">
+              <dd class="num mt-1 text-xl font-bold">
                 {divStats.score}
                 <span class="text-xs font-normal text-fg-muted">/100</span>
               </dd>
             </div>
-            <div class="glass-flat rounded-xl p-3">
+            <div class="rounded-2xl bg-surface-strong px-4 py-3">
               <dt class="text-xs text-fg-muted">Тасралтгүй</dt>
-              <dd class="num mt-1 text-lg font-semibold">{divStats.streak} жил</dd>
+              <dd class="num mt-1 text-xl font-bold">{divStats.streak} жил</dd>
             </div>
-            <div class="glass-flat rounded-xl p-3">
+            <div class="rounded-2xl bg-surface-strong px-4 py-3">
               <dt class="text-xs text-fg-muted">DPS CAGR 5ж</dt>
-              <dd class="num mt-1 text-lg font-semibold">
+              <dd class="num mt-1 text-xl font-bold">
                 {formatPercent(divStats.cagr5, { digits: 1, signed: true })}
               </dd>
             </div>
           </dl>
         )}
         {dividends.length ? (
-          <table class="w-full text-sm">
-            <thead>
-              <tr class="border-b border-border text-xs text-fg-muted">
-                <th scope="col" class="py-2 text-left font-semibold">
-                  Үе
-                </th>
-                <th scope="col" class="py-2 text-right font-semibold">
-                  DPS
-                </th>
-                <th scope="col" class="py-2 text-right font-semibold">
-                  Бүртгэл
-                </th>
-                <th scope="col" class="py-2 text-right font-semibold">
-                  Зарласан
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {dividends.map((d) => (
-                <tr class="border-b border-border last:border-0">
-                  <td class="py-2">{d.period ?? '—'}</td>
-                  <td class="num py-2 text-right font-semibold">
-                    <a href={d.sourceUrl} rel="noopener" class="hover:underline">
-                      {formatMNT(d.dps)}
-                    </a>
-                  </td>
-                  <td class="num py-2 text-right">{d.recordDate ?? '—'}</td>
-                  <td class="num py-2 text-right text-fg-muted">{d.announcedAt}</td>
+          <div class="relative max-h-96 overflow-auto">
+            <table class="w-full text-sm">
+              <thead class="sticky top-0 bg-surface-solid">
+                <tr class="border-b border-border text-xs text-fg-muted">
+                  <th scope="col" class="py-2 text-left font-semibold">
+                    Үе
+                  </th>
+                  <th scope="col" class="py-2 text-right font-semibold">
+                    DPS, ₮
+                  </th>
+                  <th scope="col" class="py-2 text-right font-semibold">
+                    Бүртгэл
+                  </th>
+                  <th scope="col" class="py-2 text-right font-semibold">
+                    Зарласан
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {dividends.map((d) => (
+                  <tr class="border-b border-border last:border-0">
+                    <td class="py-2.5 font-semibold">{d.period ?? '—'}</td>
+                    <td class="num py-2.5 text-right font-bold">
+                      <a href={d.sourceUrl} rel="noopener" class="hover:underline">
+                        {formatNumber(d.dps, { max: 2 })}
+                      </a>
+                    </td>
+                    <td class="num py-2.5 text-right">{d.recordDate ?? '—'}</td>
+                    <td class="num py-2.5 text-right text-fg-muted">{d.announcedAt}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         ) : (
           <EmptyState
             title="Ногдол ашгийн мэдээ олдсонгүй"
             description="mse.mn-ийн мэдээг өдөр бүр шалгадаг."
           />
         )}
-        <span slot="footer">Эх сурвалж: mse.mn мэдээ (бодит)</span>
-      </GlassPanel>
+      </DashCard>
 
-      <GlassPanel id="filings" title="Санхүүгийн тайлан нийтлэгдсэн огноо">
+      <DashCard id="filings" title="Тайлан нийтлэгдсэн огноо" meta="open.mse.mn · бодит">
         {reports.length ? (
-          <ul class="divide-y divide-border text-sm">
+          <ul class="space-y-2">
             {reports.map((r) => (
-              <li class="flex justify-between py-2">
-                <span>{r.category}</span>
-                <span class="num text-fg-muted">{r.date}</span>
+              <li class="flex items-center gap-3 rounded-2xl bg-surface-strong px-4 py-3 text-sm">
+                <span class="min-w-0 flex-1 truncate font-semibold">{r.category}</span>
+                <span class="num shrink-0 text-fg-muted">{r.date}</span>
               </li>
             ))}
           </ul>
         ) : (
           <EmptyState title="Мэдээлэл олдсонгүй" />
         )}
-        <span slot="footer">
+        <Fragment slot="footer">
           Эх сурвалж:{' '}
           <a class="underline" href="https://open.mse.mn/" rel="noopener">
             open.mse.mn
-          </a>{' '}
-          (бодит) · Backtest-д энэ огнооноос хойш л тайланг ашиглана
-        </span>
-      </GlassPanel>
+          </a>
+          . Backtest-д тайланг зөвхөн энэ огнооноос хойш ашиглана.
+        </Fragment>
+      </DashCard>
     </div>
   </div>
 </BaseLayout>

@@ -1,0 +1,36 @@
+---
+/**
+ * Dashboard загварын карт: rounded-3xl glass, гарчиг + баруун талд жижиг uppercase мета,
+ * доод талд тайлбар (footer slot).
+ */
+interface Props {
+  id?: string;
+  title: string;
+  meta?: string;
+  class?: string;
+}
+const { id, title, meta, class: className } = Astro.props;
+const headingId = id ? `${id}-title` : undefined;
+---
+
+<section
+  id={id}
+  aria-labelledby={headingId}
+  class:list={['glass flex min-w-0 flex-col rounded-3xl p-5', className]}
+>
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+    <h2 id={headingId} class="text-lg font-bold">
+      {title}
+    </h2>
+    {meta && <span class="lbl">{meta}</span>}
+    <slot name="actions" />
+  </div>
+  <div class="min-w-0 flex-1">
+    <slot />
+  </div>
+  {Astro.slots.has('footer') && (
+    <p class="mt-4 text-xs text-fg-muted">
+      <slot name="footer" />
+    </p>
+  )}
+</section>

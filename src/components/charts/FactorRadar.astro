@@ -20,8 +20,8 @@ const short = (f: Factor) => FACTOR_LABEL[f].split(' (')[0];
 
 <figure>
   <svg
-    viewBox={`0 0 ${S} ${S}`}
-    class="mx-auto h-64 w-64"
+    viewBox={`-30 0 ${S + 60} ${S}`}
+    class="mx-auto h-64 w-[19rem] max-w-full"
     role="img"
     aria-label={`Factor оноо: ${FACTORS.map((f) => `${short(f)} ${Math.round(factors[f])}`).join(', ')}`}
   >
