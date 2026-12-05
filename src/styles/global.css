@@ -135,6 +135,12 @@
     background: var(--brand-gradient);
   }
 
+  /* Дэлгэцээс доогуур хэсгийг scroll хийж хүрэх хүртэл render хийхгүй (blur ихтэй урт хуудсанд) */
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 640px;
+  }
+
   .num {
     font-variant-numeric: tabular-nums;
     font-feature-settings: 'tnum' 1;
