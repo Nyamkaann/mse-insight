@@ -1,0 +1,180 @@
+/**
+ * Ногдол ашгийн тооцоолол: pure функцууд. Томьёо /methodology хуудсанд тайлбартай.
+ * Тайлант үе: "FY2025" (бүтэн жил) эсвэл "2026H1"/"2026H2" (хагас жил).
+ */
+import type { Dividend } from '../data/schemas';
+
+export interface DividendLike {
+  ticker: string | null;
+  period: string | null;
+  dps: number;
+  totalAmount: number | null;
+  announcedAt: string;
+}
+
+/** Тайлант (санхүүгийн) жил. Үе тодорхойгүй бол зарласан оноос өмнөх жил гэж таамаглана */
+export function fiscalYear(d: Pick<DividendLike, 'period' | 'announcedAt'>): number {
+  const m = /^(?:FY)?(\d{4})/.exec(d.period ?? '');
+  if (m) return Number(m[1]);
+  return Number(d.announcedAt.slice(0, 4)) - 1;
+}
+
+export function isInterim(period: string | null): boolean {
+  return /H[12]$/.test(period ?? '');
+}
+
+/**
+ * Давхардсан мэдээг (нэг компани, нэг үе, ижил DPS) нэг болгоно.
+ * MSE ижил шийдвэрийг Монгол/Англи хэлээр эсвэл засвартайгаар дахин нийтэлдэг.
+ */
+export function dedupeDividends<T extends DividendLike>(list: readonly T[]): T[] {
+  const seen = new Map<string, T>();
+  for (const d of [...list].sort((a, b) => a.announcedAt.localeCompare(b.announcedAt))) {
+    const key = `${d.ticker ?? '?'}|${d.period ?? d.announcedAt.slice(0, 7)}|${d.dps}`;
+    if (!seen.has(key)) seen.set(key, d);
+  }
+  return [...seen.values()];
+}
+
+/** Тайлант жил бүрийн нийт DPS (бүтэн жил + хагас жилүүд) */
+export function annualDps(list: readonly DividendLike[]): Map<number, number> {
+  const out = new Map<number, number>();
+  for (const d of dedupeDividends(list)) {
+    const y = fiscalYear(d);
+    out.set(y, Math.round(((out.get(y) ?? 0) + d.dps) * 100) / 100);
+  }
+  return new Map([...out.entries()].sort(([a], [b]) => a - b));
+}
+
+/**
+ * Тасралтгүй тараасан жил: хамгийн сүүлийн тараасан жилээс ухраад.
+ * Сүүлийн тараалт `asOfYear - 2`-оос хуучин бол (тасарсан) 0.
+ */
+export function consecutiveYears(years: Iterable<number>, asOfYear: number): number {
+  const set = new Set(years);
+  if (set.size === 0) return 0;
+  const latest = Math.max(...set);
+  if (latest < asOfYear - 2) return 0;
+  let n = 0;
+  for (let y = latest; set.has(y); y--) n++;
+  return n;
+}
+
+/** DPS-ийн жилийн дундаж өсөлт (CAGR), сүүлийн maxYears жилээр. Хамгийн багадаа 2 цэг, эхний утга > 0 */
+export function dpsCagr(annual: ReadonlyMap<number, number>, maxYears = 5): number | null {
+  const positive = [...annual.entries()].filter(([, v]) => v > 0);
+  const lastYear = positive.at(-1)?.[0];
+  if (lastYear === undefined) return null;
+  // Сүүлийн maxYears жилийн цонх (жишээ: 2020–2025 = 5 жил)
+  const entries = positive.filter(([y]) => y >= lastYear - maxYears);
+  if (entries.length < 2) return null;
+  const [y0, v0] = entries[0]!;
+  const [y1, v1] = entries.at(-1)!;
+  const span = y1 - y0;
+  if (span <= 0) return null;
+  return (v1 / v0) ** (1 / span) - 1;
+}
+
+/** Хувьсалын коэффициент (stdev / mean). Payout тогтвортой эсэхийг хэмжинэ */
+export function coefficientOfVariation(values: readonly number[]): number | null {
+  const xs = values.filter((v) => Number.isFinite(v));
+  if (xs.length < 2) return null;
+  const mean = xs.reduce((s, v) => s + v, 0) / xs.length;
+  if (mean <= 0) return null;
+  const variance = xs.reduce((s, v) => s + (v - mean) ** 2, 0) / (xs.length - 1);
+  return Math.sqrt(variance) / mean;
+}
+
+const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+
+export interface StabilityInput {
+  streak: number;
+  cagr: number | null;
+  /** Payout ratio-ийн хувьсалын коэффициент (бага = тогтвортой) */
+  payoutCv: number | null;
+}
+
+export interface StabilityScore {
+  score: number;
+  parts: { streak: number; growth: number | null; payout: number | null };
+}
+
+/**
+ * Тогтвортой байдлын оноо 0–100:
+ *   streak  40% · min(тасралтгүй жил / 5, 1)
+ *   growth  30% · CAGR-ийг [−10%, +15%] → [0, 1]
+ *   payout  30% · 1 − min(CV, 1)
+ * Өгөгдөлгүй хэсгийн жинг бусдад нь тараана.
+ */
+export function stabilityScore({ streak, cagr, payoutCv }: StabilityInput): StabilityScore {
+  const parts = {
+    streak: clamp01(streak / 5),
+    growth: cagr === null ? null : clamp01((cagr + 0.1) / 0.25),
+    payout: payoutCv === null ? null : clamp01(1 - payoutCv),
+  };
+  const weighted: Array<[number, number]> = [[parts.streak, 0.4]];
+  if (parts.growth !== null) weighted.push([parts.growth, 0.3]);
+  if (parts.payout !== null) weighted.push([parts.payout, 0.3]);
+  const totalW = weighted.reduce((s, [, w]) => s + w, 0);
+  const score = (weighted.reduce((s, [v, w]) => s + v * w, 0) / totalW) * 100;
+  return { score: Math.round(score), parts };
+}
+
+/** Бодит өгөөж ≈ нэрлэсэн өгөөж − инфляци (бутархай) */
+export function realYield(nominal: number | null, inflation: number | null): number | null {
+  if (nominal === null || inflation === null) return null;
+  return nominal - inflation;
+}
+
+export interface MarketYearTotal {
+  year: number;
+  /** Хагас жилийн (урьдчилгаа) ногдол ашгийн нийт дүн ₮ */
+  interim: number;
+  /** Бүтэн жилийн ногдол ашгийн нийт дүн ₮ */
+  final: number;
+  companies: number;
+  /** totalAmount мэдэгдээгүй мэдээний тоо (нийт дүнд ороогүй) */
+  missingTotals: number;
+}
+
+/** Зах зээлийн нийт ногдол ашиг тайлант жилээр */
+export function marketTotalsByYear(list: readonly DividendLike[]): MarketYearTotal[] {
+  const map = new Map<number, MarketYearTotal & { names: Set<string> }>();
+  for (const d of dedupeDividends(list)) {
+    const y = fiscalYear(d);
+    const row = map.get(y) ?? {
+      year: y,
+      interim: 0,
+      final: 0,
+      companies: 0,
+      missingTotals: 0,
+      names: new Set<string>(),
+    };
+    if (d.totalAmount === null) row.missingTotals++;
+    else if (isInterim(d.period)) row.interim += d.totalAmount;
+    else row.final += d.totalAmount;
+    row.names.add(d.ticker ?? `?${d.announcedAt}`);
+    map.set(y, row);
+  }
+  return [...map.values()]
+    .map(({ names, ...r }) => ({ ...r, companies: names.size }))
+    .sort((a, b) => a.year - b.year);
+}
+
+export type CalendarEventType = 'announced' | 'record' | 'payBy';
+export interface CalendarEvent {
+  date: string;
+  type: CalendarEventType;
+  dividend: Dividend;
+}
+
+/** Хуанлийн үйл явдлууд (зарласан, бүртгэлийн, олгох эцсийн өдөр), огноогоор эрэмбэлсэн */
+export function calendarEvents(list: readonly Dividend[]): CalendarEvent[] {
+  const out: CalendarEvent[] = [];
+  for (const d of list) {
+    out.push({ date: d.announcedAt, type: 'announced', dividend: d });
+    if (d.recordDate) out.push({ date: d.recordDate, type: 'record', dividend: d });
+    if (d.payBy) out.push({ date: d.payBy, type: 'payBy', dividend: d });
+  }
+  return out.sort((a, b) => a.date.localeCompare(b.date) || a.type.localeCompare(b.type));
+}

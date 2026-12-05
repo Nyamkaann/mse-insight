@@ -1,0 +1,307 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GlassPanel from '@/components/ui/GlassPanel.astro';
+import StatTile from '@/components/ui/StatTile.astro';
+import Badge from '@/components/ui/Badge.astro';
+import EmptyState from '@/components/ui/EmptyState.astro';
+import SampleBanner from '@/components/ui/SampleBanner.astro';
+import StackedBars from '@/components/charts/StackedBars.astro';
+import DividendTable from '@/components/dividends/DividendTable';
+import RatesChart, { type RateSeries } from '@/components/charts/RatesChart';
+import {
+  loadDepositRate,
+  loadDividends,
+  loadFinancials,
+  loadInflation,
+  loadPolicyRate,
+  loadPrices,
+  loadSecurities,
+} from '@/lib/data/load';
+import {
+  calendarEvents,
+  dedupeDividends,
+  marketTotalsByYear,
+  realYield,
+  type CalendarEventType,
+} from '@/lib/core/dividends';
+import { median } from '@/lib/core/metrics';
+import { buildCompanyStats, monthlyMedianYield } from '@/lib/dividend-stats';
+import { abbreviateMNT, formatMNT, formatPercent } from '@/lib/format';
+import { url } from '@/lib/url';
+
+const today = new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 10);
+const asOfYear = Number(today.slice(0, 4));
+const divFile = loadDividends();
+const all = dedupeDividends(divFile?.dividends ?? []);
+const names = Object.fromEntries(
+  (loadSecurities()?.securities ?? [])
+    .filter((s) => s.kind === 'equity')
+    .map((s) => [s.ticker, s.name]),
+);
+
+// Зах зээлийн нийт (бодит)
+const totals = marketTotalsByYear(all).filter((r) => r.year >= asOfYear - 9);
+const lastFull = [...totals].reverse().find((r) => r.final > 0);
+const missing = totals.reduce((s, r) => s + r.missingTotals, 0);
+
+// Компани бүр
+const stats = buildCompanyStats(all, {
+  asOfYear,
+  prices: loadPrices,
+  financials: loadFinancials,
+  names,
+});
+const yieldIsSample = stats.some((s) => s.yieldIsSample);
+// Ханш жишээ үед бодит DPS-ийг санамсаргүй ханшид хуваах нь утгагүй тул өгөөжийг харуулахгүй
+const medYield = yieldIsSample
+  ? null
+  : median(stats.map((s) => s.yield).filter((y) => y !== null && y > 0));
+
+// Макро (бодит)
+const cpi = loadInflation()?.monthly ?? [];
+const deposit = loadDepositRate()?.monthly ?? [];
+const policy = loadPolicyRate()?.changes ?? [];
+const cpiLast = cpi.at(-1);
+const depLast = deposit.at(-1);
+const realDiv = realYield(medYield, cpiLast?.yoy ?? null);
+const realDep = realYield(depLast?.rate ?? null, cpiLast?.yoy ?? null);
+
+// Chart: сүүлийн 5 жил, сар бүр
+const months: string[] = [];
+for (let i = 59; i >= 0; i--) {
+  const d = new Date(`${today.slice(0, 7)}-01T00:00:00Z`);
+  d.setUTCMonth(d.getUTCMonth() - i);
+  months.push(d.toISOString().slice(0, 7));
+}
+const policyAt = (m: string) =>
+  [...policy].reverse().find((c) => c.effectiveFrom.slice(0, 7) <= m)?.policyRate ?? null;
+const rateSeries: RateSeries[] = [
+  {
+    id: 'policy',
+    label: 'Бодлогын хүү',
+    color: '#1565c8',
+    points: months
+      .map((m) => ({ month: m, value: policyAt(m) }))
+      .filter((p): p is { month: string; value: number } => p.value !== null),
+  },
+  {
+    id: 'deposit',
+    label: 'Хадгаламжийн хүү (₮)',
+    color: '#0f9d8a',
+    points: deposit
+      .filter((p) => p.month >= months[0]!)
+      .map((p) => ({ month: p.month, value: p.rate })),
+  },
+  {
+    id: 'cpi',
+    label: 'Инфляци (жилийн)',
+    color: '#d9822b',
+    points: cpi.filter((p) => p.month >= months[0]!).map((p) => ({ month: p.month, value: p.yoy })),
+  },
+  {
+    id: 'yield',
+    label: yieldIsSample
+      ? 'Медиан ногдол ашгийн өгөөж (жишээ ханшаар)'
+      : 'Медиан ногдол ашгийн өгөөж',
+    color: '#8a63d2',
+    dashed: yieldIsSample,
+    points: monthlyMedianYield(all, loadPrices, months),
+  },
+].filter((x) => !(x.id === 'yield' && yieldIsSample));
+
+// Хуанли (бодит)
+const events = calendarEvents(all);
+const upcoming = events.filter((e) => e.date >= today && e.type !== 'announced').slice(0, 8);
+const recent = events
+  .filter((e) => e.date < today)
+  .reverse()
+  .slice(0, 8);
+const EVENT_LABEL: Record<CalendarEventType, string> = {
+  announced: 'Зарласан',
+  record: 'Бүртгэлийн өдөр',
+  payBy: 'Олгох эцсийн хугацаа',
+};
+const EVENT_TONE: Record<CalendarEventType, 'neutral' | 'accent' | 'up'> = {
+  announced: 'neutral',
+  record: 'accent',
+  payBy: 'up',
+};
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BaseLayout
+  title="Ногдол ашиг"
+  description="MSE-ийн компаниудын ногдол ашгийн түүх, тогтвортой байдал, хуанли, бодит өгөөж."
+>
+  <div class="space-y-6">
+    <header class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h1 class="text-2xl font-semibold tracking-tight sm:text-3xl">Ногдол ашиг</h1>
+        <p class="mt-1 text-fg-muted">
+          Түүх, тогтвортой байдал, хуанли, хүү ба инфляцитай харьцуулалт
+        </p>
+      </div>
+      <p class="lbl">Эх сурвалж: mse.mn мэдээ · {all.length} мэдэгдэл</p>
+    </header>
+
+    {yieldIsSample && <SampleBanner what="Өгөөжийг тооцоход ашигласан ханш" />}
+
+    {all.length === 0 ? (
+      <EmptyState
+        title="Ногдол ашгийн мэдээ алга"
+        description="pnpm backfill:dividends ажиллуулна уу."
+      />
+    ) : (
+      <>
+        <section
+          aria-label="Ногдол ашгийн үзүүлэлт"
+          class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          <StatTile
+            label={
+              lastFull
+                ? `Мэдэгдэлд дурдсан нийт дүн · ${lastFull.year}`
+                : 'Мэдэгдэлд дурдсан нийт дүн'
+            }
+            value={abbreviateMNT(lastFull ? lastFull.final + lastFull.interim : null)}
+            changeLabel={
+              lastFull && lastFull.missingTotals > 0
+                ? `${lastFull.missingTotals} мэдэгдэлд нийт дүн дурдаагүй тул дутуу`
+                : undefined
+            }
+            source="mse.mn (бодит)"
+          />
+          <StatTile
+            label="Тараасан компани"
+            value={String(lastFull?.companies ?? '—')}
+            changeLabel={lastFull ? `${lastFull.year} тайлант жил` : undefined}
+            source="mse.mn (бодит)"
+          />
+          <StatTile
+            label="Медиан ногдол ашгийн өгөөж"
+            value={formatPercent(medYield, { digits: 1 })}
+            changeLabel={
+              yieldIsSample
+                ? 'Бодит ханш холбогдсоны дараа тооцно'
+                : realDiv !== null
+                  ? `Бодит өгөөж ${formatPercent(realDiv, { digits: 1, signed: true })}`
+                  : undefined
+            }
+          />
+          <StatTile
+            label="Хадгаламжийн бодит хүү"
+            value={formatPercent(realDep, { digits: 1, signed: true })}
+            changeLabel={
+              depLast && cpiLast
+                ? `${formatPercent(depLast.rate, { digits: 1 })} − инфляци ${formatPercent(cpiLast.yoy, { digits: 1 })}`
+                : undefined
+            }
+            source="Монголбанк (бодит)"
+            asOf={cpiLast?.month}
+          />
+        </section>
+
+        <div class="grid gap-6 lg:grid-cols-5">
+          <GlassPanel
+            id="totals"
+            title="Зах зээлийн нийт ногдол ашиг"
+            subtitle="тайлант жилээр · Х1 = эхний хагас жил"
+            class="lg:col-span-3"
+          >
+            <StackedBars rows={totals}>
+              {missing > 0 && <span>· Нийт дүн дурдаагүй {missing} мэдэгдэл тооцоонд ороогүй</span>}
+            </StackedBars>
+            <span slot="footer">
+              Эх сурвалж: mse.mn-ийн ногдол ашгийн мэдээ (бодит). Тайлант жил = ашиг олсон жил
+              (жишээ: 2025 оны ашгаас 2026 онд тараасан → 2025).
+            </span>
+          </GlassPanel>
+
+          <GlassPanel id="calendar" title="Ногдол ашгийн хуанли" class="lg:col-span-2">
+            {upcoming.length > 0 && (
+              <>
+                <p class="lbl mb-2">Удахгүй</p>
+                <ul class="mb-4 divide-y divide-border">
+                  {upcoming.map((e) => (
+                    <li class="flex items-center justify-between gap-3 py-2">
+                      <div class="min-w-0">
+                        <p class="truncate text-sm font-medium">
+                          {e.dividend.ticker ? (
+                            <a class="hover:underline" href={url(`/stocks/${e.dividend.ticker}`)}>
+                              {e.dividend.ticker}
+                            </a>
+                          ) : (
+                            e.dividend.company
+                          )}
+                          <span class="ml-1 font-normal text-fg-muted">
+                            {formatMNT(e.dividend.dps, { max: 2 })}
+                          </span>
+                        </p>
+                        <Badge tone={EVENT_TONE[e.type]}>{EVENT_LABEL[e.type]}</Badge>
+                      </div>
+                      <time datetime={e.date} class="num shrink-0 text-sm">
+                        {e.date}
+                      </time>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <p class="lbl mb-2">Сүүлд</p>
+            <ul class="divide-y divide-border">
+              {recent.map((e) => (
+                <li class="flex items-center justify-between gap-3 py-2">
+                  <div class="min-w-0">
+                    <p class="truncate text-sm font-medium">
+                      {e.dividend.ticker ? (
+                        <a class="hover:underline" href={url(`/stocks/${e.dividend.ticker}`)}>
+                          {e.dividend.ticker}
+                        </a>
+                      ) : (
+                        e.dividend.company
+                      )}
+                      <span class="ml-1 font-normal text-fg-muted">
+                        {formatMNT(e.dividend.dps, { max: 2 })}
+                      </span>
+                    </p>
+                    <Badge tone={EVENT_TONE[e.type]}>{EVENT_LABEL[e.type]}</Badge>
+                  </div>
+                  <time datetime={e.date} class="num shrink-0 text-sm text-fg-muted">
+                    {e.date}
+                  </time>
+                </li>
+              ))}
+            </ul>
+          </GlassPanel>
+        </div>
+
+        <GlassPanel
+          id="companies"
+          title="Компаниудын ногдол ашиг"
+          subtitle="Тогтвортой байдлын оноогоор эрэмбэлсэн"
+        >
+          <DividendTable client:visible rows={stats} basePath={basePath} />
+          <span slot="footer">
+            DPS, огноо: mse.mn (бодит). Санхүүгийн тайлан жишээ өгөгдөл тул payout-ийн тогтвортой
+            байдлыг онооноос хассан. Арга зүй:{' '}
+            <a class="underline" href={url('/methodology')}>
+              /methodology
+            </a>
+          </span>
+        </GlassPanel>
+
+        <GlassPanel
+          id="rates"
+          title="Ногдол ашгийн өгөөж vs хүү, инфляци"
+          subtitle="Сүүлийн 5 жил, сар бүр"
+        >
+          <RatesChart client:visible series={rateSeries} />
+          <span slot="footer">
+            Бодлогын хүү, инфляци: Монголбанк · Хадгаламжийн хүү: stat.mongolbank.mn (бодит). Бодит
+            өгөөж ≈ нэрлэсэн өгөөж − инфляци.
+          </span>
+        </GlassPanel>
+      </>
+    )}
+  </div>
+</BaseLayout>
