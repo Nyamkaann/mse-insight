@@ -1,9 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import GlassPanel from '@/components/ui/GlassPanel.astro';
 import EmptyState from '@/components/ui/EmptyState.astro';
 import SampleBanner from '@/components/ui/SampleBanner.astro';
-import Skeleton from '@/components/ui/Skeleton.astro';
 import PortfolioBuilder, { type ProfileOption } from '@/components/portfolio/PortfolioBuilder';
 import CompareChart from '@/components/charts/CompareChart';
 import { loadBacktest, loadScores } from '@/lib/data/load';
@@ -52,49 +50,36 @@ const statRows = bt
   description="Эрсдэлийн профайлд тохирсон, factor оноонд суурилсан загвар багц."
 >
   <div class="space-y-6">
-    <header>
-      <h1 class="text-2xl font-semibold tracking-tight sm:text-3xl">Загвар багц</h1>
-      <p class="mt-1 text-fg-muted">
-        Эрсдэлийн профайлд тохирсон, factor оноонд суурилсан, тайлбартай загвар. Тооцоолол таны
-        browser дээр хийгдэнэ.
-      </p>
-    </header>
+    {scores?.sample && <SampleBanner what="Багцад ашигласан ханш, санхүүгийн тайлан, backtest" />}
 
-    <aside
-      role="note"
-      aria-labelledby="disclaimer-title"
-      class="rounded-2xl border border-warn/30 bg-warn-soft p-4 text-sm leading-relaxed text-warn"
-    >
-      <p id="disclaimer-title" class="font-semibold">
-        Анхааруулга: энэ бол хөрөнгө оруулалтын зөвлөгөө биш
-      </p>
-      <p class="mt-1">
+    <details class="group rounded-3xl border border-warn/30 bg-warn-soft px-5 py-4 text-sm text-warn">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold">
+        <span>⚠ Энэ бол хөрөнгө оруулалтын зөвлөгөө биш: томьёонд суурилсан загвар</span>
+        <span aria-hidden="true" class="transition-transform group-open:rotate-180">
+          ▾
+        </span>
+      </summary>
+      <p class="mt-2 leading-relaxed">
         Энэ хуудсанд харуулсан багц нь нийтэд ил санхүүгийн үзүүлэлтэд томьёогоор тооцоолсон{' '}
         <strong>загвар</strong> бөгөөд таны хувийн санхүүгийн байдал, зорилго, эрсдэл даах чадварыг
         харгалзаагүй. MSE Insight нь Санхүүгийн зохицуулах хорооны тусгай зөвшөөрөлтэй хөрөнгө
         оруулалтын зөвлөх биш. Өгөгдөл хоцрогдсон, алдаатай байж болно. Өнгөрсөн үеийн өгөөж
         (backtest) ирээдүйн үр дүнг баталгаажуулахгүй. Монголын хөрөнгийн зах зээлд хөрвөх чадвар
         сул хувьцааг хүссэн үнээр худалдах, худалдан авах боломжгүй байж болно. Шийдвэр гаргахаасаа
-        өмнө тусгай зөвшөөрөлтэй мэргэжилтэнтэй зөвлөлдөнө үү.
+        өмнө тусгай зөвшөөрөлтэй мэргэжилтэнтэй зөвлөлдөнө үү. Тооцоолол таны browser дээр хийгдэнэ.
       </p>
-    </aside>
-
-    {scores?.sample && <SampleBanner what="Багцад ашигласан ханш, санхүүгийн тайлан, backtest" />}
+    </details>
 
     {candidates.length ? (
       <PortfolioBuilder
-        client:only="react"
+        client:load
         candidates={candidates}
         sectors={sectors}
         profiles={profiles}
         constraints={PORTFOLIO_CONSTRAINTS}
         basePath={basePath}
         sample={scores?.sample ?? false}
-      >
-        <div slot="fallback" class="glass rounded-2xl p-5">
-          <Skeleton lines={8} label="Багц тооцоолж байна" />
-        </div>
-      </PortfolioBuilder>
+      />
     ) : (
       <EmptyState
         title="Factor оноо тооцоогүй байна"
@@ -103,77 +88,66 @@ const statRows = bt
     )}
 
     {bt && (
-      <GlassPanel
-        id="backtest"
-        title="Backtest"
-        subtitle={`${RISK_PROFILES[bt.profile as keyof typeof RISK_PROFILES]?.label ?? bt.profile} профайл · сар бүр rebalance · ${bt.series[0]?.date} – ${bt.asOf}`}
-      >
+      <section class="glass cv-auto rounded-3xl p-5" aria-labelledby="backtest-title">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <h2 id="backtest-title" class="text-lg font-bold">
+            Backtest
+          </h2>
+          <span class="lbl">
+            {RISK_PROFILES[bt.profile as keyof typeof RISK_PROFILES]?.label ?? bt.profile} · сар бүр
+            rebalance · {bt.series[0]?.date} – {bt.asOf}
+          </span>
+        </div>
         {bt.sample && (
-          <p class="mb-3 rounded-xl bg-warn-soft px-3 py-2 text-sm text-warn">
-            ⚠ Backtest нь санамсаргүй үүсгэсэн жишээ ханш дээр хийгдсэн тул үр дүн нь стратегийн
-            бодит чадварыг илэрхийлэхгүй. Зөвхөн тооцооллын механизмыг харуулж байна.
+          <p class="mb-4 rounded-2xl bg-warn-soft px-4 py-3 text-sm text-warn">
+            ⚠ Санамсаргүй үүсгэсэн жишээ ханш дээр хийгдсэн тул үр дүн нь стратегийн бодит чадварыг
+            илэрхийлэхгүй. Зөвхөн тооцооллын механизмыг харуулж байна.
           </p>
         )}
-        <CompareChart client:visible series={btSeries} />
-        <div class="mt-4 overflow-x-auto">
-          <table class="w-full text-sm">
-            <thead>
-              <tr class="border-b border-border text-xs text-fg-muted">
-                <th scope="col" class="py-2 text-left font-semibold">
-                  Үзүүлэлт
-                </th>
-                <th scope="col" class="py-2 text-right font-semibold">
-                  Жилийн өгөөж (CAGR)
-                </th>
-                <th scope="col" class="py-2 text-right font-semibold">
-                  Нийт өгөөж
-                </th>
-                <th scope="col" class="py-2 text-right font-semibold">
-                  Хэлбэлзэл
-                </th>
-                <th scope="col" class="py-2 text-right font-semibold">
-                  Хамгийн их уналт
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {statRows.map(([label, s]) => (
-                <tr class="border-b border-border last:border-0">
-                  <th scope="row" class="py-2 text-left font-medium">
-                    {label}
-                  </th>
-                  <td class="num py-2 text-right">
-                    {formatPercent(s?.cagr ?? null, { digits: 1, signed: true })}
-                  </td>
-                  <td class="num py-2 text-right">
-                    {formatPercent(s?.totalReturn ?? null, { digits: 1, signed: true })}
-                  </td>
-                  <td class="num py-2 text-right">
-                    {formatPercent(s?.volatility ?? null, { digits: 1 })}
-                  </td>
-                  <td class="num py-2 text-right text-down">
-                    {formatPercent(s?.maxDrawdown ?? null, { digits: 1 })}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div class="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {statRows.map(([label, st], i) => (
+            <div class="rounded-2xl bg-surface-strong p-4">
+              <p class="lbl">{label}</p>
+              <p class:list={['num mt-1 text-2xl font-bold', i === 0 && 'text-accent']}>
+                {formatPercent(st?.cagr ?? null, { digits: 1, signed: true })}
+              </p>
+              <p class="text-xs text-fg-muted">жилийн өгөөж (CAGR)</p>
+              <dl class="mt-3 grid grid-cols-3 gap-2 text-xs">
+                <div>
+                  <dt class="text-fg-muted">Нийт</dt>
+                  <dd class="num font-semibold">
+                    {formatPercent(st?.totalReturn ?? null, { digits: 0, signed: true })}
+                  </dd>
+                </div>
+                <div>
+                  <dt class="text-fg-muted">Хэлбэлзэл</dt>
+                  <dd class="num font-semibold">
+                    {formatPercent(st?.volatility ?? null, { digits: 1 })}
+                  </dd>
+                </div>
+                <div>
+                  <dt class="text-fg-muted">Max уналт</dt>
+                  <dd class="num font-semibold text-down">
+                    {formatPercent(st?.maxDrawdown ?? null, { digits: 0 })}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          ))}
         </div>
-        <span slot="footer">
+        <CompareChart client:visible series={btSeries} />
+        <p class="mt-3 text-xs text-fg-muted">
           Шимтгэл {formatPercent(bt.costPerTrade, { digits: 1 })} (нэг тал) · дундаж{' '}
           {bt.avgHoldings.toFixed(1)} хувьцаа · сарын дундаж turnover{' '}
-          {formatPercent(bt.avgTurnover, { digits: 0 })} · Тайланг нийтлэгдсэн огнооноос нь хойш,
-          ногдол ашгийг зарласан өдрөөс хойш л ашигласан (look-ahead bias-гүй). Ногдол ашгийг
-          өгөөжид оруулаагүй. Дэлгэрэнгүй:{' '}
+          {formatPercent(bt.avgTurnover, { digits: 0 })}. Тайланг нийтлэгдсэн огнооноос, ногдол
+          ашгийг зарласан өдрөөс хойш л ашигласан (look-ahead bias-гүй). Ногдол ашгийг өгөөжид
+          оруулаагүй.
           <a class="underline" href={url('/methodology#backtest')}>
-            арга зүй
-          </a>
-        </span>
-      </GlassPanel>
+            Арга зүй
+          </a>{' '}
+          · Backtest-ийн профайл: {RISK_PROFILES[BACKTEST.profile].label}.
+        </p>
+      </section>
     )}
-    <p class="text-xs text-fg-muted">
-      Factor-ийн жин, хязгаарлалтын тайлбарыг арга зүйн хуудаснаас харна уу. Backtest-ийн профайл:{' '}
-      {RISK_PROFILES[BACKTEST.profile].label}.
-    </p>
   </div>
 </BaseLayout>

@@ -144,7 +144,7 @@ test('багц: профайл, дүн өөрчлөхөд хязгаарлалт
   await hydrated(page);
   await expect(page.getByText('энэ бол хөрөнгө оруулалтын зөвлөгөө биш')).toBeVisible();
   await page.getByRole('radio', { name: 'Эрсдэл даах' }).click();
-  await page.getByLabel('Хөрөнгө оруулах дүн (₮)').fill('50000000');
+  await page.getByLabel(/Хөрөнгө оруулах дүн/).fill('50000000');
   const rows = page.locator('#alloc-title').locator('xpath=ancestor::section').locator('tbody tr');
   await expect(rows.first()).toBeVisible();
   const n = await rows.count();
