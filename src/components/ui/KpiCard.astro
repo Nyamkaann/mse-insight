@@ -1,0 +1,95 @@
+---
+/**
+ * Харьцуулалтын dashboard-ийн загвартай KPI карт: label · том тоо · суурьтай харьцуулсан өөрчлөлт.
+ * ▲▼ = утгын чиглэл, өнгө = сайн (accent) / муу (warn) / чиглэлгүй (muted).
+ */
+import Sparkline from './Sparkline.astro';
+
+interface Props {
+  label: string;
+  value: string;
+  /** Бутархай өөрчлөлт (points=true бол пункт) */
+  change?: number | null;
+  points?: boolean;
+  higherIsBetter?: boolean | null;
+  /** Өөрчлөлтийн дараах тайлбар: "өмнөх өдрөөс" */
+  changeLabel?: string;
+  note?: string;
+  spark?: number[];
+  source?: string;
+  asOf?: string;
+  badge?: string;
+  class?: string;
+}
+const {
+  label,
+  value,
+  change,
+  points = false,
+  higherIsBetter = null,
+  changeLabel,
+  note,
+  spark,
+  source,
+  asOf,
+  badge,
+  class: className,
+} = Astro.props;
+const has = change !== undefined && change !== null && Number.isFinite(change);
+const up = has && change! > 0;
+const flat = has && Math.abs(change!) < 1e-9;
+const good = higherIsBetter === null || flat ? null : up === higherIsBetter;
+const color = !has || good === null ? 'text-fg-muted' : good ? 'text-accent' : 'text-warn';
+const body = has
+  ? points
+    ? `${Math.abs(change! * 100).toFixed(1)} п.п.`
+    : `${Math.abs(change! * 100).toFixed(Math.abs(change!) < 0.1 ? 2 : 1)}%`
+  : '';
+---
+
+<div class:list={['glass flex flex-col rounded-3xl p-5', className]}>
+  <div class="flex items-start justify-between gap-3">
+    <p class="lbl">{label}</p>
+    {badge && (
+      <span class="rounded-full bg-accent-soft px-2 py-0.5 text-[10px] font-bold tracking-wide text-accent-strong uppercase">
+        {badge}
+      </span>
+    )}
+  </div>
+  <div class="mt-2 flex items-end justify-between gap-3">
+    <p class="num text-3xl font-bold tracking-tight whitespace-nowrap">{value}</p>
+    {spark && spark.length > 1 && (
+      <Sparkline
+        values={spark}
+        width={72}
+        height={30}
+        label={`${label}: хандлага`}
+        class="shrink-0"
+      />
+    )}
+  </div>
+  {(has || changeLabel || note) && (
+    <p class="mt-1 text-sm">
+      {has && (
+        <span class:list={['num font-semibold', color]}>
+          <span aria-hidden="true">{flat ? '●' : up ? '▲' : '▼'}</span>
+          <span class="sr-only">{flat ? 'өөрчлөлтгүй' : up ? 'өссөн' : 'буурсан'}</span> {body}
+        </span>
+      )}
+      {changeLabel && (
+        <span class:list={['font-medium', has ? color : 'text-fg-muted']}>
+          {has ? ' · ' : ''}
+          {changeLabel}
+        </span>
+      )}
+      {note && <span class="block text-fg-muted">{note}</span>}
+    </p>
+  )}
+  {(source || asOf) && (
+    <p class="mt-auto pt-3 text-xs text-fg-muted">
+      {source}
+      {source && asOf && ' · '}
+      {asOf && <time datetime={asOf}>{asOf}</time>}
+    </p>
+  )}
+</div>

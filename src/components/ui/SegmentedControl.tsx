@@ -45,7 +45,7 @@ export default function SegmentedControl<T extends string>({
     <div
       role="radiogroup"
       aria-label={label}
-      className="glass-flat inline-flex rounded-xl p-1"
+      className="inline-flex flex-wrap rounded-full bg-surface-strong p-1"
       id={name}
     >
       {options.map((opt, i) => {
@@ -63,9 +63,9 @@ export default function SegmentedControl<T extends string>({
             onClick={() => onChange(opt.value)}
             onKeyDown={(e) => onKeyDown(e, i)}
             className={[
-              'rounded-lg font-medium transition-colors',
-              size === 'sm' ? 'px-2.5 py-1 text-xs' : 'px-3 py-1.5 text-sm',
-              active ? 'bg-accent text-accent-fg shadow-sm' : 'text-fg-muted hover:text-fg',
+              'rounded-full font-semibold transition-colors',
+              size === 'sm' ? 'px-3 py-1 text-xs' : 'px-3.5 py-1.5 text-sm',
+              active ? 'bg-surface-solid text-accent shadow-sm' : 'text-fg-muted hover:text-fg',
             ].join(' ')}
           >
             {opt.label}

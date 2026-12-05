@@ -1,12 +1,12 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import GlassPanel from '@/components/ui/GlassPanel.astro';
-import StatTile from '@/components/ui/StatTile.astro';
+import KpiCard from '@/components/ui/KpiCard.astro';
 import Ticker from '@/components/ui/Ticker.astro';
-import Badge from '@/components/ui/Badge.astro';
 import EmptyState from '@/components/ui/EmptyState.astro';
 import SampleBanner from '@/components/ui/SampleBanner.astro';
 import LiveMovers from '@/components/market/LiveMovers';
+import MarketStatus from '@/components/market/MarketStatus';
+import IndexChart from '@/components/charts/svg/IndexChart';
 import {
   loadDepositRate,
   loadDividends,
@@ -18,7 +18,9 @@ import {
   loadSecurities,
   loadTop20,
 } from '@/lib/data/load';
-import { abbreviateMNT, formatMNT, formatNumber, formatPercent } from '@/lib/format';
+import { dedupeDividends } from '@/lib/core/dividends';
+import { sectorGroup } from '@/lib/compare-data';
+import { abbreviate, abbreviateMNT, formatMNT, formatNumber, formatPercent } from '@/lib/format';
 import { url } from '@/lib/url';
 
 const quotes = loadQuotes();
@@ -35,45 +37,70 @@ const names: Record<string, string> = Object.fromEntries(
   (securities?.securities ?? []).filter((s) => s.kind === 'equity').map((s) => [s.ticker, s.name]),
 );
 
-// TOP-20
+// ---- TOP-20 ----
 const idx = top20?.series ?? [];
 const idxLast = idx.at(-1);
 const idxPrev = idx.at(-2);
 const idxChange = idxLast && idxPrev ? idxLast.value / idxPrev.value - 1 : null;
-const idxSpark = idx.slice(-60).map((p) => p.value);
+const idxPoints: Array<[string, number]> = idx.map((p) => [p.d, p.value]);
 
-// Зах зээлийн өргөн
+// ---- Зах зээлийн өргөн ----
 const q = quotes?.quotes ?? [];
 const totalValue = q.reduce((s, x) => s + (x.value ?? 0), 0);
 const up = q.filter((x) => (x.changePct ?? 0) > 0).length;
 const down = q.filter((x) => (x.changePct ?? 0) < 0).length;
+const flat = q.length - up - down;
+const rows = metrics?.rows ?? [];
+const marketCap = rows.reduce((s, r) => s + (r.marketCap ?? 0), 0);
+const avgValue30 = rows.reduce((s, r) => s + (r.avgValue30 ?? 0), 0);
+const valueVs30 = avgValue30 > 0 ? totalValue / avgValue30 - 1 : null;
 
-// Макро (бодит)
+// ---- Салбарын өнөөдрийн өөрчлөлт (үнэлгээгээр жигнэсэн) ----
+const capByTicker = new Map(
+  rows.map((r) => [r.ticker, { cap: r.marketCap ?? 0, sector: sectorGroup(r.sector) }]),
+);
+const sectorAgg = new Map<string, { cap: number; w: number; n: number }>();
+for (const x of q) {
+  const info = capByTicker.get(x.ticker);
+  if (!info || x.changePct === null) continue;
+  const a = sectorAgg.get(info.sector) ?? { cap: 0, w: 0, n: 0 };
+  a.cap += info.cap;
+  a.w += info.cap * x.changePct;
+  a.n++;
+  sectorAgg.set(info.sector, a);
+}
+const sectorMoves = [...sectorAgg.entries()]
+  .map(([sector, a]) => ({ sector, change: a.cap > 0 ? a.w / a.cap : 0, n: a.n }))
+  .sort((a, b) => b.change - a.change);
+const maxMove = Math.max(0.001, ...sectorMoves.map((s) => Math.abs(s.change)));
+
+// ---- Макро (бодит) ----
 const policyLast = policy?.changes.at(-1);
 const policyPrev = [...(policy?.changes ?? [])]
   .reverse()
   .find((c) => c.policyRate !== policyLast?.policyRate);
 const cpiLast = cpi?.monthly.at(-1);
-const cpiSpark = (cpi?.monthly ?? []).slice(-24).map((p) => p.yoy);
+const cpiYearAgo = cpi?.monthly.at(-13);
 const fxSeries = (fx?.series ?? []).filter((p) => p.rates.USD);
 const usdLast = fxSeries.at(-1);
 const usdMonthAgo = fxSeries.at(-31);
-const usdSpark = fxSeries.slice(-60).map((p) => p.rates.USD ?? 0);
 const usdChange30 =
   usdLast?.rates.USD && usdMonthAgo?.rates.USD
     ? usdLast.rates.USD / usdMonthAgo.rates.USD - 1
     : null;
 const depLast = deposit?.monthly.at(-1);
-const depSpark = (deposit?.monthly ?? []).slice(-24).map((p) => p.rate);
+const depYearAgo = deposit?.monthly.at(-13);
 
-// Ногдол ашиг (бодит): бүртгэл/олголт удахгүй болох, эсвэл сүүлд зарласан
+// ---- Ногдол ашиг (бодит) ----
 const today = new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 10);
-const allDiv = dividends?.dividends ?? [];
+const allDiv = dedupeDividends(dividends?.dividends ?? []).sort((a, b) =>
+  b.announcedAt.localeCompare(a.announcedAt),
+);
 const upcoming = allDiv
   .filter((d) => (d.recordDate && d.recordDate >= today) || (d.payBy && d.payBy >= today))
   .sort((a, b) => (a.recordDate ?? a.payBy ?? '').localeCompare(b.recordDate ?? b.payBy ?? ''))
-  .slice(0, 6);
-const divList = upcoming.length ? upcoming : allDiv.slice(0, 6);
+  .slice(0, 5);
+const divList = upcoming.length ? upcoming : allDiv.slice(0, 5);
 
 const quotesUrl = import.meta.env.PUBLIC_QUOTES_URL || url('/data/live/quotes.json');
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -82,55 +109,92 @@ const tickerItems = q.map((x) => ({
   price: x.price,
   changePct: x.changePct ?? 0,
 }));
+const sample = quotes?.sample || top20?.sample;
 ---
 
 <BaseLayout title="Зах зээлийн тойм">
   <Ticker slot="ticker" items={tickerItems} />
 
   <div class="space-y-6">
-    <header class="flex flex-wrap items-end justify-between gap-3">
-      <div>
-        <h1 class="text-2xl font-semibold tracking-tight sm:text-3xl">Зах зээлийн тойм</h1>
-        <p class="mt-1 text-fg-muted">
-          Монголын хөрөнгийн бирж · индекс, ханш, макро үзүүлэлт, ногдол ашиг
-        </p>
-      </div>
-      {metrics?.asOf && <p class="lbl">Арилжааны өдөр: {metrics.asOf}</p>}
+    {sample && <SampleBanner />}
+
+    <header class="flex flex-wrap items-center gap-3">
+      <h1 class="mr-2 text-3xl font-bold tracking-tight">Зах зээлийн тойм</h1>
+      <MarketStatus client:load />
+      <a href={url('/compare')} class="ml-auto text-sm font-semibold text-accent hover:underline">
+        Компани харьцуулах →
+      </a>
     </header>
 
-    {(quotes?.sample || top20?.sample) && <SampleBanner />}
-
-    <section aria-label="Зах зээлийн үзүүлэлт" class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-      <StatTile
+    <section
+      aria-label="Зах зээлийн үзүүлэлт"
+      class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+    >
+      <KpiCard
         label={top20?.name ?? 'MSE TOP-20'}
         value={formatNumber(idxLast?.value ?? null)}
         change={idxChange}
+        higherIsBetter={true}
         changeLabel="өмнөх өдрөөс"
-        spark={idxSpark}
-        source={top20?.source}
         asOf={idxLast?.d}
       />
-      <StatTile
-        label="Нийт арилжааны дүн"
-        value={abbreviateMNT(totalValue)}
-        source={quotes?.source}
-        asOf={quotes?.asOf.slice(0, 10)}
+      <KpiCard
+        label="Арилжааны дүн, ₮"
+        value={abbreviate(totalValue)}
+        change={valueVs30}
+        higherIsBetter={null}
+        changeLabel="30 өдрийн дунджаас"
       />
-      <StatTile
-        label="Өссөн / Буурсан"
-        value={`${up} / ${down}`}
-        changeLabel={`${q.length} хувьцаанаас`}
-        source={quotes?.source}
+      <KpiCard
+        label="Зах зээлийн үнэлгээ, ₮"
+        value={abbreviate(marketCap)}
+        note={`${rows.length} хувьцаа`}
       />
+      <div class="glass flex flex-col rounded-3xl p-5">
+        <p class="lbl">Өссөн · Буурсан · Тогтвортой</p>
+        <p class="num mt-2 text-3xl font-bold tracking-tight">
+          <span class="text-up">{up}</span>
+          <span class="text-fg-muted"> · </span>
+          <span class="text-down">{down}</span>
+          <span class="text-fg-muted"> · {flat}</span>
+        </p>
+        {q.length > 0 && (
+          <div
+            class="mt-3 flex h-2 overflow-hidden rounded-full bg-surface-strong"
+            role="img"
+            aria-label={`${up} өссөн, ${down} буурсан, ${flat} тогтвортой`}
+          >
+            <span class="bg-up" style={`width: ${(up / q.length) * 100}%`} />
+            <span class="bg-down" style={`width: ${(down / q.length) * 100}%`} />
+          </div>
+        )}
+      </div>
     </section>
 
-    <div class="grid grid-cols-1 gap-6 lg:grid-cols-5">
-      <GlassPanel
-        id="movers"
-        title="Ханшийн хөдөлгөөн"
-        subtitle="60 секунд тутам шинэчлэгдэнэ"
-        class="lg:col-span-3"
-      >
+    <div class="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <section class="glass rounded-3xl p-5" aria-labelledby="index-title">
+        <div class="mb-2 flex items-center justify-between gap-2">
+          <h2 id="index-title" class="text-lg font-bold">
+            {top20?.name ?? 'MSE TOP-20'}
+          </h2>
+          <span class="lbl">Индекс</span>
+        </div>
+        {idxPoints.length ? (
+          <IndexChart client:visible points={idxPoints} name={top20?.name ?? 'MSE TOP-20'} />
+        ) : (
+          <EmptyState title="Индексийн өгөгдөл алга" />
+        )}
+      </section>
+
+      <section class="glass rounded-3xl p-5" aria-labelledby="movers-title">
+        <div class="mb-3 flex items-center justify-between gap-2">
+          <h2 id="movers-title" class="text-lg font-bold">
+            Ханшийн хөдөлгөөн
+          </h2>
+          <a href={url('/stocks')} class="text-sm font-semibold text-accent hover:underline">
+            Бүгд →
+          </a>
+        </div>
         {quotes ? (
           <LiveMovers
             client:visible
@@ -142,104 +206,169 @@ const tickerItems = q.map((x) => ({
         ) : (
           <EmptyState title="Ханшийн мэдээлэл алга" />
         )}
-        <a slot="actions" href={url('/stocks')} class="text-sm text-accent hover:underline">
-          Бүх хувьцаа →
-        </a>
-      </GlassPanel>
-
-      <GlassPanel
-        id="dividends"
-        title={upcoming.length ? 'Удахгүй болох ногдол ашиг' : 'Сүүлд зарласан ногдол ашиг'}
-        class="lg:col-span-2"
-      >
-        {divList.length ? (
-          <ul class="divide-y divide-border">
-            {divList.map((d) => (
-              <li class="flex items-start justify-between gap-3 py-2.5">
-                <div class="min-w-0">
-                  <p class="truncate font-medium">
-                    {d.ticker ? (
-                      <a class="hover:underline" href={url(`/stocks/${d.ticker}`)}>
-                        {d.ticker}
-                      </a>
-                    ) : null}
-                    <span class="ml-1 text-sm font-normal text-fg-muted">{d.company}</span>
-                  </p>
-                  <p class="text-xs text-fg-muted">
-                    {d.period && <span>{d.period} · </span>}
-                    {d.recordDate ? `Бүртгэл ${d.recordDate}` : `Зарласан ${d.announcedAt}`}
-                    {d.payBy && ` · Олголт ${d.payBy} хүртэл`}
-                  </p>
-                </div>
-                <a
-                  href={d.sourceUrl}
-                  rel="noopener"
-                  class="num shrink-0 text-right text-sm font-semibold hover:underline"
-                  title="Эх сурвалж: mse.mn"
-                >
-                  {formatMNT(d.dps)}
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <EmptyState
-            title="Ногдол ашгийн мэдээ алга"
-            description="Daily job-ийн дараа гарч ирнэ."
-          />
-        )}
-        <span slot="footer">
-          Эх сурвалж: mse.mn мэдээ (бодит) ·{' '}
-          <a class="underline" href={url('/dividends')}>
-            Бүгдийг харах
-          </a>
-        </span>
-      </GlassPanel>
+      </section>
     </div>
 
     <section aria-labelledby="macro-title" class="space-y-3">
-      <div class="flex items-center gap-2">
-        <h2 id="macro-title" class="text-lg font-semibold">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="macro-title" class="text-lg font-bold">
           Макро үзүүлэлт
         </h2>
-        <Badge tone="accent">Бодит өгөгдөл</Badge>
+        <span class="lbl">Бодит өгөгдөл · Монголбанк, ҮСХ</span>
       </div>
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatTile
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <KpiCard
           label="Бодлогын хүү"
           value={formatPercent(policyLast?.policyRate ?? null, { digits: 1 })}
+          change={policyLast && policyPrev ? policyLast.policyRate - policyPrev.policyRate : null}
+          points
           changeLabel={
-            policyPrev
-              ? `Өмнө нь ${formatPercent(policyPrev.policyRate, { digits: 1 })}`
-              : undefined
+            policyPrev ? `өмнөх ${formatPercent(policyPrev.policyRate, { digits: 1 })}` : undefined
           }
           source="Монголбанк"
           asOf={policyLast?.effectiveFrom}
         />
-        <StatTile
-          label="Инфляци (жилийн)"
+        <KpiCard
+          label="Инфляци, жилийн"
           value={formatPercent(cpiLast?.yoy ?? null, { digits: 1 })}
-          spark={cpiSpark}
+          change={cpiLast && cpiYearAgo ? cpiLast.yoy - cpiYearAgo.yoy : null}
+          points
+          higherIsBetter={false}
+          changeLabel="жилийн өмнөхөөс"
+          spark={(cpi?.monthly ?? []).slice(-24).map((p) => p.yoy)}
           source="Монголбанк / ҮСХ"
           asOf={cpiLast?.month}
         />
-        <StatTile
+        <KpiCard
           label="USD/MNT албан ханш"
           value={formatMNT(usdLast?.rates.USD ?? null, { min: 2, max: 2 })}
           change={usdChange30}
           changeLabel="30 хоногт"
-          spark={usdSpark}
+          spark={fxSeries.slice(-90).map((p) => p.rates.USD ?? 0)}
           source="Монголбанк"
           asOf={usdLast?.date}
         />
-        <StatTile
-          label="Хадгаламжийн хүү (₮, жигнэсэн)"
+        <KpiCard
+          label="Хадгаламжийн хүү, ₮"
           value={formatPercent(depLast?.rate ?? null, { digits: 2 })}
-          spark={depSpark}
+          change={depLast && depYearAgo ? depLast.rate - depYearAgo.rate : null}
+          points
+          changeLabel="жилийн өмнөхөөс"
+          spark={(deposit?.monthly ?? []).slice(-24).map((p) => p.rate)}
           source="stat.mongolbank.mn"
           asOf={depLast?.month}
         />
       </div>
     </section>
+
+    <div class="grid grid-cols-1 gap-6 xl:grid-cols-2">
+      <section class="glass rounded-3xl p-5" aria-labelledby="div-title">
+        <div class="mb-3 flex items-center justify-between gap-2">
+          <h2 id="div-title" class="text-lg font-bold">
+            {upcoming.length ? 'Удахгүй болох ногдол ашиг' : 'Сүүлд зарласан ногдол ашиг'}
+          </h2>
+          <a href={url('/dividends')} class="text-sm font-semibold text-accent hover:underline">
+            Бүгд →
+          </a>
+        </div>
+        {divList.length ? (
+          <ul class="space-y-2">
+            {divList.map((d) => {
+              const date = d.recordDate ?? d.payBy ?? d.announcedAt;
+              return (
+                <li class="flex items-center gap-4 rounded-2xl bg-surface-strong px-4 py-3">
+                  <div class="grid w-16 shrink-0 place-items-center rounded-xl bg-surface-solid py-1.5 text-center">
+                    <span class="num text-[10px] font-semibold text-fg-muted">
+                      {date.slice(0, 7)}
+                    </span>
+                    <span class="num text-lg leading-none font-bold">{date.slice(8, 10)}</span>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate font-bold">
+                      {d.ticker ? (
+                        <a class="hover:underline" href={url(`/stocks/${d.ticker}`)}>
+                          {d.ticker}
+                        </a>
+                      ) : (
+                        d.company
+                      )}
+                      {d.ticker && (
+                        <span class="ml-1 text-sm font-normal text-fg-muted">
+                          {names[d.ticker] ?? d.company}
+                        </span>
+                      )}
+                    </p>
+                    <p class="text-xs text-fg-muted">
+                      {d.recordDate
+                        ? 'Бүртгэлийн өдөр'
+                        : d.payBy
+                          ? 'Олгох эцсийн хугацаа'
+                          : 'Зарласан'}
+                      {d.period && ` · ${d.period}`}
+                    </p>
+                  </div>
+                  <a
+                    href={d.sourceUrl}
+                    rel="noopener"
+                    class="num shrink-0 text-right font-bold hover:underline"
+                    title="Эх сурвалж: mse.mn"
+                  >
+                    {formatMNT(d.dps, { max: 2 })}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <EmptyState title="Ногдол ашгийн мэдээ алга" />
+        )}
+        <p class="mt-3 text-xs text-fg-muted">Эх сурвалж: mse.mn мэдээ (бодит)</p>
+      </section>
+
+      <section class="glass rounded-3xl p-5" aria-labelledby="sector-title">
+        <div class="mb-3 flex items-center justify-between gap-2">
+          <h2 id="sector-title" class="text-lg font-bold">
+            Салбарын өнөөдрийн өөрчлөлт
+          </h2>
+          <span class="lbl">Үнэлгээгээр жигнэсэн</span>
+        </div>
+        {sectorMoves.length ? (
+          <ul class="space-y-3">
+            {sectorMoves.map((s) => (
+              <li class="grid grid-cols-[minmax(0,10rem)_1fr_4.5rem] items-center gap-3 text-sm">
+                <span class="truncate font-semibold">
+                  {s.sector} <span class="font-normal text-fg-muted">· {s.n}</span>
+                </span>
+                <span class="relative h-2.5 rounded-full bg-surface-strong" aria-hidden="true">
+                  <span
+                    class:list={[
+                      'absolute top-0 h-full rounded-full',
+                      s.change >= 0 ? 'left-1/2 bg-accent' : 'right-1/2 bg-warn',
+                    ]}
+                    style={`width: ${(Math.abs(s.change) / maxMove) * 50}%`}
+                  />
+                  <span class="absolute top-[-3px] left-1/2 h-4 w-px bg-border-strong" />
+                </span>
+                <span
+                  class:list={[
+                    'num text-right font-semibold',
+                    s.change >= 0 ? 'text-accent' : 'text-warn',
+                  ]}
+                >
+                  <span aria-hidden="true">{s.change >= 0 ? '▲' : '▼'}</span>{' '}
+                  {formatPercent(s.change, { signed: true })}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <EmptyState title="Өгөгдөл алга" />
+        )}
+        <p class="mt-4 text-xs text-fg-muted">
+          Нийт арилжаа {abbreviateMNT(totalValue)} · {q.length} хувьцаа
+          {sample && ' · жишээ өгөгдөл'}
+        </p>
+      </section>
+    </div>
   </div>
 </BaseLayout>
