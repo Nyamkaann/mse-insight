@@ -1,56 +1,176 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import GlassPanel from '@/components/ui/GlassPanel.astro';
+import DashCard from '@/components/ui/DashCard.astro';
+import KpiCard from '@/components/ui/KpiCard.astro';
+import Badge from '@/components/ui/Badge.astro';
+import { loadDividends, loadMetrics, loadSecurities } from '@/lib/data/load';
+import { url } from '@/lib/url';
+
+const equities = (loadSecurities()?.securities ?? []).filter((s) => s.kind === 'equity').length;
+const dividends = loadDividends()?.dividends.length ?? 0;
+const sample = loadMetrics()?.sample ?? true;
+
+const features = [
+  { href: '/', title: 'Тойм', text: 'Зах зээлийн төлөв, индекс, макро үзүүлэлт.' },
+  { href: '/stocks', title: 'Хувьцаа', text: 'Шүүлтүүртэй жагсаалт, компани бүрийн дэлгэрэнгүй.' },
+  {
+    href: '/compare',
+    title: 'Харьцуулах',
+    text: 'Хэд хэдэн хувьцааг ханш, үзүүлэлтээр зэрэгцүүлэх.',
+  },
+  {
+    href: '/dividends',
+    title: 'Ногдол ашиг',
+    text: 'Түүх, тогтвортой байдал, хуанли, зах зээлийн нийт.',
+  },
+  {
+    href: '/portfolio',
+    title: 'Багц',
+    text: 'Эрсдэлийн профайлаар factor-т суурилсан загвар багц.',
+  },
+  { href: '/methodology', title: 'Арга зүй', text: 'Бүх томьёо, scoring, backtest-ийн тайлбар.' },
+] as const;
+
+const sources = [
+  {
+    href: 'https://mse.mn',
+    name: 'mse.mn',
+    data: 'Ногдол ашгийн мэдэгдэл (мэдээний HTML хуудас)',
+    real: true,
+  },
+  {
+    href: 'https://open.mse.mn',
+    name: 'open.mse.mn',
+    data: 'Үнэт цаасны жагсаалт, тайлан нийтлэгдсэн огноо',
+    real: true,
+  },
+  {
+    href: 'https://www.mongolbank.mn',
+    name: 'mongolbank.mn',
+    data: 'Албан ханш, бодлогын хүү, инфляци',
+    real: true,
+  },
+  {
+    href: 'https://stat.mongolbank.mn',
+    name: 'stat.mongolbank.mn',
+    data: 'Хадгаламжийн жигнэсэн дундаж хүү',
+    real: true,
+  },
+  { href: 'https://www.1212.mn', name: '1212.mn', data: 'ДНБ (гараар оруулсан)', real: true },
+] as const;
+
+const pipeline = [
+  { title: 'GitHub Actions', text: 'Хуваарийн дагуу нийтэд ил HTML хуудсыг татаж задлана.' },
+  { title: 'JSON файл', text: 'Шалгаж (zod), өөрчлөгдсөн бол repo-д commit хийнэ.' },
+  { title: 'Astro build', text: 'Үзүүлэлт, оноо, backtest-ийг тооцоолж static хуудас үүсгэнэ.' },
+  { title: 'GitHub Pages', text: 'Сервер, өгөгдлийн сангүйгээр нийтэлнэ.' },
+];
 ---
 
 <BaseLayout title="Тухай" description="MSE Insight-ийн зорилго, эх сурвалж, анхааруулга.">
-  <div class="mx-auto max-w-3xl space-y-6">
-    <h1 class="text-2xl font-semibold tracking-tight sm:text-3xl">Тухай</h1>
-    <GlassPanel id="disclaimer" title="Анхааруулга">
-      <div class="space-y-3 text-sm leading-relaxed">
-        <p>
-          Энэхүү мэдээлэл нь зөвхөн мэдээллийн зорилготой бөгөөд хөрөнгө оруулалтын зөвлөгөө биш.
-          Хөрөнгө оруулалтын шийдвэрийг өөрөө гаргана уу.
-        </p>
-        <p class="text-fg-muted">
-          MSE Insight нь Санхүүгийн зохицуулах хорооны тусгай зөвшөөрөлтэй хөрөнгө оруулалтын зөвлөх
-          биш. Харуулж буй тоонууд хоцрогдсон эсвэл алдаатай байж болно.
-        </p>
-      </div>
-    </GlassPanel>
-    <GlassPanel id="sources" title="Эх сурвалжууд">
-      <ul class="list-disc space-y-1.5 pl-5 text-sm">
-        <li>
-          <a class="underline" href="https://mse.mn" rel="noopener">
-            mse.mn
-          </a>
-          : арилжааны хураангуй, ногдол ашгийн мэдэгдэл
-        </li>
-        <li>
-          <a class="underline" href="https://open.mse.mn" rel="noopener">
-            open.mse.mn
-          </a>
-          : үнэт цаасны жагсаалт, мэдээлэл нийтлэгдсэн огноо
-        </li>
-        <li>
-          <a class="underline" href="https://www.mongolbank.mn" rel="noopener">
-            mongolbank.mn
-          </a>
-          : албан ханш, бодлогын хүү, инфляци
-        </li>
-        <li>
-          <a class="underline" href="https://stat.mongolbank.mn" rel="noopener">
-            stat.mongolbank.mn
-          </a>
-          : хадгаламжийн хүү
-        </li>
-        <li>
-          <a class="underline" href="https://www.1212.mn" rel="noopener">
-            1212.mn
-          </a>
-          : ДНБ
-        </li>
+  <div class="space-y-6">
+    <header class="flex flex-wrap items-center gap-3">
+      <h1 class="mr-1 text-3xl font-bold tracking-tight">Тухай</h1>
+      <span class="glass-flat rounded-full px-4 py-1.5 text-sm font-bold">MSE Insight</span>
+      <span class="rounded-full bg-accent-soft px-3 py-1 text-xs font-bold text-accent-strong">
+        сервергүй static сайт
+      </span>
+    </header>
+    <p class="-mt-3 max-w-3xl text-sm leading-relaxed text-fg-muted">
+      Монголын хөрөнгийн биржийн хувьцааг харьцуулах, ногдол ашгийг судлах, томьёонд суурилсан
+      загвар багц үзэх хэрэгсэл. Бүх тооцоолол ил тод бөгөөд арга зүйн хуудсанд тайлбартай.
+    </p>
+
+    <section aria-label="Тойм" class="grid grid-cols-2 gap-4 xl:grid-cols-4">
+      <KpiCard label="Хувьцаа" value={String(equities)} note="MSE-д бүртгэлтэй" />
+      <KpiCard label="Ногдол ашгийн мэдэгдэл" value={String(dividends)} note="2011 оноос" />
+      <KpiCard label="Эх сурвалж" value={String(sources.length)} note="нийтэд ил вэб хуудас" />
+      <KpiCard label="Сервер" value="0" note="GitHub Actions + Pages" />
+    </section>
+
+    <div
+      role="note"
+      class="rounded-3xl border border-warn/30 bg-warn-soft px-5 py-4 text-sm text-warn"
+    >
+      <p class="font-bold">⚠ Анхааруулга</p>
+      <p class="mt-1 leading-relaxed">
+        Энэхүү мэдээлэл нь зөвхөн мэдээллийн зорилготой бөгөөд хөрөнгө оруулалтын зөвлөгөө биш.
+        Хөрөнгө оруулалтын шийдвэрийг өөрөө гаргана уу. MSE Insight нь Санхүүгийн зохицуулах хорооны
+        тусгай зөвшөөрөлтэй хөрөнгө оруулалтын зөвлөх биш. Харуулж буй тоонууд хоцрогдсон эсвэл
+        алдаатай байж болно.
+      </p>
+    </div>
+
+    <DashCard id="features" title="Юу хийж болох вэ" meta={`${features.length} хэсэг`}>
+      <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        {features.map((f) => (
+          <li>
+            <a
+              href={url(f.href)}
+              class="group flex h-full flex-col rounded-2xl bg-surface-strong px-4 py-3 transition-colors hover:bg-accent-soft"
+            >
+              <span class="flex items-center justify-between font-bold">
+                {f.title}
+                <span
+                  aria-hidden="true"
+                  class="text-fg-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent-strong"
+                >
+                  →
+                </span>
+              </span>
+              <span class="mt-1 text-sm text-fg-muted">{f.text}</span>
+            </a>
+          </li>
+        ))}
       </ul>
-    </GlassPanel>
+    </DashCard>
+
+    <div class="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <DashCard id="sources" title="Эх сурвалжууд" meta="robots.txt-д нийцүүлсэн">
+        <ul class="space-y-2">
+          {sources.map((s) => (
+            <li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl bg-surface-strong px-4 py-3 text-sm">
+              <a class="font-bold hover:underline" href={s.href} rel="noopener">
+                {s.name}
+              </a>
+              <span class="min-w-0 flex-1 text-fg-muted">{s.data}</span>
+              <Badge tone="up">бодит</Badge>
+            </li>
+          ))}
+          {sample && (
+            <li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl bg-warn-soft px-4 py-3 text-sm text-warn">
+              <span class="font-bold">Ханш, санхүүгийн тайлан</span>
+              <span class="min-w-0 flex-1">
+                Зөвшөөрөгдсөн эх сурвалж холбогдох хүртэл жишээ өгөгдөл
+              </span>
+              <Badge tone="warn">жишээ</Badge>
+            </li>
+          )}
+        </ul>
+        <Fragment slot="footer">
+          Хаалттай API, хамгаалалттай хуудсыг ашигладаггүй. Дэлгэрэнгүй төлвийг{' '}
+          <a class="underline" href={url('/status')}>
+            /status
+          </a>{' '}
+          хуудаснаас харна.
+        </Fragment>
+      </DashCard>
+
+      <DashCard id="how" title="Хэрхэн ажилладаг" meta="Git scraping">
+        <ol class="space-y-2">
+          {pipeline.map((p, i) => (
+            <li class="flex gap-3 rounded-2xl bg-surface-strong px-4 py-3 text-sm">
+              <span class="num grid size-7 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-accent-fg">
+                {i + 1}
+              </span>
+              <span>
+                <span class="block font-bold">{p.title}</span>
+                <span class="text-fg-muted">{p.text}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </DashCard>
+    </div>
   </div>
 </BaseLayout>
