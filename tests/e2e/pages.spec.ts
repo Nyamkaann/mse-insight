@@ -1,4 +1,13 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+
+/** client:load island-ууд hydrate хийгдэхийг хүлээнэ (машин ачаалалтай үед товч эрт дарагдахаас сэргийлнэ) */
+async function hydrated(page: Page) {
+  await page.waitForFunction(
+    () => document.querySelectorAll('astro-island[client="load"][ssr]').length === 0,
+    null,
+    { timeout: 30_000 },
+  );
+}
 
 const DISCLAIMER = 'зөвхөн мэдээллийн зорилготой бөгөөд хөрөнгө оруулалтын зөвлөгөө биш';
 
@@ -26,6 +35,7 @@ test.describe('нийтлэг', () => {
 
   test('theme toggle localStorage-д хадгалагдана', async ({ page }) => {
     await page.goto('/');
+    await hydrated(page);
     const html = page.locator('html');
     const before = await html.getAttribute('data-theme');
     await page.getByRole('button', { name: /горим руу шилжих/ }).click();
@@ -46,6 +56,8 @@ test('нүүр: бодит макро болон жишээ өгөгдлийн �
 
 test('screener: салбараар шүүхэд URL шинэчлэгдэж, линкээр сэргээгдэнэ', async ({ page }) => {
   await page.goto('/stocks');
+  await hydrated(page);
+  await hydrated(page);
   const rows = page.locator('table tbody tr');
   await expect(rows.first()).toBeVisible(); // client:only island render хийгдтэл
   const total = await rows.count();
@@ -83,6 +95,7 @@ test('хувьцааны хуудас: chart, tooltip-д томьёо', async ({
 
 test('харьцуулалт: URL-ийн компаниуд, KPI, харагдац, хүснэгт', async ({ page }) => {
   await page.goto('/compare?t=APU,TDB,KHAN');
+  await hydrated(page);
   const table = page.locator('#table-title').locator('xpath=ancestor::section');
   await expect(table.locator('tbody tr')).toHaveCount(4); // 3 компани + зах зээлийн медиан
   await expect(table).toContainText('Зах зээлийн медиан');
@@ -102,6 +115,7 @@ test('харьцуулалт: URL-ийн компаниуд, KPI, харагда
 
 test('харьцуулалт: 5-аас олон компани сонгохгүй, ханш=100 харагдац', async ({ page }) => {
   await page.goto('/compare');
+  await hydrated(page);
   const checked = page.locator('aside input[type=checkbox]:checked');
   await expect(checked).toHaveCount(5);
   await expect(page.locator('aside input[type=checkbox]:disabled').first()).toBeVisible();
@@ -119,6 +133,7 @@ test('ногдол ашиг: хүснэгт, жишээ ханшаар өгөө�
 
 test('багц: профайл, дүн өөрчлөхөд хязгаарлалт хангагдана', async ({ page }) => {
   await page.goto('/portfolio');
+  await hydrated(page);
   await expect(page.getByText('энэ бол хөрөнгө оруулалтын зөвлөгөө биш')).toBeVisible();
   await page.getByRole('radio', { name: 'Эрсдэл даах' }).click();
   await page.getByLabel('Хөрөнгө оруулах дүн (₮)').fill('50000000');
