@@ -1,0 +1,179 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GlassPanel from '@/components/ui/GlassPanel.astro';
+import EmptyState from '@/components/ui/EmptyState.astro';
+import SampleBanner from '@/components/ui/SampleBanner.astro';
+import Skeleton from '@/components/ui/Skeleton.astro';
+import PortfolioBuilder, { type ProfileOption } from '@/components/portfolio/PortfolioBuilder';
+import CompareChart from '@/components/charts/CompareChart';
+import { loadBacktest, loadScores } from '@/lib/data/load';
+import type { Candidate } from '@/lib/core/portfolio';
+import { formatPercent } from '@/lib/format';
+import { url } from '@/lib/url';
+import { BACKTEST, PORTFOLIO_CONSTRAINTS, RISK_PROFILES } from '../../config/scoring';
+
+const scores = loadScores();
+const bt = loadBacktest();
+const candidates: Candidate[] = (scores?.rows ?? []).map((r) => ({
+  ticker: r.ticker,
+  name: r.name,
+  sector: r.sector,
+  price: r.price,
+  avgValue30: r.avgValue30,
+  tradedDaysPct90: r.tradedDaysPct90,
+  factors: r.factors,
+}));
+const sectors = [...new Set(candidates.map((c) => c.sector ?? 'Тодорхойгүй'))].sort((a, b) =>
+  a.localeCompare(b, 'mn'),
+);
+const profiles: ProfileOption[] = Object.values(RISK_PROFILES);
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const btSeries = bt
+  ? [
+      { ticker: 'Стратеги', points: bt.series.map((p) => ({ d: p.date, value: p.strategy })) },
+      ...(bt.series[0]?.top20 !== null
+        ? [{ ticker: 'TOP-20', points: bt.series.map((p) => ({ d: p.date, value: p.top20 ?? 0 })) }]
+        : []),
+      { ticker: 'Хадгаламж', points: bt.series.map((p) => ({ d: p.date, value: p.deposit })) },
+    ]
+  : [];
+const statRows = bt
+  ? ([
+      ['Стратеги', bt.stats.strategy],
+      ['TOP-20', bt.stats.top20],
+      ['Хадгаламжийн хүү', bt.stats.deposit],
+    ] as const)
+  : [];
+---
+
+<BaseLayout
+  title="Багцын санал"
+  description="Эрсдэлийн профайлд тохирсон, factor оноонд суурилсан загвар багц."
+>
+  <div class="space-y-6">
+    <header>
+      <h1 class="text-2xl font-semibold tracking-tight sm:text-3xl">Загвар багц</h1>
+      <p class="mt-1 text-fg-muted">
+        Эрсдэлийн профайлд тохирсон, factor оноонд суурилсан, тайлбартай загвар. Тооцоолол таны
+        browser дээр хийгдэнэ.
+      </p>
+    </header>
+
+    <aside
+      role="note"
+      aria-labelledby="disclaimer-title"
+      class="rounded-2xl border border-warn/30 bg-warn-soft p-4 text-sm leading-relaxed text-warn"
+    >
+      <p id="disclaimer-title" class="font-semibold">
+        Анхааруулга: энэ бол хөрөнгө оруулалтын зөвлөгөө биш
+      </p>
+      <p class="mt-1">
+        Энэ хуудсанд харуулсан багц нь нийтэд ил санхүүгийн үзүүлэлтэд томьёогоор тооцоолсон{' '}
+        <strong>загвар</strong> бөгөөд таны хувийн санхүүгийн байдал, зорилго, эрсдэл даах чадварыг
+        харгалзаагүй. MSE Insight нь Санхүүгийн зохицуулах хорооны тусгай зөвшөөрөлтэй хөрөнгө
+        оруулалтын зөвлөх биш. Өгөгдөл хоцрогдсон, алдаатай байж болно. Өнгөрсөн үеийн өгөөж
+        (backtest) ирээдүйн үр дүнг баталгаажуулахгүй. Монголын хөрөнгийн зах зээлд хөрвөх чадвар
+        сул хувьцааг хүссэн үнээр худалдах, худалдан авах боломжгүй байж болно. Шийдвэр гаргахаасаа
+        өмнө тусгай зөвшөөрөлтэй мэргэжилтэнтэй зөвлөлдөнө үү.
+      </p>
+    </aside>
+
+    {scores?.sample && <SampleBanner what="Багцад ашигласан ханш, санхүүгийн тайлан, backtest" />}
+
+    {candidates.length ? (
+      <PortfolioBuilder
+        client:only="react"
+        candidates={candidates}
+        sectors={sectors}
+        profiles={profiles}
+        constraints={PORTFOLIO_CONSTRAINTS}
+        basePath={basePath}
+        sample={scores?.sample ?? false}
+      >
+        <div slot="fallback" class="glass rounded-2xl p-5">
+          <Skeleton lines={8} label="Багц тооцоолж байна" />
+        </div>
+      </PortfolioBuilder>
+    ) : (
+      <EmptyState
+        title="Factor оноо тооцоогүй байна"
+        description="pnpm compute:scores ажиллуулна уу."
+      />
+    )}
+
+    {bt && (
+      <GlassPanel
+        id="backtest"
+        title="Backtest"
+        subtitle={`${RISK_PROFILES[bt.profile as keyof typeof RISK_PROFILES]?.label ?? bt.profile} профайл · сар бүр rebalance · ${bt.series[0]?.date} – ${bt.asOf}`}
+      >
+        {bt.sample && (
+          <p class="mb-3 rounded-xl bg-warn-soft px-3 py-2 text-sm text-warn">
+            ⚠ Backtest нь санамсаргүй үүсгэсэн жишээ ханш дээр хийгдсэн тул үр дүн нь стратегийн
+            бодит чадварыг илэрхийлэхгүй. Зөвхөн тооцооллын механизмыг харуулж байна.
+          </p>
+        )}
+        <CompareChart client:visible series={btSeries} />
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-border text-xs text-fg-muted">
+                <th scope="col" class="py-2 text-left font-semibold">
+                  Үзүүлэлт
+                </th>
+                <th scope="col" class="py-2 text-right font-semibold">
+                  Жилийн өгөөж (CAGR)
+                </th>
+                <th scope="col" class="py-2 text-right font-semibold">
+                  Нийт өгөөж
+                </th>
+                <th scope="col" class="py-2 text-right font-semibold">
+                  Хэлбэлзэл
+                </th>
+                <th scope="col" class="py-2 text-right font-semibold">
+                  Хамгийн их уналт
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {statRows.map(([label, s]) => (
+                <tr class="border-b border-border last:border-0">
+                  <th scope="row" class="py-2 text-left font-medium">
+                    {label}
+                  </th>
+                  <td class="num py-2 text-right">
+                    {formatPercent(s?.cagr ?? null, { digits: 1, signed: true })}
+                  </td>
+                  <td class="num py-2 text-right">
+                    {formatPercent(s?.totalReturn ?? null, { digits: 1, signed: true })}
+                  </td>
+                  <td class="num py-2 text-right">
+                    {formatPercent(s?.volatility ?? null, { digits: 1 })}
+                  </td>
+                  <td class="num py-2 text-right text-down">
+                    {formatPercent(s?.maxDrawdown ?? null, { digits: 1 })}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <span slot="footer">
+          Шимтгэл {formatPercent(bt.costPerTrade, { digits: 1 })} (нэг тал) · дундаж{' '}
+          {bt.avgHoldings.toFixed(1)} хувьцаа · сарын дундаж turnover{' '}
+          {formatPercent(bt.avgTurnover, { digits: 0 })} · Тайланг нийтлэгдсэн огнооноос нь хойш,
+          ногдол ашгийг зарласан өдрөөс хойш л ашигласан (look-ahead bias-гүй). Ногдол ашгийг
+          өгөөжид оруулаагүй. Дэлгэрэнгүй:{' '}
+          <a class="underline" href={url('/methodology#backtest')}>
+            арга зүй
+          </a>
+        </span>
+      </GlassPanel>
+    )}
+    <p class="text-xs text-fg-muted">
+      Factor-ийн жин, хязгаарлалтын тайлбарыг арга зүйн хуудаснаас харна уу. Backtest-ийн профайл:{' '}
+      {RISK_PROFILES[BACKTEST.profile].label}.
+    </p>
+  </div>
+</BaseLayout>

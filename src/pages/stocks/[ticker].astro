@@ -6,6 +6,7 @@ import PriceChange from '@/components/ui/PriceChange.astro';
 import EmptyState from '@/components/ui/EmptyState.astro';
 import SampleBanner from '@/components/ui/SampleBanner.astro';
 import BarTrend from '@/components/charts/BarTrend.astro';
+import FactorRadar from '@/components/charts/FactorRadar.astro';
 import PriceChart, { type CompactBar } from '@/components/charts/PriceChart';
 import MetricGrid from '@/components/stock/MetricGrid';
 import {
@@ -16,11 +17,16 @@ import {
   loadPrices,
   loadSectorMedians,
   loadSecurities,
+  loadScores,
 } from '@/lib/data/load';
+import { median } from '@/lib/core/metrics';
+import { FACTOR_LABEL, FACTORS, type Factor } from '@/lib/core/scoring';
 import type { Security } from '@/lib/data/schemas';
 import { abbreviateMNT, formatMNT, formatNumber, formatPercent } from '@/lib/format';
 import { formatMetric, METRIC_BY_KEY, type MetricKey } from '@/lib/metric-defs';
 import { isOlderThanMonths } from '@/lib/time';
+import { buildCompanyStats } from '@/lib/dividend-stats';
+import { dedupeDividends } from '@/lib/core/dividends';
 import { url } from '@/lib/url';
 import { STALE_REPORT_MONTHS } from '../../../config/scoring';
 
@@ -33,11 +39,29 @@ const { security } = Astro.props as { security: Security };
 const { ticker } = security;
 const row = loadMetrics()?.rows.find((r) => r.ticker === ticker) ?? null;
 const prices = loadPrices(ticker);
+const scoreRows = loadScores()?.rows ?? [];
+const score = scoreRows.find((r) => r.ticker === ticker) ?? null;
+const peerScores = scoreRows.filter((r) => r.sector && r.sector === score?.sector);
+const sectorFactorMedian =
+  score && peerScores.length >= 2
+    ? (Object.fromEntries(
+        FACTORS.map((f) => [f, median(peerScores.map((r) => r.factors[f])) ?? 0]),
+      ) as Record<Factor, number>)
+    : null;
 const fin = loadFinancials(ticker);
 const medians = loadSectorMedians()?.sectors ?? {};
 const sectorMed = row?.sector ? (medians[row.sector] ?? {}) : {};
 const marketMed = medians['Зах зээл'] ?? {};
-const dividends = (loadDividends()?.dividends ?? []).filter((d) => d.ticker === ticker);
+const dividends = dedupeDividends(
+  (loadDividends()?.dividends ?? []).filter((d) => d.ticker === ticker),
+).sort((a, b) => b.announcedAt.localeCompare(a.announcedAt));
+const divStats =
+  buildCompanyStats(dividends, {
+    asOfYear: Number(new Date().toISOString().slice(0, 4)),
+    prices: loadPrices,
+    financials: loadFinancials,
+    names: { [ticker]: security.name },
+  })[0] ?? null;
 const disclosures = (loadDisclosures()?.items ?? [])
   .filter((d) => d.openMseId === security.openMseId)
   .sort((a, b) => b.date.localeCompare(a.date));
@@ -268,12 +292,48 @@ function verdict(
                 </tbody>
               </table>
             </div>
-            <span slot="footer">
-              ▲ салбарын медианаас сайн · ▼ муу (үзүүлэлтийн чиглэлээр). Factor оноо (radar) Phase
-              5-д нэмэгдэнэ.
-            </span>
+            <span slot="footer">▲ салбарын медианаас сайн · ▼ муу (үзүүлэлтийн чиглэлээр).</span>
           </GlassPanel>
         </div>
+
+        {score && (
+          <GlassPanel
+            id="factors"
+            title="Factor оноо"
+            subtitle={`Салбар дотор percentile (0–100) · ${score.sector ?? 'зах зээл'}`}
+          >
+            <div class="grid items-center gap-6 md:grid-cols-[auto_1fr]">
+              <FactorRadar factors={score.factors} compare={sectorFactorMedian} />
+              <ul class="space-y-2 text-sm">
+                {FACTORS.map((f) => (
+                  <li class="flex items-center gap-3">
+                    <span class="w-32 shrink-0 text-fg-muted">
+                      {FACTOR_LABEL[f].split(' (')[0]}
+                    </span>
+                    <span
+                      class="h-2 flex-1 overflow-hidden rounded-full bg-surface-strong"
+                      aria-hidden="true"
+                    >
+                      <span
+                        class="block h-full rounded-full bg-accent"
+                        style={`width: ${score.factors[f]}%`}
+                      ></span>
+                    </span>
+                    <span class="num w-10 text-right font-semibold">
+                      {Math.round(score.factors[f])}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <span slot="footer">
+              Тасархай шугам: салбарын медиан. Арга зүй:{' '}
+              <a class="underline" href={url('/methodology#scoring')}>
+                /methodology
+              </a>
+            </span>
+          </GlassPanel>
+        )}
       </>
     ) : (
       <GlassPanel id="nodata" title="Ханш, санхүүгийн үзүүлэлт">
@@ -286,6 +346,32 @@ function verdict(
 
     <div class="grid gap-6 lg:grid-cols-2">
       <GlassPanel id="div-history" title="Ногдол ашгийн түүх">
+        {divStats && (
+          <dl class="mb-4 grid grid-cols-3 gap-3">
+            <div class="glass-flat rounded-xl p-3">
+              <dt
+                class="text-xs text-fg-muted"
+                title="Тасралтгүй жил 40%, DPS CAGR 30%, payout тогтвортой байдал 30%"
+              >
+                Тогтвортой байдал
+              </dt>
+              <dd class="num mt-1 text-lg font-semibold">
+                {divStats.score}
+                <span class="text-xs font-normal text-fg-muted">/100</span>
+              </dd>
+            </div>
+            <div class="glass-flat rounded-xl p-3">
+              <dt class="text-xs text-fg-muted">Тасралтгүй</dt>
+              <dd class="num mt-1 text-lg font-semibold">{divStats.streak} жил</dd>
+            </div>
+            <div class="glass-flat rounded-xl p-3">
+              <dt class="text-xs text-fg-muted">DPS CAGR 5ж</dt>
+              <dd class="num mt-1 text-lg font-semibold">
+                {formatPercent(divStats.cagr5, { digits: 1, signed: true })}
+              </dd>
+            </div>
+          </dl>
+        )}
         {dividends.length ? (
           <table class="w-full text-sm">
             <thead>

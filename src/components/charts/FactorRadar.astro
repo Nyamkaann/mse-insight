@@ -1,0 +1,86 @@
+---
+/** Factor оноо (0–100) radar chart, салбарын медиантай давхарлаж харуулна (SVG, JS-гүй) */
+import { FACTOR_LABEL, FACTORS, type Factor } from '@/lib/core/scoring';
+
+interface Props {
+  factors: Record<Factor, number>;
+  compare?: Record<Factor, number> | null;
+  compareLabel?: string;
+}
+const { factors, compare, compareLabel = 'Салбарын медиан' } = Astro.props;
+const S = 260;
+const C = S / 2;
+const R = 90;
+const angle = (i: number) => -Math.PI / 2 + (i * 2 * Math.PI) / FACTORS.length;
+const pt = (i: number, v: number) =>
+  [C + (Math.cos(angle(i)) * (R * v)) / 100, C + (Math.sin(angle(i)) * (R * v)) / 100] as const;
+const poly = (f: Record<Factor, number>) => FACTORS.map((k, i) => pt(i, f[k]).join(',')).join(' ');
+const short = (f: Factor) => FACTOR_LABEL[f].split(' (')[0];
+---
+
+<figure>
+  <svg
+    viewBox={`0 0 ${S} ${S}`}
+    class="mx-auto h-64 w-64"
+    role="img"
+    aria-label={`Factor оноо: ${FACTORS.map((f) => `${short(f)} ${Math.round(factors[f])}`).join(', ')}`}
+  >
+    {[25, 50, 75, 100].map((v) => (
+      <polygon
+        points={FACTORS.map((_, i) => pt(i, v).join(',')).join(' ')}
+        fill="none"
+        stroke="var(--border)"
+      />
+    ))}
+    {FACTORS.map((_, i) => (
+      <line x1={C} y1={C} x2={pt(i, 100)[0]} y2={pt(i, 100)[1]} stroke="var(--border)" />
+    ))}
+    {compare && (
+      <polygon
+        points={poly(compare)}
+        fill="none"
+        stroke="var(--fg-muted)"
+        stroke-dasharray="4 3"
+        stroke-width="1.5"
+      />
+    )}
+    <polygon
+      points={poly(factors)}
+      fill="var(--accent-soft)"
+      stroke="var(--accent)"
+      stroke-width="2"
+    />
+    {FACTORS.map((f, i) => (
+      <circle cx={pt(i, factors[f])[0]} cy={pt(i, factors[f])[1]} r="3" fill="var(--accent)" />
+    ))}
+    {FACTORS.map((f, i) => {
+      const [x, y] = pt(i, 122);
+      return (
+        <text
+          x={x}
+          y={y}
+          text-anchor="middle"
+          dominant-baseline="middle"
+          font-size="10"
+          fill="var(--fg-muted)"
+        >
+          {short(f)}{' '}
+          <tspan font-weight="600" fill="var(--fg)">
+            {Math.round(factors[f])}
+          </tspan>
+        </text>
+      );
+    })}
+  </svg>
+  <figcaption class="mt-1 flex justify-center gap-4 text-xs text-fg-muted">
+    <span class="inline-flex items-center gap-1.5">
+      <span class="h-0.5 w-4" style="background: var(--accent)"></span>Энэ хувьцаа
+    </span>
+    {compare && (
+      <span class="inline-flex items-center gap-1.5">
+        <span class="h-0.5 w-4 border-t border-dashed" style="border-color: var(--fg-muted)"></span>
+        {compareLabel}
+      </span>
+    )}
+  </figcaption>
+</figure>

@@ -20,6 +20,8 @@ import {
   sectorMediansFile,
   securitiesFile,
   statusFile,
+  scoresFile,
+  backtestFile,
 } from './schemas';
 
 const ROOT = process.cwd();
@@ -44,6 +46,8 @@ export const loadInflation = () => load('data/macro/cpi.json', inflationFile);
 export const loadDepositRate = () => load('data/macro/deposit-rate.json', depositRateFile);
 export const loadTop20 = () => load('data/market/top20.json', indexFile);
 export const loadQuotes = () => load('public/data/live/quotes.json', quotesFile);
+export const loadScores = () => load('data/derived/scores.json', scoresFile);
+export const loadBacktest = () => load('data/derived/backtest.json', backtestFile);
 export const loadStatus = () => load('data/meta/status.json', statusFile);
 export const loadPrices = (ticker: string) => load(`data/prices/daily/${ticker}.json`, priceHistoryFile);
 export const loadFinancials = (ticker: string) => load(`data/financials/${ticker}.json`, financialsFile);

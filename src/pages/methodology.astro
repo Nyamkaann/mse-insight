@@ -1,0 +1,275 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GlassPanel from '@/components/ui/GlassPanel.astro';
+import { METRICS } from '@/lib/metric-defs';
+import { FACTOR_COMPONENTS, FACTOR_LABEL, FACTORS } from '@/lib/core/scoring';
+import { abbreviateMNT, formatPercent } from '@/lib/format';
+import {
+  BACKTEST,
+  LIQUIDITY,
+  PORTFOLIO_CONSTRAINTS,
+  RISK_PROFILES,
+  STALE_REPORT_MONTHS,
+} from '../../config/scoring';
+
+const groups = [...new Set(METRICS.map((m) => m.group))];
+const COMPONENT_LABEL: Record<string, string> = {
+  earningsYield: 'Ашгийн өгөөж = EPS ÷ Ханш (1/P/E)',
+  bookYield: 'Дансны өгөөж = 1 ÷ P/B',
+  roe: 'ROE',
+  debtToEquity: 'Өр/Өөрийн хөрөнгө (бага нь сайн)',
+  earningsCv: 'Цэвэр ашгийн хэлбэлзэл, сүүлийн 5 FY (бага нь сайн)',
+  dividendYield: 'Сүүлийн 12 сард зарласан DPS ÷ Ханш',
+  dividendStability: 'Ногдол ашгийн тогтвортой байдлын оноо',
+  avgValue30: '30 өдрийн дундаж арилжааны дүн',
+  tradedDaysPct90: '90 өдөрт арилжаа хийгдсэн өдрийн хувь',
+  return6m: '6 сарын өгөөж',
+  return12m: '12 сарын өгөөж',
+};
+const toc = [
+  ['data', 'Өгөгдөл ба хоцрогдол'],
+  ['metrics', 'Санхүүгийн үзүүлэлт'],
+  ['dividends', 'Ногдол ашиг'],
+  ['scoring', 'Factor оноо'],
+  ['portfolio', 'Багц бүрдүүлэх'],
+  ['backtest', 'Backtest'],
+  ['limits', 'Хязгаарлалт'],
+];
+---
+
+<BaseLayout
+  title="Арга зүй"
+  description="MSE Insight-ийн томьёо, scoring, багц, backtest-ийн арга зүй ба хязгаарлалт."
+>
+  <div class="grid gap-6 lg:grid-cols-[220px_1fr]">
+    <nav aria-label="Агуулга" class="lg:sticky lg:top-20 lg:self-start">
+      <p class="lbl mb-2">Агуулга</p>
+      <ol class="space-y-1 text-sm">
+        {toc.map(([id, label]) => (
+          <li>
+            <a href={`#${id}`} class="text-fg-muted hover:text-fg">
+              {label}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <div class="min-w-0 space-y-6">
+      <header>
+        <h1 class="text-2xl font-semibold tracking-tight sm:text-3xl">Арга зүй</h1>
+        <p class="mt-1 text-fg-muted">
+          Энэ хуудасны тоо, томьёо нь кодын тохиргооноос шууд үүсдэг тул тооцоололтой үргэлж нийцнэ.
+        </p>
+      </header>
+
+      <GlassPanel id="data" title="Өгөгдөл ба хоцрогдол">
+        <ul class="list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
+          <li>
+            <strong>Ханш:</strong> арилжааны өдрийн хаалт. Live ханш GitHub Actions-ийн хуваарийн
+            дагуу 5–15 минут хоцорч болно, 30 минутаас хуучирвал анхааруулна.
+          </li>
+          <li>
+            <strong>Санхүүгийн тайлан:</strong> сүүлийн 12 сар (TTM) = FY(Y) + Х1(Y+1) − Х1(Y).
+            Хагас жилийн тайлан байхгүй бол сүүлийн бүтэн жил. Тайлан {STALE_REPORT_MONTHS} сараас
+            хуучин бол анхааруулна.
+          </li>
+          <li>
+            <strong>Look-ahead bias:</strong> тайланг <em>нийтлэгдсэн огнооноос</em> (open.mse.mn),
+            ногдол ашгийг <em>зарласан огнооноос</em> (mse.mn) хойш л ашиглана.
+          </li>
+          <li>
+            <strong>Макро:</strong> бодлогын хүү, албан ханш, инфляци (Монголбанк), хадгаламжийн
+            жигнэсэн дундаж хүү (stat.mongolbank.mn). Сар хүртэл хоцорно.
+          </li>
+          <li>
+            <strong>Хөрвөх чадвар сул:</strong> 30 өдрийн дундаж арилжаа &lt;{' '}
+            {abbreviateMNT(LIQUIDITY.minAvgValue30, 0)} эсвэл 90 өдөрт арилжаа хийгдсэн өдөр &lt;{' '}
+            {formatPercent(LIQUIDITY.minTradedDaysPct90, { digits: 0 })}. Арилжаагүй өдрийг 0 дүнтэй
+            гэж тооцно.
+          </li>
+        </ul>
+      </GlassPanel>
+
+      <GlassPanel id="metrics" title="Санхүүгийн үзүүлэлт">
+        {groups.map((g) => (
+          <section class="mb-4 last:mb-0">
+            <h3 class="lbl mb-2">{g}</h3>
+            <dl class="divide-y divide-border text-sm">
+              {METRICS.filter((m) => m.group === g).map((m) => (
+                <div class="grid gap-1 py-2 sm:grid-cols-[220px_1fr]">
+                  <dt class="font-medium">{m.label}</dt>
+                  <dd class="text-fg-muted">{m.formula}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        ))}
+        <p class="text-xs text-fg-muted">
+          EPS ≤ 0 бол P/E-г тооцохгүй ("алдагдалтай"), өөрийн хөрөнгө ≤ 0 бол P/B, ROE, D/E-г
+          тооцохгүй.
+        </p>
+      </GlassPanel>
+
+      <GlassPanel id="dividends" title="Ногдол ашиг">
+        <ul class="list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
+          <li>
+            <strong>Тайлант жил:</strong> ногдол ашгийг олсон ашгийн жил (2025 оны ашгаас 2026 онд
+            тараасан → 2025). Хагас жилийн (Х1/Х2) болон бүтэн жилийн DPS-ийг нэмнэ.
+          </li>
+          <li>
+            <strong>Давхардал:</strong> нэг компани, нэг үе, ижил DPS-тэй мэдээг нэг гэж тооцно.
+          </li>
+          <li>
+            <strong>Тасралтгүй жил:</strong> хамгийн сүүлийн тараасан жилээс ухраад тасралтгүй
+            тараасан жил. Сүүлийн тараалт 2 жилээс хуучин бол 0.
+          </li>
+          <li>
+            <strong>DPS CAGR:</strong> (DPS<sub>сүүлийн</sub> ÷ DPS<sub>5 жилийн өмнөх</sub>)
+            <sup>1/жил</sup> − 1.
+          </li>
+          <li>
+            <strong>Тогтвортой байдлын оноо (0–100):</strong> тасралтгүй жил 40% (5 жил = дүүрэн),
+            CAGR 30% ([−10%, +15%] → [0, 1]), payout-ийн тогтвортой байдал 30% (1 − хувьсалын
+            коэффициент). Өгөгдөлгүй хэсгийн жинг бусдад тараана.
+          </li>
+          <li>
+            <strong>Бодит өгөөж</strong> ≈ ногдол ашгийн өгөөж − жилийн инфляци.
+          </li>
+        </ul>
+      </GlassPanel>
+
+      <GlassPanel id="scoring" title="Factor оноо">
+        <p class="mb-3 text-sm leading-relaxed">
+          Бүрэлдэхүүн бүрийг 5/95%-д winsorize хийж, <strong>салбар дотор</strong> percentile
+          (0–100) болгоно. Салбарт 4-өөс цөөн хувьцаа байвал зах зээл даяар харьцуулна. Factor =
+          бүрэлдэхүүний percentile-ийн дундаж. Сөрөг ашигтай хувьцааны ашгийн өгөөж сөрөг тул
+          Value-д хамгийн доор эрэмбэлэгдэнэ. Factor-т өгөгдөл огт байхгүй бол 0.
+        </p>
+        <dl class="grid gap-3 sm:grid-cols-2">
+          {FACTORS.map((f) => (
+            <div class="glass-flat rounded-xl p-3">
+              <dt class="font-medium">{FACTOR_LABEL[f]}</dt>
+              <dd>
+                <ul class="mt-1 list-disc pl-5 text-sm text-fg-muted">
+                  {FACTOR_COMPONENTS[f].map(([k]) => (
+                    <li>{COMPONENT_LABEL[k] ?? k}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </GlassPanel>
+
+      <GlassPanel id="portfolio" title="Багц бүрдүүлэх">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-border text-xs text-fg-muted">
+                <th scope="col" class="py-2 text-left font-semibold">
+                  Профайл
+                </th>
+                {FACTORS.map((f) => (
+                  <th scope="col" class="py-2 text-right font-semibold">
+                    {FACTOR_LABEL[f].split(' (')[0]}
+                  </th>
+                ))}
+                <th scope="col" class="py-2 text-right font-semibold">
+                  Хөрвөх чадварын босго
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {Object.values(RISK_PROFILES).map((p) => (
+                <tr class="border-b border-border last:border-0">
+                  <th scope="row" class="py-2 text-left font-medium">
+                    {p.label}
+                  </th>
+                  {FACTORS.map((f) => (
+                    <td class="num py-2 text-right">
+                      {formatPercent(p.weights[f], { digits: 0 })}
+                    </td>
+                  ))}
+                  <td class="num py-2 text-right text-fg-muted">
+                    ≥ {abbreviateMNT(p.liquidity.minAvgValue30, 0)} · ≥{' '}
+                    {formatPercent(p.liquidity.minTradedDaysPct90, { digits: 0 })}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <ol class="mt-4 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed">
+          <li>Хөрвөх чадварын босго болон хассан салбараар шүүнэ.</li>
+          <li>
+            Нийлмэл оноо = профайлын жингээр factor-уудын жигнэсэн дундаж. Оноогоор эрэмбэлж,
+            хамгийн ихдээ {PORTFOLIO_CONSTRAINTS.maxStocks} хувьцаа сонгоно (нэг салбараас хэт олныг
+            авахгүй).
+          </li>
+          <li>
+            Жин нь оноонд пропорциональ. Нэг хувьцаа ≤{' '}
+            {formatPercent(PORTFOLIO_CONSTRAINTS.maxWeight, { digits: 0 })}, нэг салбар ≤{' '}
+            {formatPercent(PORTFOLIO_CONSTRAINTS.maxSectorWeight, { digits: 0 })} хязгаараар тайрч,
+            илүүг бусдад пропорциональ тараана.
+          </li>
+          <li>
+            Хамгийн багадаа {PORTFOLIO_CONSTRAINTS.minStocks} хувьцаа. Хүрэхгүй бол багц гаргахгүй,
+            анхааруулна.
+          </li>
+          <li>
+            Дүнг бүхэл ширхэг болгож (доош нь бүхэлчилнэ), үлдэгдлээр зорилтот жингээс хамгийн их
+            дутсан хувьцаанаас нэмж авна. Үлдсэнийг бэлэн мөнгө гэж харуулна.
+          </li>
+        </ol>
+        <p class="mt-3 text-sm text-fg-muted">
+          MSE-д түүх богино, хөрвөх чадвар сул тул mean-variance optimization-ийг гол арга
+          болгоогүй.
+        </p>
+      </GlassPanel>
+
+      <GlassPanel id="backtest" title="Backtest">
+        <ul class="list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
+          <li>
+            Сар бүрийн эхний арилжааны өдөр rebalance хийнэ. Сонголтыг <strong>өмнөх өдрийн</strong>{' '}
+            байдлаарх өгөгдлөөр хийж, тухайн өдрийн хаалтаар арилжаалсан гэж үзнэ.
+          </li>
+          <li>
+            Профайл: {RISK_PROFILES[BACKTEST.profile].label}. Эхний {BACKTEST.warmupMonths} сарыг
+            моментумд шаардлагатай түүх болгон алгасна.
+          </li>
+          <li>
+            Шимтгэл: turnover × 2 × {formatPercent(BACKTEST.costPerTrade, { digits: 1 })} (нэг
+            талын). Ногдол ашиг, татварыг оруулаагүй.
+          </li>
+          <li>
+            Арилжаа хийгдээгүй өдөр сүүлийн хаалтыг ашиглана (MSE-д хөрвөх чадвар сул тул бодит
+            гүйцэтгэлийг хэт өөдрөг харуулж болно).
+          </li>
+          <li>Харьцуулалт: TOP-20 индекс, хадгаламжийн жигнэсэн дундаж хүү (сар бүр хүү ÷ 12).</li>
+          <li>
+            CAGR = (1 + нийт өгөөж)<sup>12/сар</sup> − 1 · Хэлбэлзэл = сарын өгөөжийн stdev × √12 ·
+            Хамгийн их уналт = оргилоос доошлох хамгийн их хувь.
+          </li>
+        </ul>
+      </GlassPanel>
+
+      <GlassPanel id="limits" title="Хязгаарлалт">
+        <ul class="list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
+          <li>
+            Хувьцааны ханш, санхүүгийн тайлангийн зөвшөөрөгдсөн эх сурвалж одоогоор холбогдоогүй тул
+            эдгээр нь <strong>жишээ өгөгдөл</strong>. UI-д тод тэмдэглэгдсэн.
+          </li>
+          <li>Салбарын ангилал түр гараар оруулсан. Цагаан сарын өдрүүд таамаг.</li>
+          <li>
+            Ногдол ашгийн мэдээг текстээс автоматаар задалдаг тул алдаа гарч болно. Хүснэгт бүрт эх
+            мэдээний линк бий.
+          </li>
+          <li>
+            Энэхүү мэдээлэл нь зөвхөн мэдээллийн зорилготой бөгөөд хөрөнгө оруулалтын зөвлөгөө биш.
+          </li>
+        </ul>
+      </GlassPanel>
+    </div>
+  </div>
+</BaseLayout>
