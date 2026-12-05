@@ -1,0 +1,371 @@
+{
+  "changes": [
+    {
+      "effectiveFrom": "2010-05-12",
+      "overnightDeposit": null,
+      "overnightRepo": null,
+      "policyRate": 0.11,
+      "repo": 0.15
+    },
+    {
+      "effectiveFrom": "2011-04-28",
+      "overnightDeposit": null,
+      "overnightRepo": null,
+      "policyRate": 0.115,
+      "repo": 0.155
+    },
+    {
+      "effectiveFrom": "2011-08-29",
+      "overnightDeposit": null,
+      "overnightRepo": null,
+      "policyRate": 0.1175,
+      "repo": 0.1575
+    },
+    {
+      "effectiveFrom": "2011-10-25",
+      "overnightDeposit": null,
+      "overnightRepo": null,
+      "policyRate": 0.1225,
+      "repo": 0.1625
+    },
+    {
+      "effectiveFrom": "2012-03-19",
+      "overnightDeposit": null,
+      "overnightRepo": null,
+      "policyRate": 0.1275,
+      "repo": 0.1675
+    },
+    {
+      "effectiveFrom": "2012-04-17",
+      "overnightDeposit": null,
+      "overnightRepo": null,
+      "policyRate": 0.1325,
+      "repo": 0.1725
+    },
+    {
+      "effectiveFrom": "2013-01-25",
+      "overnightDeposit": null,
+      "overnightRepo": null,
+      "policyRate": 0.125,
+      "repo": 0.165
+    },
+    {
+      "effectiveFrom": "2013-03-13",
+      "overnightDeposit": 0.105,
+      "overnightRepo": 0.145,
+      "policyRate": 0.125,
+      "repo": 0.13
+    },
+    {
+      "effectiveFrom": "2013-04-05",
+      "overnightDeposit": 0.095,
+      "overnightRepo": 0.135,
+      "policyRate": 0.115,
+      "repo": 0.12
+    },
+    {
+      "effectiveFrom": "2013-06-24",
+      "overnightDeposit": 0.085,
+      "overnightRepo": 0.125,
+      "policyRate": 0.105,
+      "repo": 0.11
+    },
+    {
+      "effectiveFrom": "2014-07-31",
+      "overnightDeposit": 0.1,
+      "overnightRepo": 0.14,
+      "policyRate": 0.12,
+      "repo": 0.125
+    },
+    {
+      "effectiveFrom": "2015-01-15",
+      "overnightDeposit": 0.11,
+      "overnightRepo": 0.15,
+      "policyRate": 0.13,
+      "repo": 0.135
+    },
+    {
+      "effectiveFrom": "2016-01-14",
+      "overnightDeposit": 0.1,
+      "overnightRepo": 0.14,
+      "policyRate": 0.12,
+      "repo": 0.125
+    },
+    {
+      "effectiveFrom": "2016-05-05",
+      "overnightDeposit": 0.085,
+      "overnightRepo": 0.125,
+      "policyRate": 0.105,
+      "repo": 0.11
+    },
+    {
+      "effectiveFrom": "2016-08-18",
+      "overnightDeposit": 0.14,
+      "overnightRepo": 0.18,
+      "policyRate": 0.15,
+      "repo": 0.17
+    },
+    {
+      "effectiveFrom": "2016-12-19",
+      "overnightDeposit": 0.13,
+      "overnightRepo": 0.17,
+      "policyRate": 0.14,
+      "repo": 0.16
+    },
+    {
+      "effectiveFrom": "2017-03-17",
+      "overnightDeposit": 0.13,
+      "overnightRepo": 0.17,
+      "policyRate": 0.14,
+      "repo": 0.16
+    },
+    {
+      "effectiveFrom": "2017-06-15",
+      "overnightDeposit": 0.1,
+      "overnightRepo": 0.14,
+      "policyRate": 0.12,
+      "repo": 0.13
+    },
+    {
+      "effectiveFrom": "2017-12-25",
+      "overnightDeposit": 0.09,
+      "overnightRepo": 0.13,
+      "policyRate": 0.11,
+      "repo": 0.12
+    },
+    {
+      "effectiveFrom": "2018-03-23",
+      "overnightDeposit": 0.08,
+      "overnightRepo": 0.12,
+      "policyRate": 0.1,
+      "repo": 0.11
+    },
+    {
+      "effectiveFrom": "2018-11-28",
+      "overnightDeposit": 0.09,
+      "overnightRepo": 0.13,
+      "policyRate": 0.11,
+      "repo": 0.12
+    },
+    {
+      "effectiveFrom": "2020-03-12",
+      "overnightDeposit": 0.09,
+      "overnightRepo": 0.11,
+      "policyRate": 0.1,
+      "repo": 0.105
+    },
+    {
+      "effectiveFrom": "2020-04-14",
+      "overnightDeposit": 0.08,
+      "overnightRepo": 0.1,
+      "policyRate": 0.09,
+      "repo": 0.095
+    },
+    {
+      "effectiveFrom": "2020-09-15",
+      "overnightDeposit": 0.07,
+      "overnightRepo": 0.09,
+      "policyRate": 0.08,
+      "repo": 0.085
+    },
+    {
+      "effectiveFrom": "2020-11-24",
+      "overnightDeposit": 0.05,
+      "overnightRepo": 0.07,
+      "policyRate": 0.06,
+      "repo": 0.065
+    },
+    {
+      "effectiveFrom": "2021-05-13",
+      "overnightDeposit": 0.05,
+      "overnightRepo": 0.07,
+      "policyRate": 0.06,
+      "repo": 0.06
+    },
+    {
+      "effectiveFrom": "2022-01-01",
+      "overnightDeposit": 0.05,
+      "overnightRepo": 0.07,
+      "policyRate": 0.06,
+      "repo": 0.065
+    },
+    {
+      "effectiveFrom": "2022-01-31",
+      "overnightDeposit": 0.055,
+      "overnightRepo": 0.075,
+      "policyRate": 0.065,
+      "repo": 0.07
+    },
+    {
+      "effectiveFrom": "2022-03-24",
+      "overnightDeposit": 0.08,
+      "overnightRepo": 0.1,
+      "policyRate": 0.09,
+      "repo": 0.095
+    },
+    {
+      "effectiveFrom": "2022-06-22",
+      "overnightDeposit": 0.09,
+      "overnightRepo": 0.11,
+      "policyRate": 0.1,
+      "repo": 0.105
+    },
+    {
+      "effectiveFrom": "2022-09-20",
+      "overnightDeposit": 0.1,
+      "overnightRepo": 0.14,
+      "policyRate": 0.12,
+      "repo": 0.14
+    },
+    {
+      "effectiveFrom": "2022-12-16",
+      "overnightDeposit": 0.11,
+      "overnightRepo": 0.15,
+      "policyRate": 0.13,
+      "repo": 0.15
+    },
+    {
+      "effectiveFrom": "2023-03-15",
+      "overnightDeposit": 0.12,
+      "overnightRepo": 0.14,
+      "policyRate": 0.13,
+      "repo": 0.14
+    },
+    {
+      "effectiveFrom": "2023-06-23",
+      "overnightDeposit": 0.12,
+      "overnightRepo": 0.14,
+      "policyRate": 0.13,
+      "repo": 0.14
+    },
+    {
+      "effectiveFrom": "2023-09-15",
+      "overnightDeposit": 0.12,
+      "overnightRepo": 0.14,
+      "policyRate": 0.13,
+      "repo": 0.14
+    },
+    {
+      "effectiveFrom": "2023-12-14",
+      "overnightDeposit": 0.12,
+      "overnightRepo": 0.14,
+      "policyRate": 0.13,
+      "repo": 0.14
+    },
+    {
+      "effectiveFrom": "2024-03-15",
+      "overnightDeposit": 0.11,
+      "overnightRepo": 0.13,
+      "policyRate": 0.12,
+      "repo": 0.13
+    },
+    {
+      "effectiveFrom": "2024-05-14",
+      "overnightDeposit": 0.1,
+      "overnightRepo": 0.12,
+      "policyRate": 0.11,
+      "repo": 0.12
+    },
+    {
+      "effectiveFrom": "2024-07-02",
+      "overnightDeposit": 0.1,
+      "overnightRepo": 0.12,
+      "policyRate": 0.11,
+      "repo": 0.12
+    },
+    {
+      "effectiveFrom": "2024-09-16",
+      "overnightDeposit": 0.08,
+      "overnightRepo": 0.12,
+      "policyRate": 0.1,
+      "repo": 0.12
+    },
+    {
+      "effectiveFrom": "2024-12-13",
+      "overnightDeposit": 0.08,
+      "overnightRepo": 0.12,
+      "policyRate": 0.1,
+      "repo": 0.12
+    },
+    {
+      "effectiveFrom": "2025-01-14",
+      "overnightDeposit": 0.08,
+      "overnightRepo": 0.12,
+      "policyRate": 0.1,
+      "repo": 0.12
+    },
+    {
+      "effectiveFrom": "2025-03-10",
+      "overnightDeposit": 0.1,
+      "overnightRepo": 0.14,
+      "policyRate": 0.12,
+      "repo": 0.14
+    },
+    {
+      "effectiveFrom": "2025-06-13",
+      "overnightDeposit": 0.1,
+      "overnightRepo": 0.14,
+      "policyRate": 0.12,
+      "repo": 0.14
+    },
+    {
+      "effectiveFrom": "2025-09-16",
+      "overnightDeposit": 0.1,
+      "overnightRepo": 0.14,
+      "policyRate": 0.12,
+      "repo": 0.14
+    },
+    {
+      "effectiveFrom": "2025-12-11",
+      "overnightDeposit": 0.1,
+      "overnightRepo": 0.14,
+      "policyRate": 0.12,
+      "repo": 0.14
+    },
+    {
+      "effectiveFrom": "2026-03-20",
+      "overnightDeposit": 0.1,
+      "overnightRepo": 0.14,
+      "policyRate": 0.12,
+      "repo": 0.14
+    },
+    {
+      "effectiveFrom": "2026-05-25",
+      "overnightDeposit": 0.1,
+      "overnightRepo": 0.14,
+      "policyRate": 0.12,
+      "repo": 0.125
+    },
+    {
+      "effectiveFrom": "2026-06-24",
+      "overnightDeposit": 0.1,
+      "overnightRepo": 0.14,
+      "policyRate": 0.12,
+      "repo": 0.125
+    },
+    {
+      "effectiveFrom": "2026-08-12",
+      "overnightDeposit": 0.105,
+      "overnightRepo": 0.145,
+      "policyRate": 0.125,
+      "repo": 0.13
+    },
+    {
+      "effectiveFrom": "2026-09-17",
+      "overnightDeposit": 0.105,
+      "overnightRepo": 0.145,
+      "policyRate": 0.125,
+      "repo": 0.13
+    },
+    {
+      "effectiveFrom": "2026-11-03",
+      "overnightDeposit": 0.105,
+      "overnightRepo": 0.145,
+      "policyRate": 0.125,
+      "repo": 0.13
+    }
+  ],
+  "fetchedAt": "2026-12-05T07:51:12.444Z",
+  "source": "Монголбанк",
+  "sourceUrl": "https://www.mongolbank.mn/mn/policy-interest-rate"
+}

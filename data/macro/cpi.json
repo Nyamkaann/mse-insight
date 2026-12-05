@@ -1,0 +1,1431 @@
+{
+  "fetchedAt": "2026-12-05T07:51:13.624Z",
+  "monthly": [
+    {
+      "coreYoy": null,
+      "mom": 0.028,
+      "month": "2012-01",
+      "ulaanbaatarYoy": 0.108,
+      "yoy": 0.102,
+      "ytd": 0.028
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.025,
+      "month": "2012-02",
+      "ulaanbaatarYoy": 0.133,
+      "yoy": 0.125,
+      "ytd": 0.054
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.022,
+      "month": "2012-03",
+      "ulaanbaatarYoy": 0.173,
+      "yoy": 0.153,
+      "ytd": 0.076
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.005,
+      "month": "2012-04",
+      "ulaanbaatarYoy": 0.178,
+      "yoy": 0.16,
+      "ytd": 0.082
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.01,
+      "month": "2012-05",
+      "ulaanbaatarYoy": 0.166,
+      "yoy": 0.154,
+      "ytd": 0.092
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.005,
+      "month": "2012-06",
+      "ulaanbaatarYoy": 0.151,
+      "yoy": 0.147,
+      "ytd": 0.097
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.006,
+      "month": "2012-07",
+      "ulaanbaatarYoy": 0.149,
+      "yoy": 0.145,
+      "ytd": 0.104
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.007,
+      "month": "2012-08",
+      "ulaanbaatarYoy": 0.156,
+      "yoy": 0.149,
+      "ytd": 0.111
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.01,
+      "month": "2012-09",
+      "ulaanbaatarYoy": 0.151,
+      "yoy": 0.148,
+      "ytd": 0.122
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.006,
+      "month": "2012-10",
+      "ulaanbaatarYoy": 0.15,
+      "yoy": 0.15,
+      "ytd": 0.129
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.002,
+      "month": "2012-11",
+      "ulaanbaatarYoy": 0.142,
+      "yoy": 0.144,
+      "ytd": 0.131
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.008,
+      "month": "2012-12",
+      "ulaanbaatarYoy": 0.142,
+      "yoy": 0.14,
+      "ytd": 0.14
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.014,
+      "month": "2013-01",
+      "ulaanbaatarYoy": 0.119,
+      "yoy": 0.126,
+      "ytd": 0.014
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.01,
+      "month": "2013-02",
+      "ulaanbaatarYoy": 0.104,
+      "yoy": 0.113,
+      "ytd": 0.028
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.008,
+      "month": "2013-03",
+      "ulaanbaatarYoy": 0.083,
+      "yoy": 0.098,
+      "ytd": 0.036
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.011,
+      "month": "2013-04",
+      "ulaanbaatarYoy": 0.089,
+      "yoy": 0.104,
+      "ytd": 0.048
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.003,
+      "month": "2013-05",
+      "ulaanbaatarYoy": 0.074,
+      "yoy": 0.097,
+      "ytd": 0.051
+    },
+    {
+      "coreYoy": null,
+      "mom": -0.003,
+      "month": "2013-06",
+      "ulaanbaatarYoy": 0.065,
+      "yoy": 0.088,
+      "ytd": 0.047
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.001,
+      "month": "2013-07",
+      "ulaanbaatarYoy": 0.061,
+      "yoy": 0.083,
+      "ytd": 0.049
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.017,
+      "month": "2013-08",
+      "ulaanbaatarYoy": 0.071,
+      "yoy": 0.094,
+      "ytd": 0.067
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.014,
+      "month": "2013-09",
+      "ulaanbaatarYoy": 0.069,
+      "yoy": 0.099,
+      "ytd": 0.082
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.014,
+      "month": "2013-10",
+      "ulaanbaatarYoy": 0.085,
+      "yoy": 0.108,
+      "ytd": 0.097
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.013,
+      "month": "2013-11",
+      "ulaanbaatarYoy": 0.101,
+      "yoy": 0.12,
+      "ytd": 0.111
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.007,
+      "month": "2013-12",
+      "ulaanbaatarYoy": 0.112,
+      "yoy": 0.119,
+      "ytd": 0.119
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.017,
+      "month": "2014-01",
+      "ulaanbaatarYoy": 0.122,
+      "yoy": 0.123,
+      "ytd": 0.017
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.009,
+      "month": "2014-02",
+      "ulaanbaatarYoy": 0.12,
+      "yoy": 0.122,
+      "ytd": 0.027
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.008,
+      "month": "2014-03",
+      "ulaanbaatarYoy": 0.119,
+      "yoy": 0.124,
+      "ytd": 0.035
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.01,
+      "month": "2014-04",
+      "ulaanbaatarYoy": 0.12,
+      "yoy": 0.123,
+      "ytd": 0.046
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.015,
+      "month": "2014-05",
+      "ulaanbaatarYoy": 0.139,
+      "yoy": 0.137,
+      "ytd": 0.062
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.005,
+      "month": "2014-06",
+      "ulaanbaatarYoy": 0.151,
+      "yoy": 0.146,
+      "ytd": 0.067
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.004,
+      "month": "2014-07",
+      "ulaanbaatarYoy": 0.154,
+      "yoy": 0.149,
+      "ytd": 0.072
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.004,
+      "month": "2014-08",
+      "ulaanbaatarYoy": 0.136,
+      "yoy": 0.137,
+      "ytd": 0.077
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.007,
+      "month": "2014-09",
+      "ulaanbaatarYoy": 0.136,
+      "yoy": 0.13,
+      "ytd": 0.085
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.008,
+      "month": "2014-10",
+      "ulaanbaatarYoy": 0.127,
+      "yoy": 0.121,
+      "ytd": 0.093
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.007,
+      "month": "2014-11",
+      "ulaanbaatarYoy": 0.119,
+      "yoy": 0.115,
+      "ytd": 0.101
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.008,
+      "month": "2014-12",
+      "ulaanbaatarYoy": 0.107,
+      "yoy": 0.11,
+      "ytd": 0.11
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.007,
+      "month": "2015-01",
+      "ulaanbaatarYoy": 0.093,
+      "yoy": 0.098,
+      "ytd": 0.007
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.004,
+      "month": "2015-02",
+      "ulaanbaatarYoy": 0.085,
+      "yoy": 0.093,
+      "ytd": 0.011
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.008,
+      "month": "2015-03",
+      "ulaanbaatarYoy": 0.088,
+      "yoy": 0.093,
+      "ytd": 0.019
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.009,
+      "month": "2015-04",
+      "ulaanbaatarYoy": 0.088,
+      "yoy": 0.092,
+      "ytd": 0.029
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.004,
+      "month": "2015-05",
+      "ulaanbaatarYoy": 0.075,
+      "yoy": 0.08,
+      "ytd": 0.033
+    },
+    {
+      "coreYoy": null,
+      "mom": -0.001,
+      "month": "2015-06",
+      "ulaanbaatarYoy": 0.071,
+      "yoy": 0.073,
+      "ytd": 0.032
+    },
+    {
+      "coreYoy": null,
+      "mom": 0,
+      "month": "2015-07",
+      "ulaanbaatarYoy": 0.066,
+      "yoy": 0.069,
+      "ytd": 0.033
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.001,
+      "month": "2015-08",
+      "ulaanbaatarYoy": 0.059,
+      "yoy": 0.066,
+      "ytd": 0.034
+    },
+    {
+      "coreYoy": null,
+      "mom": -0.008,
+      "month": "2015-09",
+      "ulaanbaatarYoy": 0.039,
+      "yoy": 0.049,
+      "ytd": 0.026
+    },
+    {
+      "coreYoy": null,
+      "mom": -0.007,
+      "month": "2015-10",
+      "ulaanbaatarYoy": 0.019,
+      "yoy": 0.034,
+      "ytd": 0.019
+    },
+    {
+      "coreYoy": null,
+      "mom": 0.002,
+      "month": "2015-11",
+      "ulaanbaatarYoy": 0.019,
+      "yoy": 0.029,
+      "ytd": 0.021
+    },
+    {
+      "coreYoy": null,
+      "mom": -0.002,
+      "month": "2015-12",
+      "ulaanbaatarYoy": 0.011,
+      "yoy": 0.019,
+      "ytd": 0.019
+    },
+    {
+      "coreYoy": 0.016,
+      "mom": 0.005,
+      "month": "2016-01",
+      "ulaanbaatarYoy": 0.01,
+      "yoy": 0.017,
+      "ytd": 0.005
+    },
+    {
+      "coreYoy": 0.014,
+      "mom": 0.007,
+      "month": "2016-02",
+      "ulaanbaatarYoy": 0.016,
+      "yoy": 0.02,
+      "ytd": 0.012
+    },
+    {
+      "coreYoy": 0.014,
+      "mom": 0.005,
+      "month": "2016-03",
+      "ulaanbaatarYoy": 0.011,
+      "yoy": 0.017,
+      "ytd": 0.017
+    },
+    {
+      "coreYoy": 0.014,
+      "mom": 0.014,
+      "month": "2016-04",
+      "ulaanbaatarYoy": 0.019,
+      "yoy": 0.021,
+      "ytd": 0.031
+    },
+    {
+      "coreYoy": 0.013,
+      "mom": 0.001,
+      "month": "2016-05",
+      "ulaanbaatarYoy": 0.018,
+      "yoy": 0.018,
+      "ytd": 0.033
+    },
+    {
+      "coreYoy": 0.012,
+      "mom": -0.003,
+      "month": "2016-06",
+      "ulaanbaatarYoy": 0.012,
+      "yoy": 0.016,
+      "ytd": 0.029
+    },
+    {
+      "coreYoy": 0.017,
+      "mom": -0.006,
+      "month": "2016-07",
+      "ulaanbaatarYoy": 0.001,
+      "yoy": 0.009,
+      "ytd": 0.023
+    },
+    {
+      "coreYoy": 0.015,
+      "mom": -0.01,
+      "month": "2016-08",
+      "ulaanbaatarYoy": -0.006,
+      "yoy": -0.002,
+      "ytd": 0.012
+    },
+    {
+      "coreYoy": 0.014,
+      "mom": -0.006,
+      "month": "2016-09",
+      "ulaanbaatarYoy": -0.007,
+      "yoy": -0.001,
+      "ytd": 0.006
+    },
+    {
+      "coreYoy": 0.01,
+      "mom": -0.007,
+      "month": "2016-10",
+      "ulaanbaatarYoy": -0.008,
+      "yoy": -0.001,
+      "ytd": -0.001
+    },
+    {
+      "coreYoy": 0.015,
+      "mom": 0.005,
+      "month": "2016-11",
+      "ulaanbaatarYoy": -0.006,
+      "yoy": 0.002,
+      "ytd": 0.004
+    },
+    {
+      "coreYoy": 0.017,
+      "mom": 0.007,
+      "month": "2016-12",
+      "ulaanbaatarYoy": 0.005,
+      "yoy": 0.011,
+      "ytd": 0.011
+    },
+    {
+      "coreYoy": 0.024,
+      "mom": 0.012,
+      "month": "2017-01",
+      "ulaanbaatarYoy": 0.014,
+      "yoy": 0.019,
+      "ytd": 0.012
+    },
+    {
+      "coreYoy": 0.023,
+      "mom": 0.009,
+      "month": "2017-02",
+      "ulaanbaatarYoy": 0.014,
+      "yoy": 0.021,
+      "ytd": 0.021
+    },
+    {
+      "coreYoy": 0.03,
+      "mom": 0.009,
+      "month": "2017-03",
+      "ulaanbaatarYoy": 0.023,
+      "yoy": 0.025,
+      "ytd": 0.031
+    },
+    {
+      "coreYoy": 0.04,
+      "mom": 0.011,
+      "month": "2017-04",
+      "ulaanbaatarYoy": 0.032,
+      "yoy": 0.034,
+      "ytd": 0.041
+    },
+    {
+      "coreYoy": 0.046,
+      "mom": 0.003,
+      "month": "2017-05",
+      "ulaanbaatarYoy": 0.038,
+      "yoy": 0.037,
+      "ytd": 0.044
+    },
+    {
+      "coreYoy": 0.047,
+      "mom": -0.006,
+      "month": "2017-06",
+      "ulaanbaatarYoy": 0.034,
+      "yoy": 0.033,
+      "ytd": 0.041
+    },
+    {
+      "coreYoy": 0.042,
+      "mom": 0,
+      "month": "2017-07",
+      "ulaanbaatarYoy": 0.033,
+      "yoy": 0.034,
+      "ytd": 0.042
+    },
+    {
+      "coreYoy": 0.047,
+      "mom": 0.008,
+      "month": "2017-08",
+      "ulaanbaatarYoy": 0.054,
+      "yoy": 0.05,
+      "ytd": 0.051
+    },
+    {
+      "coreYoy": 0.055,
+      "mom": 0.002,
+      "month": "2017-09",
+      "ulaanbaatarYoy": 0.066,
+      "yoy": 0.058,
+      "ytd": 0.053
+    },
+    {
+      "coreYoy": 0.067,
+      "mom": 0.004,
+      "month": "2017-10",
+      "ulaanbaatarYoy": 0.082,
+      "yoy": 0.069,
+      "ytd": 0.057
+    },
+    {
+      "coreYoy": 0.062,
+      "mom": 0.001,
+      "month": "2017-11",
+      "ulaanbaatarYoy": 0.076,
+      "yoy": 0.065,
+      "ytd": 0.058
+    },
+    {
+      "coreYoy": 0.067,
+      "mom": 0.005,
+      "month": "2017-12",
+      "ulaanbaatarYoy": 0.072,
+      "yoy": 0.064,
+      "ytd": 0.064
+    },
+    {
+      "coreYoy": 0.077,
+      "mom": 0.014,
+      "month": "2018-01",
+      "ulaanbaatarYoy": 0.08,
+      "yoy": 0.069,
+      "ytd": 0.014
+    },
+    {
+      "coreYoy": 0.078,
+      "mom": 0.008,
+      "month": "2018-02",
+      "ulaanbaatarYoy": 0.081,
+      "yoy": 0.069,
+      "ytd": 0.022
+    },
+    {
+      "coreYoy": 0.074,
+      "mom": 0.009,
+      "month": "2018-03",
+      "ulaanbaatarYoy": 0.077,
+      "yoy": 0.066,
+      "ytd": 0.032
+    },
+    {
+      "coreYoy": 0.062,
+      "mom": 0.006,
+      "month": "2018-04",
+      "ulaanbaatarYoy": 0.067,
+      "yoy": 0.06,
+      "ytd": 0.038
+    },
+    {
+      "coreYoy": 0.058,
+      "mom": 0.006,
+      "month": "2018-05",
+      "ulaanbaatarYoy": 0.066,
+      "yoy": 0.061,
+      "ytd": 0.045
+    },
+    {
+      "coreYoy": 0.06,
+      "mom": 0.005,
+      "month": "2018-06",
+      "ulaanbaatarYoy": 0.08,
+      "yoy": 0.072,
+      "ytd": 0.05
+    },
+    {
+      "coreYoy": 0.063,
+      "mom": 0.005,
+      "month": "2018-07",
+      "ulaanbaatarYoy": 0.088,
+      "yoy": 0.077,
+      "ytd": 0.055
+    },
+    {
+      "coreYoy": 0.058,
+      "mom": -0.008,
+      "month": "2018-08",
+      "ulaanbaatarYoy": 0.064,
+      "yoy": 0.06,
+      "ytd": 0.046
+    },
+    {
+      "coreYoy": 0.057,
+      "mom": -0.001,
+      "month": "2018-09",
+      "ulaanbaatarYoy": 0.059,
+      "yoy": 0.057,
+      "ytd": 0.046
+    },
+    {
+      "coreYoy": 0.058,
+      "mom": 0.01,
+      "month": "2018-10",
+      "ulaanbaatarYoy": 0.068,
+      "yoy": 0.063,
+      "ytd": 0.056
+    },
+    {
+      "coreYoy": 0.074,
+      "mom": 0.018,
+      "month": "2018-11",
+      "ulaanbaatarYoy": 0.093,
+      "yoy": 0.081,
+      "ytd": 0.075
+    },
+    {
+      "coreYoy": 0.071,
+      "mom": 0.006,
+      "month": "2018-12",
+      "ulaanbaatarYoy": 0.097,
+      "yoy": 0.081,
+      "ytd": 0.081
+    },
+    {
+      "coreYoy": 0.058,
+      "mom": 0.006,
+      "month": "2019-01",
+      "ulaanbaatarYoy": 0.081,
+      "yoy": 0.073,
+      "ytd": 0.006
+    },
+    {
+      "coreYoy": 0.063,
+      "mom": 0.005,
+      "month": "2019-02",
+      "ulaanbaatarYoy": 0.079,
+      "yoy": 0.069,
+      "ytd": 0.005
+    },
+    {
+      "coreYoy": 0.064,
+      "mom": 0.007,
+      "month": "2019-03",
+      "ulaanbaatarYoy": 0.075,
+      "yoy": 0.067,
+      "ytd": 0.018
+    },
+    {
+      "coreYoy": 0.066,
+      "mom": 0.01,
+      "month": "2019-04",
+      "ulaanbaatarYoy": 0.078,
+      "yoy": 0.07,
+      "ytd": 0.028
+    },
+    {
+      "coreYoy": 0.067,
+      "mom": 0.014,
+      "month": "2019-05",
+      "ulaanbaatarYoy": 0.088,
+      "yoy": 0.079,
+      "ytd": 0.042
+    },
+    {
+      "coreYoy": 0.072,
+      "mom": 0.007,
+      "month": "2019-06",
+      "ulaanbaatarYoy": 0.096,
+      "yoy": 0.081,
+      "ytd": 0.049
+    },
+    {
+      "coreYoy": 0.072,
+      "mom": 0.002,
+      "month": "2019-07",
+      "ulaanbaatarYoy": 0.09,
+      "yoy": 0.077,
+      "ytd": 0.051
+    },
+    {
+      "coreYoy": 0.071,
+      "mom": 0.003,
+      "month": "2019-08",
+      "ulaanbaatarYoy": 0.106,
+      "yoy": 0.089,
+      "ytd": 0.054
+    },
+    {
+      "coreYoy": 0.066,
+      "mom": 0.001,
+      "month": "2019-09",
+      "ulaanbaatarYoy": 0.105,
+      "yoy": 0.09,
+      "ytd": 0.054
+    },
+    {
+      "coreYoy": 0.054,
+      "mom": -0.003,
+      "month": "2019-10",
+      "ulaanbaatarYoy": 0.085,
+      "yoy": 0.076,
+      "ytd": 0.051
+    },
+    {
+      "coreYoy": 0.037,
+      "mom": -0.004,
+      "month": "2019-11",
+      "ulaanbaatarYoy": 0.05,
+      "yoy": 0.052,
+      "ytd": 0.046
+    },
+    {
+      "coreYoy": 0.04,
+      "mom": 0.006,
+      "month": "2019-12",
+      "ulaanbaatarYoy": 0.05,
+      "yoy": 0.052,
+      "ytd": 0.052
+    },
+    {
+      "coreYoy": 0.042,
+      "mom": 0.009,
+      "month": "2020-01",
+      "ulaanbaatarYoy": 0.06,
+      "yoy": 0.056,
+      "ytd": 0.009
+    },
+    {
+      "coreYoy": 0.044,
+      "mom": 0.012,
+      "month": "2020-02",
+      "ulaanbaatarYoy": 0.069,
+      "yoy": 0.064,
+      "ytd": 0.021
+    },
+    {
+      "coreYoy": 0.047,
+      "mom": 0.007,
+      "month": "2020-03",
+      "ulaanbaatarYoy": 0.068,
+      "yoy": 0.064,
+      "ytd": 0.029
+    },
+    {
+      "coreYoy": 0.042,
+      "mom": -0.006,
+      "month": "2020-04",
+      "ulaanbaatarYoy": 0.053,
+      "yoy": 0.047,
+      "ytd": 0.022
+    },
+    {
+      "coreYoy": 0.042,
+      "mom": 0.001,
+      "month": "2020-05",
+      "ulaanbaatarYoy": 0.035,
+      "yoy": 0.033,
+      "ytd": 0.024
+    },
+    {
+      "coreYoy": 0.035,
+      "mom": 0.003,
+      "month": "2020-06",
+      "ulaanbaatarYoy": 0.024,
+      "yoy": 0.028,
+      "ytd": 0.027
+    },
+    {
+      "coreYoy": 0.034,
+      "mom": 0.005,
+      "month": "2020-07",
+      "ulaanbaatarYoy": 0.032,
+      "yoy": 0.034,
+      "ytd": 0.033
+    },
+    {
+      "coreYoy": 0.033,
+      "mom": -0.01,
+      "month": "2020-08",
+      "ulaanbaatarYoy": 0.017,
+      "yoy": 0.021,
+      "ytd": 0.023
+    },
+    {
+      "coreYoy": 0.038,
+      "mom": -0.003,
+      "month": "2020-09",
+      "ulaanbaatarYoy": 0.014,
+      "yoy": 0.017,
+      "ytd": 0.019
+    },
+    {
+      "coreYoy": 0.047,
+      "mom": 0.004,
+      "month": "2020-10",
+      "ulaanbaatarYoy": 0.026,
+      "yoy": 0.024,
+      "ytd": 0.023
+    },
+    {
+      "coreYoy": 0.046,
+      "mom": 0.006,
+      "month": "2020-11",
+      "ulaanbaatarYoy": 0.043,
+      "yoy": 0.035,
+      "ytd": 0.029
+    },
+    {
+      "coreYoy": 0.027,
+      "mom": -0.006,
+      "month": "2020-12",
+      "ulaanbaatarYoy": 0.019,
+      "yoy": 0.023,
+      "ytd": 0.023
+    },
+    {
+      "coreYoy": 0.026,
+      "mom": 0.01,
+      "month": "2021-01",
+      "ulaanbaatarYoy": 0.013,
+      "yoy": 0.024,
+      "ytd": 0.01
+    },
+    {
+      "coreYoy": 0.023,
+      "mom": 0.014,
+      "month": "2021-02",
+      "ulaanbaatarYoy": 0.02,
+      "yoy": 0.026,
+      "ytd": 0.024
+    },
+    {
+      "coreYoy": 0.019,
+      "mom": 0.006,
+      "month": "2021-03",
+      "ulaanbaatarYoy": 0.02,
+      "yoy": 0.025,
+      "ytd": 0.031
+    },
+    {
+      "coreYoy": 0.037,
+      "mom": 0.024,
+      "month": "2021-04",
+      "ulaanbaatarYoy": 0.06,
+      "yoy": 0.056,
+      "ytd": 0.055
+    },
+    {
+      "coreYoy": 0.041,
+      "mom": 0.007,
+      "month": "2021-05",
+      "ulaanbaatarYoy": 0.067,
+      "yoy": 0.062,
+      "ytd": 0.063
+    },
+    {
+      "coreYoy": 0.05,
+      "mom": 0.007,
+      "month": "2021-06",
+      "ulaanbaatarYoy": 0.071,
+      "yoy": 0.066,
+      "ytd": 0.07
+    },
+    {
+      "coreYoy": 0.052,
+      "mom": 0.013,
+      "month": "2021-07",
+      "ulaanbaatarYoy": 0.079,
+      "yoy": 0.074,
+      "ytd": 0.084
+    },
+    {
+      "coreYoy": 0.067,
+      "mom": 0.004,
+      "month": "2021-08",
+      "ulaanbaatarYoy": 0.091,
+      "yoy": 0.089,
+      "ytd": 0.089
+    },
+    {
+      "coreYoy": 0.067,
+      "mom": 0.003,
+      "month": "2021-09",
+      "ulaanbaatarYoy": 0.099,
+      "yoy": 0.096,
+      "ytd": 0.092
+    },
+    {
+      "coreYoy": 0.057,
+      "mom": 0.005,
+      "month": "2021-10",
+      "ulaanbaatarYoy": 0.093,
+      "yoy": 0.097,
+      "ytd": 0.097
+    },
+    {
+      "coreYoy": 0.061,
+      "mom": 0.013,
+      "month": "2021-11",
+      "ulaanbaatarYoy": 0.1,
+      "yoy": 0.105,
+      "ytd": 0.111
+    },
+    {
+      "coreYoy": 0.093,
+      "mom": 0.021,
+      "month": "2021-12",
+      "ulaanbaatarYoy": 0.148,
+      "yoy": 0.134,
+      "ytd": 0.134
+    },
+    {
+      "coreYoy": 0.106,
+      "mom": 0.02,
+      "month": "2022-01",
+      "ulaanbaatarYoy": 0.166,
+      "yoy": 0.146,
+      "ytd": 0.02
+    },
+    {
+      "coreYoy": 0.12,
+      "mom": 0.011,
+      "month": "2022-02",
+      "ulaanbaatarYoy": 0.155,
+      "yoy": 0.142,
+      "ytd": 0.031
+    },
+    {
+      "coreYoy": 0.122,
+      "mom": 0.008,
+      "month": "2022-03",
+      "ulaanbaatarYoy": 0.158,
+      "yoy": 0.144,
+      "ytd": 0.04
+    },
+    {
+      "coreYoy": 0.125,
+      "mom": 0.024,
+      "month": "2022-04",
+      "ulaanbaatarYoy": 0.152,
+      "yoy": 0.144,
+      "ytd": 0.064
+    },
+    {
+      "coreYoy": 0.128,
+      "mom": 0.014,
+      "month": "2022-05",
+      "ulaanbaatarYoy": 0.162,
+      "yoy": 0.151,
+      "ytd": 0.079
+    },
+    {
+      "coreYoy": 0.127,
+      "mom": 0.015,
+      "month": "2022-06",
+      "ulaanbaatarYoy": 0.169,
+      "yoy": 0.161,
+      "ytd": 0.095
+    },
+    {
+      "coreYoy": 0.129,
+      "mom": 0.01,
+      "month": "2022-07",
+      "ulaanbaatarYoy": 0.159,
+      "yoy": 0.157,
+      "ytd": 0.106
+    },
+    {
+      "coreYoy": 0.123,
+      "mom": -0.009,
+      "month": "2022-08",
+      "ulaanbaatarYoy": 0.148,
+      "yoy": 0.144,
+      "ytd": 0.097
+    },
+    {
+      "coreYoy": 0.124,
+      "mom": -0.002,
+      "month": "2022-09",
+      "ulaanbaatarYoy": 0.14,
+      "yoy": 0.138,
+      "ytd": 0.095
+    },
+    {
+      "coreYoy": 0.137,
+      "mom": 0.013,
+      "month": "2022-10",
+      "ulaanbaatarYoy": 0.146,
+      "yoy": 0.145,
+      "ytd": 0.109
+    },
+    {
+      "coreYoy": 0.141,
+      "mom": 0.011,
+      "month": "2022-11",
+      "ulaanbaatarYoy": 0.145,
+      "yoy": 0.145,
+      "ytd": 0.121
+    },
+    {
+      "coreYoy": 0.129,
+      "mom": 0.01,
+      "month": "2022-12",
+      "ulaanbaatarYoy": 0.129,
+      "yoy": 0.132,
+      "ytd": 0.132
+    },
+    {
+      "coreYoy": 0.123,
+      "mom": 0.012,
+      "month": "2023-01",
+      "ulaanbaatarYoy": 0.12,
+      "yoy": 0.123,
+      "ytd": 0.012
+    },
+    {
+      "coreYoy": 0.113,
+      "mom": 0.012,
+      "month": "2023-02",
+      "ulaanbaatarYoy": 0.121,
+      "yoy": 0.122,
+      "ytd": 0.024
+    },
+    {
+      "coreYoy": 0.115,
+      "mom": 0.01,
+      "month": "2023-03",
+      "ulaanbaatarYoy": 0.121,
+      "yoy": 0.122,
+      "ytd": 0.034
+    },
+    {
+      "coreYoy": 0.103,
+      "mom": 0.013,
+      "month": "2023-04",
+      "ulaanbaatarYoy": 0.109,
+      "yoy": 0.113,
+      "ytd": 0.048
+    },
+    {
+      "coreYoy": 0.098,
+      "mom": 0.013,
+      "month": "2023-05",
+      "ulaanbaatarYoy": 0.108,
+      "yoy": 0.113,
+      "ytd": 0.061
+    },
+    {
+      "coreYoy": 0.093,
+      "mom": 0.01,
+      "month": "2023-06",
+      "ulaanbaatarYoy": 0.104,
+      "yoy": 0.106,
+      "ytd": 0.071
+    },
+    {
+      "coreYoy": 0.089,
+      "mom": -0.003,
+      "month": "2023-07",
+      "ulaanbaatarYoy": 0.094,
+      "yoy": 0.092,
+      "ytd": 0.068
+    },
+    {
+      "coreYoy": 0.09,
+      "mom": -0.002,
+      "month": "2023-08",
+      "ulaanbaatarYoy": 0.1,
+      "yoy": 0.1,
+      "ytd": 0.066
+    },
+    {
+      "coreYoy": 0.086,
+      "mom": -0.002,
+      "month": "2023-09",
+      "ulaanbaatarYoy": 0.102,
+      "yoy": 0.101,
+      "ytd": 0.065
+    },
+    {
+      "coreYoy": 0.079,
+      "mom": 0.003,
+      "month": "2023-10",
+      "ulaanbaatarYoy": 0.094,
+      "yoy": 0.09,
+      "ytd": 0.067
+    },
+    {
+      "coreYoy": 0.077,
+      "mom": 0.008,
+      "month": "2023-11",
+      "ulaanbaatarYoy": 0.094,
+      "yoy": 0.086,
+      "ytd": 0.075
+    },
+    {
+      "coreYoy": 0.071,
+      "mom": 0.004,
+      "month": "2023-12",
+      "ulaanbaatarYoy": 0.086,
+      "yoy": 0.079,
+      "ytd": 0.079
+    },
+    {
+      "coreYoy": 0.057,
+      "mom": 0.008,
+      "month": "2024-01",
+      "ulaanbaatarYoy": 0.072,
+      "yoy": 0.067,
+      "ytd": 0.008
+    },
+    {
+      "coreYoy": 0.057,
+      "mom": 0.006,
+      "month": "2024-02",
+      "ulaanbaatarYoy": 0.063,
+      "yoy": 0.063,
+      "ytd": 0.014
+    },
+    {
+      "coreYoy": 0.056,
+      "mom": 0.008,
+      "month": "2024-03",
+      "ulaanbaatarYoy": 0.06,
+      "yoy": 0.062,
+      "ytd": 0.022
+    },
+    {
+      "coreYoy": 0.052,
+      "mom": 0.008,
+      "month": "2024-04",
+      "ulaanbaatarYoy": 0.052,
+      "yoy": 0.057,
+      "ytd": 0.03
+    },
+    {
+      "coreYoy": 0.05,
+      "mom": 0.005,
+      "month": "2024-05",
+      "ulaanbaatarYoy": 0.047,
+      "yoy": 0.051,
+      "ytd": 0.035
+    },
+    {
+      "coreYoy": 0.05,
+      "mom": 0.003,
+      "month": "2024-06",
+      "ulaanbaatarYoy": 0.04,
+      "yoy": 0.046,
+      "ytd": 0.039
+    },
+    {
+      "coreYoy": 0.055,
+      "mom": 0,
+      "month": "2024-07",
+      "ulaanbaatarYoy": 0.044,
+      "yoy": 0.051,
+      "ytd": 0.039
+    },
+    {
+      "coreYoy": 0.064,
+      "mom": 0.009,
+      "month": "2024-08",
+      "ulaanbaatarYoy": 0.058,
+      "yoy": 0.061,
+      "ytd": 0.049
+    },
+    {
+      "coreYoy": 0.068,
+      "mom": 0,
+      "month": "2024-09",
+      "ulaanbaatarYoy": 0.06,
+      "yoy": 0.063,
+      "ytd": 0.049
+    },
+    {
+      "coreYoy": 0.074,
+      "mom": 0.005,
+      "month": "2024-10",
+      "ulaanbaatarYoy": 0.064,
+      "yoy": 0.066,
+      "ytd": 0.054
+    },
+    {
+      "coreYoy": 0.072,
+      "mom": 0.016,
+      "month": "2024-11",
+      "ulaanbaatarYoy": 0.071,
+      "yoy": 0.074,
+      "ytd": 0.071
+    },
+    {
+      "coreYoy": 0.082,
+      "mom": 0.012,
+      "month": "2024-12",
+      "ulaanbaatarYoy": 0.083,
+      "yoy": 0.084,
+      "ytd": 0.084
+    },
+    {
+      "coreYoy": 0.087,
+      "mom": 0.011,
+      "month": "2025-01",
+      "ulaanbaatarYoy": 0.088,
+      "yoy": 0.087,
+      "ytd": 0.011
+    },
+    {
+      "coreYoy": 0.092,
+      "mom": 0.014,
+      "month": "2025-02",
+      "ulaanbaatarYoy": 0.103,
+      "yoy": 0.096,
+      "ytd": 0.025
+    },
+    {
+      "coreYoy": 0.089,
+      "mom": 0.003,
+      "month": "2025-03",
+      "ulaanbaatarYoy": 0.101,
+      "yoy": 0.091,
+      "ytd": 0.029
+    },
+    {
+      "coreYoy": 0.088,
+      "mom": 0.003,
+      "month": "2025-04",
+      "ulaanbaatarYoy": 0.098,
+      "yoy": 0.086,
+      "ytd": 0.032
+    },
+    {
+      "coreYoy": 0.086,
+      "mom": 0.002,
+      "month": "2025-05",
+      "ulaanbaatarYoy": 0.094,
+      "yoy": 0.083,
+      "ytd": null
+    },
+    {
+      "coreYoy": 0.082,
+      "mom": 0.002,
+      "month": "2025-06",
+      "ulaanbaatarYoy": 0.094,
+      "yoy": 0.082,
+      "ytd": null
+    },
+    {
+      "coreYoy": 0.077,
+      "mom": -0.001,
+      "month": "2025-07",
+      "ulaanbaatarYoy": 0.093,
+      "yoy": 0.081,
+      "ytd": null
+    },
+    {
+      "coreYoy": 0.072,
+      "mom": 0.016,
+      "month": "2025-08",
+      "ulaanbaatarYoy": 0.098,
+      "yoy": 0.088,
+      "ytd": null
+    },
+    {
+      "coreYoy": 0.07,
+      "mom": 0.002,
+      "month": "2025-09",
+      "ulaanbaatarYoy": 0.099,
+      "yoy": 0.09,
+      "ytd": null
+    },
+    {
+      "coreYoy": 0.067,
+      "mom": 0.006,
+      "month": "2025-10",
+      "ulaanbaatarYoy": 0.099,
+      "yoy": 0.092,
+      "ytd": null
+    },
+    {
+      "coreYoy": 0.069,
+      "mom": 0.006,
+      "month": "2025-11",
+      "ulaanbaatarYoy": 0.087,
+      "yoy": 0.082,
+      "ytd": null
+    },
+    {
+      "coreYoy": 0.059,
+      "mom": 0.006,
+      "month": "2025-12",
+      "ulaanbaatarYoy": 0.076,
+      "yoy": 0.075,
+      "ytd": null
+    },
+    {
+      "coreYoy": 0.052,
+      "mom": 0.011,
+      "month": "2026-01",
+      "ulaanbaatarYoy": 0.075,
+      "yoy": 0.075,
+      "ytd": null
+    },
+    {
+      "coreYoy": 0.042,
+      "mom": 0.005,
+      "month": "2026-02",
+      "ulaanbaatarYoy": 0.06,
+      "yoy": 0.065,
+      "ytd": null
+    },
+    {
+      "coreYoy": 0.048,
+      "mom": 0.012,
+      "month": "2026-03",
+      "ulaanbaatarYoy": 0.073,
+      "yoy": 0.074,
+      "ytd": null
+    },
+    {
+      "coreYoy": 0.057,
+      "mom": 0.028,
+      "month": "2026-04",
+      "ulaanbaatarYoy": 0.101,
+      "yoy": 0.101,
+      "ytd": null
+    },
+    {
+      "coreYoy": 0.058,
+      "mom": 0.012,
+      "month": "2026-05",
+      "ulaanbaatarYoy": 0.11,
+      "yoy": 0.112,
+      "ytd": null
+    },
+    {
+      "coreYoy": 0.062,
+      "mom": 0.01,
+      "month": "2026-06",
+      "ulaanbaatarYoy": 0.123,
+      "yoy": 0.12,
+      "ytd": null
+    },
+    {
+      "coreYoy": 0.069,
+      "mom": 0.009,
+      "month": "2026-07",
+      "ulaanbaatarYoy": 0.13,
+      "yoy": 0.13,
+      "ytd": null
+    },
+    {
+      "coreYoy": 0.069,
+      "mom": 0.011,
+      "month": "2026-08",
+      "ulaanbaatarYoy": 0.116,
+      "yoy": 0.124,
+      "ytd": null
+    },
+    {
+      "coreYoy": 0.072,
+      "mom": 0.006,
+      "month": "2026-09",
+      "ulaanbaatarYoy": 0.119,
+      "yoy": 0.129,
+      "ytd": null
+    },
+    {
+      "coreYoy": 0.074,
+      "mom": 0.011,
+      "month": "2026-10",
+      "ulaanbaatarYoy": 0.121,
+      "yoy": 0.134,
+      "ytd": null
+    }
+  ],
+  "source": "Монголбанк (ҮСХ)",
+  "sourceUrl": "https://www.mongolbank.mn/mn/inflation"
+}

@@ -1,0 +1,73 @@
+{
+  "jobs": {
+    "compute": {
+      "lastRun": "2026-12-05T08:07:56.727Z",
+      "lastSuccess": "2026-12-05T08:07:56.727Z",
+      "ok": true,
+      "sources": {
+        "metrics": {
+          "at": "2026-12-05T08:07:56.664Z",
+          "changed": true,
+          "ok": true,
+          "records": 26
+        }
+      }
+    },
+    "daily": {
+      "lastRun": "2026-12-05T07:55:10.412Z",
+      "lastSuccess": "2026-12-05T07:55:10.412Z",
+      "ok": true,
+      "sources": {
+        "disclosures": {
+          "at": "2026-12-05T07:51:33.148Z",
+          "changed": true,
+          "ok": true,
+          "records": 2213
+        },
+        "dividends": {
+          "at": "2026-12-05T07:54:22.336Z",
+          "changed": true,
+          "ok": true,
+          "records": 36
+        },
+        "fx": {
+          "at": "2026-12-05T07:51:26.368Z",
+          "changed": true,
+          "ok": true,
+          "records": 2165
+        },
+        "securities": {
+          "at": "2026-12-05T07:51:32.627Z",
+          "changed": true,
+          "ok": true,
+          "records": 277
+        }
+      }
+    },
+    "weekly": {
+      "lastRun": "2026-12-05T07:51:14.306Z",
+      "lastSuccess": "2026-12-05T07:51:14.306Z",
+      "ok": true,
+      "sources": {
+        "depositRate": {
+          "at": "2026-12-05T07:51:13.633Z",
+          "changed": true,
+          "ok": true,
+          "records": 142
+        },
+        "inflation": {
+          "at": "2026-12-05T07:51:12.452Z",
+          "changed": true,
+          "ok": true,
+          "records": 178
+        },
+        "policyRate": {
+          "at": "2026-12-05T07:51:12.332Z",
+          "changed": true,
+          "ok": true,
+          "records": 52
+        }
+      }
+    }
+  }
+}
