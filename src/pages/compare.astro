@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SampleBanner from '@/components/ui/SampleBanner.astro';
-import Skeleton from '@/components/ui/Skeleton.astro';
 import EmptyState from '@/components/ui/EmptyState.astro';
 import CompareView from '@/components/compare/CompareView';
 import { loadMetrics } from '@/lib/data/load';
@@ -20,11 +19,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
     </header>
     {metrics?.sample && <SampleBanner />}
     {metrics?.rows.length ? (
-      <CompareView client:only="react" rows={metrics.rows} basePath={basePath}>
-        <div slot="fallback" class="glass rounded-2xl p-5">
-          <Skeleton lines={6} />
-        </div>
-      </CompareView>
+      <CompareView client:load rows={metrics.rows} basePath={basePath} />
     ) : (
       <EmptyState title="Харьцуулах өгөгдөл алга" />
     )}

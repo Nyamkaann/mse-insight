@@ -1,5 +1,7 @@
 ---
 import '@fontsource-variable/montserrat';
+import montserratCyrillic from '@fontsource-variable/montserrat/files/montserrat-cyrillic-wght-normal.woff2?url';
+import montserratLatin from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url';
 import '@fontsource-variable/jetbrains-mono';
 import '@/styles/global.css';
 import { ClientRouter } from 'astro:transitions';
@@ -34,6 +36,8 @@ const isActive = (href: string) =>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={description} />
     <meta name="color-scheme" content="dark light" />
+    <link rel="preload" as="font" type="font/woff2" href={montserratCyrillic} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={montserratLatin} crossorigin />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <title>{fullTitle}</title>
     <script is:inline>

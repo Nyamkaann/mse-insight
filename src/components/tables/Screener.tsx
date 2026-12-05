@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import {
   createSortedRowModel,
   flexRender,
@@ -54,8 +54,12 @@ type Features = typeof features;
 
 const COLORED: MetricKey[] = ['change1d', 'epsGrowth', 'return6m', 'return12m'];
 
-function readUrl(): { filters: Filters; cols: MetricKey[]; sorting: SortingState } {
-  const p = new URLSearchParams(window.location.search);
+export function readUrl(search: string): {
+  filters: Filters;
+  cols: MetricKey[];
+  sorting: SortingState;
+} {
+  const p = new URLSearchParams(search);
   const valid = new Set<string>(METRICS.map((m) => m.key));
   const cols =
     (p
@@ -124,16 +128,38 @@ function valueClass(key: MetricKey, v: number | null): string {
   return d === 'up' ? 'text-up' : d === 'down' ? 'text-down' : '';
 }
 
-export default function Screener({ rows, sectors, basePath }: Props) {
-  // client:only тул анхны state-ийг URL-ээс шууд уншина (share хийсэн линк сэргээгдэнэ)
-  const [initial] = useState(readUrl);
+// Хуудас ачаалагдах үеийн query-г нэг удаа барина (state → URL бичсэн ч дахин mount хийхгүй)
+let initialSearch: string | null = null;
+const getInitialSearch = () => (initialSearch ??= window.location.search);
+const noopSubscribe = () => () => {};
+
+/**
+ * Server дээр анхдагч шүүлтүүрээр render хийнэ (layout shift-гүй). Browser дээр URL-д параметр байвал
+ * hydration-ий дараа түүгээр нь дахин mount хийнэ (share хийсэн линк сэргээгдэнэ).
+ */
+export default function Screener(props: Props) {
+  const search = useSyncExternalStore(noopSubscribe, getInitialSearch, () => '');
+  return <ScreenerInner key={search} initial={readUrl(search)} {...props} />;
+}
+
+function ScreenerInner({
+  rows,
+  sectors,
+  basePath,
+  initial,
+}: Props & { initial: ReturnType<typeof readUrl> }) {
   const [filters, setFilters] = useState<Filters>(initial.filters);
   const [cols, setCols] = useState<MetricKey[]>(initial.cols);
   const [sorting, setSorting] = useState<SortingState>(initial.sorting);
   const [selected, setSelected] = useState<string[]>([]);
 
-  // state → URL
+  // state → URL (mount үед бичихгүй: state нь URL-тэй аль хэдийн ижил)
+  const mounted = useRef(false);
   useEffect(() => {
+    if (!mounted.current) {
+      mounted.current = true;
+      return;
+    }
     writeUrl(filters, cols, sorting);
   }, [filters, cols, sorting]);
 

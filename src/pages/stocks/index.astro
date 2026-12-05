@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SampleBanner from '@/components/ui/SampleBanner.astro';
-import Skeleton from '@/components/ui/Skeleton.astro';
 import EmptyState from '@/components/ui/EmptyState.astro';
 import Screener from '@/components/tables/Screener';
 import { loadMetrics } from '@/lib/data/load';
@@ -28,11 +27,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
     </header>
     {metrics?.sample && <SampleBanner />}
     {rows.length ? (
-      <Screener client:only="react" rows={rows} sectors={sectors} basePath={basePath}>
-        <div slot="fallback" class="glass rounded-2xl p-5">
-          <Skeleton lines={8} label="Хүснэгт ачаалж байна" />
-        </div>
-      </Screener>
+      <Screener client:load rows={rows} sectors={sectors} basePath={basePath} />
     ) : (
       <EmptyState
         title="Үзүүлэлт тооцоогүй байна"

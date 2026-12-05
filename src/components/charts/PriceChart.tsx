@@ -163,7 +163,7 @@ export default function PriceChart({ bars, ticker }: { bars: CompactBar[]; ticke
       <div
         ref={el}
         className="h-72 w-full sm:h-96"
-        role="img"
+        role="group"
         aria-label={`${ticker} ханшийн график, ${visible[0]?.[0] ?? ''}–${visible.at(-1)?.[0] ?? ''}${change !== null ? `, өөрчлөлт ${formatPercent(change, { signed: true })}` : ''}`}
       />
     </div>

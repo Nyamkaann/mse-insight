@@ -72,7 +72,7 @@ export default function RatesChart({ series }: { series: RateSeries[] }) {
       <div
         ref={el}
         className="h-72 w-full"
-        role="img"
+        role="group"
         aria-label={`Хүү, инфляци, ногдол ашгийн өгөөжийн харьцуулалт: ${series.map((s) => `${s.label} ${s.points.at(-1) ? `${(s.points.at(-1)!.value * 100).toFixed(1)}%` : '—'}`).join(', ')}`}
       />
       <ul className="flex flex-wrap gap-4 text-xs text-fg-muted">

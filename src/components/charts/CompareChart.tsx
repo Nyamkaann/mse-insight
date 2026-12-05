@@ -59,7 +59,7 @@ export default function CompareChart({ series }: { series: CompareSeries[] }) {
     <div
       ref={el}
       className="h-72 w-full sm:h-80"
-      role="img"
+      role="group"
       aria-label={`Харьцуулсан ханшийн график (эхлэл = 100): ${series.map((s) => `${s.ticker} ${s.points.at(-1)?.value.toFixed(0) ?? '—'}`).join(', ')}`}
     />
   );

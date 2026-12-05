@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import type { StockMetricsRow } from '@/lib/data/schemas';
 import { bestIndices, normalizeTo100 } from '@/lib/core/metrics';
 import { formatMetric, METRIC_BY_KEY, type MetricKey } from '@/lib/metric-defs';
@@ -33,8 +33,8 @@ const RANGES = [
 ] as const;
 const YEARS: Record<Range, number> = { '1y': 1, '3y': 3, '5y': 5 };
 
-function readTickers(valid: Set<string>): string[] {
-  const t = new URLSearchParams(window.location.search).get('t') ?? '';
+function readTickers(search: string, valid: Set<string>): string[] {
+  const t = new URLSearchParams(search).get('t') ?? '';
   return [
     ...new Set(
       t
@@ -46,16 +46,28 @@ function readTickers(valid: Set<string>): string[] {
   ].slice(0, MAX);
 }
 
-export default function CompareView({
+let initialSearch: string | null = null;
+const getInitialSearch = () => (initialSearch ??= window.location.search);
+const noopSubscribe = () => () => {};
+
+/** Server дээр анхдагч (үнэлгээгээр топ 3) хувьцаагаар render хийж, browser дээр ?t=-ээр дахин mount хийнэ */
+export default function CompareView(props: { rows: StockMetricsRow[]; basePath: string }) {
+  const search = useSyncExternalStore(noopSubscribe, getInitialSearch, () => '');
+  return <CompareViewInner key={search} search={search} {...props} />;
+}
+
+function CompareViewInner({
+  search,
   rows,
   basePath,
 }: {
+  search: string;
   rows: StockMetricsRow[];
   basePath: string;
 }) {
   const byTicker = useMemo(() => new Map(rows.map((r) => [r.ticker, r])), [rows]);
   const [tickers, setTickers] = useState<string[]>(() => {
-    const t = readTickers(new Set(byTicker.keys()));
+    const t = readTickers(search, new Set(byTicker.keys()));
     return t.length ? t : rows.slice(0, 3).map((r) => r.ticker);
   });
   const [range, setRange] = useState<Range>('1y');
@@ -63,7 +75,16 @@ export default function CompareView({
   const [adding, setAdding] = useState('');
 
   useEffect(() => {
-    window.history.replaceState(null, '', `${window.location.pathname}?t=${tickers.join(',')}`);
+    if (
+      search ||
+      tickers.join(',') !==
+        rows
+          .slice(0, 3)
+          .map((r) => r.ticker)
+          .join(',')
+    ) {
+      window.history.replaceState(null, '', `${window.location.pathname}?t=${tickers.join(',')}`);
+    }
     const missing = tickers.filter((t) => !weekly[t]);
     if (!missing.length) return;
     let cancelled = false;
@@ -81,7 +102,7 @@ export default function CompareView({
     return () => {
       cancelled = true;
     };
-  }, [tickers, weekly, basePath]);
+  }, [tickers, weekly, basePath, rows, search]);
 
   const series: CompareSeries[] = useMemo(() => {
     const loaded = tickers.map((t) => ({ t, pts: weekly[t] ?? [] })).filter((x) => x.pts.length);
@@ -170,17 +191,24 @@ export default function CompareView({
             size="sm"
           />
         </div>
-        {series.length ? <CompareChart series={series} /> : <div className="skeleton h-72" />}
+        {series.length ? (
+          <CompareChart series={series} />
+        ) : (
+          <div className="skeleton h-72 sm:h-80" />
+        )}
       </section>
 
       <section className="glass overflow-x-auto rounded-2xl" aria-labelledby="cmp-table">
         <h2 id="cmp-table" className="px-5 pt-4 text-base font-semibold">
           Үзүүлэлтүүд
         </h2>
-        <table className="mt-2 w-full text-sm">
+        <table className="mt-2 w-full min-w-[640px] table-fixed text-sm">
           <thead>
             <tr className="border-b border-border">
-              <th scope="col" className="px-5 py-2.5 text-left text-xs font-semibold text-fg-muted">
+              <th
+                scope="col"
+                className="w-56 px-5 py-2.5 text-left text-xs font-semibold text-fg-muted"
+              >
                 Үзүүлэлт
               </th>
               {selectedRows.map((r) => (

@@ -56,18 +56,25 @@
 }
 
 @layer components {
-  /* Арын mesh gradient + noise. Нэг fixed давхарга, scroll үед дахин зурагдахгүй. */
+  /* Арын mesh gradient + noise. Хөдөлгөөн нь зөвхөн transform (compositor) тул дэлгэцийг дахин зурахгүй. */
   .app-bg {
     position: fixed;
     inset: 0;
     z-index: -1;
+    overflow: hidden;
     pointer-events: none;
+    background: var(--bg);
+  }
+  .app-bg::before {
+    content: '';
+    position: absolute;
+    inset: -8%;
     background:
       radial-gradient(40rem 30rem at 15% 10%, var(--bg-mesh-1), transparent 70%),
       radial-gradient(36rem 28rem at 85% 20%, var(--bg-mesh-2), transparent 70%),
-      radial-gradient(44rem 32rem at 50% 100%, var(--bg-mesh-3), transparent 70%), var(--bg);
-    background-size: 120% 120%;
+      radial-gradient(44rem 32rem at 50% 100%, var(--bg-mesh-3), transparent 70%);
     animation: mesh-drift 40s ease-in-out infinite alternate;
+    will-change: transform;
   }
   .app-bg::after {
     content: '';
@@ -168,10 +175,10 @@
 
 @keyframes mesh-drift {
   from {
-    background-position: 0% 0%;
+    transform: translate3d(-3%, -2%, 0);
   }
   to {
-    background-position: 100% 100%;
+    transform: translate3d(3%, 2%, 0);
   }
 }
 @keyframes flash-up {

@@ -186,7 +186,7 @@ function verdict(
           title="Үндсэн үзүүлэлт"
           subtitle={row.basis.ttm ? `Тайлан: ${row.basis.ttm} · Ханш: ${row.priceDate}` : undefined}
         >
-          <MetricGrid client:visible row={row} keys={KEY_METRICS} />
+          <MetricGrid client:idle row={row} keys={KEY_METRICS} />
         </GlassPanel>
 
         <div class="grid gap-6 lg:grid-cols-2">
