@@ -28,7 +28,8 @@
     "compute:metrics": "tsx scripts/jobs/compute-metrics.ts",
     "backfill:dividends": "tsx scripts/jobs/backfill-dividends.ts",
     "compute:scores": "tsx scripts/jobs/compute-scores.ts",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "verify:data": "tsx scripts/jobs/verify-data.ts"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
