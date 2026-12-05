@@ -1,94 +1,22 @@
 {
   "currency": "MNT",
-  "fetchedAt": "2026-12-04T05:05:00.000Z",
+  "fetchedAt": "2026-12-05T15:02:03.000Z",
   "periods": [
     {
-      "dps": 119.21000000000001,
-      "netIncome": 3687878303,
-      "period": "FY2020",
-      "periodEnd": "2020-12-31",
-      "publishedAt": "2021-02-19",
-      "revenue": 11081995037,
-      "sharesOutstanding": 9281000,
-      "totalAssets": 57058481750,
-      "totalDebt": 46451500984,
-      "totalEquity": 8390581758
-    },
-    {
-      "dps": 125.13000000000001,
-      "netIncome": 3870966004,
-      "period": "FY2021",
-      "periodEnd": "2021-12-31",
-      "publishedAt": "2022-02-23",
-      "revenue": 11777161497,
-      "sharesOutstanding": 9281000,
-      "totalAssets": 93079181666,
-      "totalDebt": 79623491405,
-      "totalEquity": 11100257961
-    },
-    {
-      "dps": 0,
-      "netIncome": 1187163802,
-      "period": "FY2022",
-      "periodEnd": "2022-12-31",
-      "publishedAt": "2023-02-22",
-      "revenue": 10423558890,
-      "sharesOutstanding": 9281000,
-      "totalAssets": 90857847412,
-      "totalDebt": 76841863012,
-      "totalEquity": 11931272622
-    },
-    {
-      "dps": 0,
-      "netIncome": -416327411,
-      "period": "FY2023",
-      "periodEnd": "2023-12-31",
-      "publishedAt": "2024-02-18",
-      "revenue": 10714978669,
-      "sharesOutstanding": 9281000,
-      "totalAssets": 94573623976,
-      "totalDebt": 80790784808,
-      "totalEquity": 11639843435
-    },
-    {
-      "dps": 75.29,
-      "netIncome": 2329327842,
-      "period": "FY2024",
-      "periodEnd": "2024-12-31",
-      "publishedAt": "2025-02-22",
-      "revenue": 9841935802,
-      "sharesOutstanding": 9281000,
-      "totalAssets": 76638879183,
-      "totalDebt": 61400119098,
-      "totalEquity": 13270372924
-    },
-    {
-      "dps": 76.47,
-      "netIncome": 2365621673,
-      "period": "FY2025",
-      "periodEnd": "2025-12-31",
-      "publishedAt": "2026-02-20",
-      "revenue": 9814272243,
-      "sharesOutstanding": 9281000,
-      "totalAssets": 95412028954,
-      "totalDebt": 78522866411,
-      "totalEquity": 14926308095
-    },
-    {
       "dps": null,
-      "netIncome": 947066049,
-      "period": "2026H1",
-      "periodEnd": "2026-06-30",
-      "publishedAt": "2026-07-20",
-      "revenue": 5242531880,
-      "sharesOutstanding": 9281000,
-      "totalAssets": 105532663039,
-      "totalDebt": 89557848568,
-      "totalEquity": 15399841119
+      "netIncome": 174144582400,
+      "period": "2024H1",
+      "periodEnd": "2024-06-30",
+      "publishedAt": "2024-07-19",
+      "revenue": 686909081800,
+      "sharesOutstanding": null,
+      "totalAssets": 12626035923400,
+      "totalDebt": null,
+      "totalEquity": 1398964265100
     }
   ],
-  "sample": true,
-  "source": "ЖИШЭЭ ӨГӨГДӨЛ (бодит биш)",
-  "sourceUrl": "https://github.com/mse-insight#sample-data",
+  "sample": false,
+  "source": "Монголын хөрөнгийн бирж (компанийн санхүүгийн тайлан)",
+  "sourceUrl": "https://mse.mn/uploads/finance/",
   "ticker": "TDB"
 }

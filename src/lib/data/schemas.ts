@@ -146,7 +146,8 @@ export const financialPeriod = z.object({
   totalAssets: z.number().nullable(),
   totalEquity: z.number().nullable(),
   totalDebt: z.number().nullable(),
-  sharesOutstanding: z.number().positive(),
+  /** Тайланд эсвэл бусад бодит эх сурвалжид олдоогүй бол null (зах зээлийн үнэлгээ, EPS тооцохгүй) */
+  sharesOutstanding: z.number().positive().nullable(),
   /** Тухайн үеийн нэгж хувьцаанд ногдох ногдол ашиг ₮ */
   dps: z.number().nonnegative().nullable(),
 });

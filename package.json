@@ -31,7 +31,9 @@
     "test:e2e": "playwright test",
     "verify:data": "tsx scripts/jobs/verify-data.ts",
     "import:prices": "python3 scripts/py/import_prices.py prices imports/prices && pnpm compute:metrics && pnpm compute:scores && pnpm verify:data",
-    "test:py": "python3 -m unittest discover -s scripts/py"
+    "test:py": "python3 -m unittest discover -s scripts/py",
+    "fetch:reports": "python3 scripts/py/fetch_reports.py",
+    "build:financials": "python3 scripts/py/build_financials.py && tsx scripts/jobs/enrich-financials.ts && pnpm compute:metrics && pnpm compute:scores && pnpm verify:data"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",

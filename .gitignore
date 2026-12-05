@@ -10,5 +10,9 @@ playwright-report/
 test-results/
 
 # Гараар импортлох түүхий CSV (импортын үр дүн data/-д хадгалагдана)
-imports/**/*.csv
+imports/prices/*.csv
+imports/financials/**/*.pdf
 __pycache__/
+
+# Татсан тайлангийн PDF кэш
+.cache/

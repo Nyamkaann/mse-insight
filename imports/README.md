@@ -44,3 +44,25 @@ TOP-20 индекс: `Огноо,value` баганатай CSV → `python3 scri
 - Жишээ (sample) ханшийг бүхэлд нь солино. Бодит ханштай бол огноогоор нэгтгэнэ.
 - Алдаатай мөр (огноо, тоо, OHLC зөрчил) байвал тухайн файлыг огт бичихгүй, мөрийн дугаартай алдаа хэвлэнэ.
 - `securities.json`-д бүртгэлгүй тикерийг алгасна (`--allow-unknown`).
+
+---
+
+# Санхүүгийн тайлан
+
+Тайланг `pnpm fetch:reports` (нэг удаа, mse.mn/uploads) татаж, `pnpm build:financials` задална.
+PDF уншихад `pip install -r scripts/py/requirements.txt` хэрэгтэй.
+
+Скан зураг хэлбэрийн тайлан эсвэл 2025H2-оос хойшхи шинэ тайланг (MSE-ийн шинэ системд URL нь
+санамсаргүй) дараах хоёр аргаар нэмнэ:
+
+1. **PDF:** `imports/financials/{TICKER}/{YYYY}Q{2|4}.pdf` (Q2 = хагас жил, Q4 = жил). Тексттэй PDF байх ёстой.
+2. **CSV (скан тайланд):** `imports/financials/*.csv`
+
+   ```csv
+   ticker,period,revenue,netIncome,totalAssets,totalEquity,totalDebt,unit,source
+   APU,FY2025,"1,512,000,000","210,000,000","1,300,000,000","900,000,000","80,000,000",1000,https://issuers.mse.mn/uploads/...
+   ```
+
+   `unit` = тайлангийн нэгж (1, 1000 эсвэл 1000000). Хөрөнгө ≈ өр + өмч шалгалтад тэнцэхгүй мөрийг хүлээж авахгүй.
+
+Хувьцааны тоо олдохгүй компанид `config/shares.json`-д `{"TDB": {"shares": 123, "source": "URL"}}` гэж нэмнэ.

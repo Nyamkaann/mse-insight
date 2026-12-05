@@ -69,6 +69,9 @@ const reports = disclosures.filter((d) => d.categoryId === 9).slice(0, 6);
 
 const bars: CompactBar[] = (prices?.bars ?? []).map((b) => [b.d, b.o, b.h, b.l, b.c, b.v, b.val]);
 const isSample = prices?.sample === true || fin?.sample === true;
+const sampleWhat = [prices?.sample && 'ханш', fin?.sample && 'санхүүгийн тайлан']
+  .filter(Boolean)
+  .join(', ');
 const staleReport = row?.basis.publishedAt
   ? isOlderThanMonths(row.basis.publishedAt, STALE_REPORT_MONTHS)
   : false;
@@ -146,7 +149,7 @@ const tradingStats = row
   description={`${security.name} (${ticker}) хувьцааны ханш, санхүүгийн үзүүлэлт, ногдол ашиг.`}
 >
   <div class="space-y-6">
-    {isSample && <SampleBanner what="Энэ хувьцааны ханш, санхүүгийн тайлан" />}
+    {isSample && <SampleBanner what={`Энэ хувьцааны ${sampleWhat}`} />}
 
     <header class="space-y-3">
       <nav aria-label="Замын мөр" class="text-sm text-fg-muted">
@@ -290,7 +293,9 @@ const tradingStats = row
                 <BarTrend
                   title="EPS"
                   points={trend((p) =>
-                    p.netIncome !== null ? p.netIncome / p.sharesOutstanding : null,
+                    p.netIncome !== null && p.sharesOutstanding
+                      ? p.netIncome / p.sharesOutstanding
+                      : null,
                   )}
                   format={(v) => formatMNT(v, { max: 2 })}
                 />

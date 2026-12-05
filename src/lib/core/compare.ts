@@ -46,7 +46,7 @@ export function fySnapshot(
   const prevEps = prevFy ? safeDiv(prevFy.netIncome, prevFy.sharesOutstanding) : null;
   const equityOk = fy.totalEquity !== null && fy.totalEquity > 0;
   return {
-    marketCap: price !== null ? price * shares : null,
+    marketCap: price !== null && shares !== null ? price * shares : null,
     netIncome: fy.netIncome,
     pe: price !== null && eps !== null && eps > 0 ? price / eps : null,
     pb: price !== null && bvps !== null && bvps > 0 ? price / bvps : null,

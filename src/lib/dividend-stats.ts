@@ -3,7 +3,7 @@
  * DPS/огноо = бодит (mse.mn). Ханш, EPS жишээ бол өгөөж/payout-ийг "жишээ" гэж тэмдэглэнэ,
  * payout-ийн тогтвортой байдлыг онооноос хасна (бодит DPS-ийг жишээ EPS-тэй холихгүй).
  */
-import { closeOnOrBefore, median } from './core/metrics';
+import { closeOnOrBefore, median, safeDiv } from './core/metrics';
 import {
   annualDps,
   coefficientOfVariation,
@@ -62,7 +62,7 @@ export function buildCompanyStats(
       const payouts = years
         .map((y) => {
           const p = fin.periods.find((x) => x.period === `FY${y}`);
-          const eps = p?.netIncome != null ? p.netIncome / p.sharesOutstanding : null;
+          const eps = p ? safeDiv(p.netIncome, p.sharesOutstanding) : null;
           return eps && eps > 0 ? annual.get(y)! / eps : null;
         })
         .filter((v): v is number => v !== null);
