@@ -1,0 +1,71 @@
+---
+/** Олон жилийн хандлагын жижиг баганан chart (SVG, JS-гүй). Сөрөг утгыг улаанаар */
+interface Props {
+  title: string;
+  points: Array<{ label: string; value: number | null }>;
+  format: (v: number | null) => string;
+}
+const { title, points, format } = Astro.props;
+const W = 260;
+const H = 120;
+const PAD = 18;
+const vals = points.map((p) => p.value ?? 0);
+const max = Math.max(0, ...vals);
+const min = Math.min(0, ...vals);
+const span = max - min || 1;
+const y = (v: number) => PAD + ((max - v) / span) * (H - PAD * 2);
+const bw = (W - 8) / Math.max(points.length, 1);
+const last = points.at(-1);
+---
+
+<figure class="glass-flat rounded-xl p-3">
+  <figcaption class="flex items-baseline justify-between gap-2">
+    <span class="text-xs text-fg-muted">{title}</span>
+    <span class="num text-sm font-semibold">{format(last?.value ?? null)}</span>
+  </figcaption>
+  <svg
+    viewBox={`0 0 ${W} ${H}`}
+    class="mt-2 h-28 w-full"
+    role="img"
+    aria-label={`${title}: ${points.map((p) => `${p.label} ${format(p.value)}`).join(', ')}`}
+  >
+    <line x1="0" x2={W} y1={y(0)} y2={y(0)} stroke="var(--border-strong)" stroke-width="1"></line>
+    {points.map((p, i) => {
+      const v = p.value ?? 0;
+      const top = Math.min(y(v), y(0));
+      const h = Math.max(1, Math.abs(y(v) - y(0)));
+      return (
+        <g>
+          <rect
+            x={4 + i * bw + bw * 0.18}
+            y={top}
+            width={bw * 0.64}
+            height={h}
+            rx="3"
+            fill={
+              p.value === null
+                ? 'var(--skeleton)'
+                : v < 0
+                  ? 'var(--down)'
+                  : i === points.length - 1
+                    ? 'var(--accent)'
+                    : 'var(--brand-400)'
+            }
+            opacity={i === points.length - 1 ? 1 : 0.55}
+          >
+            <title>{`${p.label}: ${format(p.value)}`}</title>
+          </rect>
+          <text
+            x={4 + i * bw + bw / 2}
+            y={H - 3}
+            text-anchor="middle"
+            font-size="9"
+            fill="var(--fg-muted)"
+          >
+            {p.label.replace('FY', '')}
+          </text>
+        </g>
+      );
+    })}
+  </svg>
+</figure>

@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SampleBanner from '@/components/ui/SampleBanner.astro';
+import Skeleton from '@/components/ui/Skeleton.astro';
+import EmptyState from '@/components/ui/EmptyState.astro';
+import CompareView from '@/components/compare/CompareView';
+import { loadMetrics } from '@/lib/data/load';
+
+const metrics = loadMetrics();
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BaseLayout title="Харьцуулалт" description="2–5 хувьцааг зэрэгцүүлж харьцуулах.">
+  <div class="space-y-5">
+    <header>
+      <h1 class="text-2xl font-semibold tracking-tight sm:text-3xl">Харьцуулалт</h1>
+      <p class="mt-1 text-fg-muted">
+        2–5 хувьцааг зэрэгцүүлнэ. Хамгийн сайн утга тодорно. Линкээр хуваалцаж болно.
+      </p>
+    </header>
+    {metrics?.sample && <SampleBanner />}
+    {metrics?.rows.length ? (
+      <CompareView client:only="react" rows={metrics.rows} basePath={basePath}>
+        <div slot="fallback" class="glass rounded-2xl p-5">
+          <Skeleton lines={6} />
+        </div>
+      </CompareView>
+    ) : (
+      <EmptyState title="Харьцуулах өгөгдөл алга" />
+    )}
+  </div>
+</BaseLayout>

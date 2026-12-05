@@ -1,0 +1,43 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SampleBanner from '@/components/ui/SampleBanner.astro';
+import Skeleton from '@/components/ui/Skeleton.astro';
+import EmptyState from '@/components/ui/EmptyState.astro';
+import Screener from '@/components/tables/Screener';
+import { loadMetrics } from '@/lib/data/load';
+
+const metrics = loadMetrics();
+const rows = metrics?.rows ?? [];
+const sectors = [...new Set(rows.map((r) => r.sector).filter((s): s is string => !!s))].sort(
+  (a, b) => a.localeCompare(b, 'mn'),
+);
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BaseLayout
+  title="Хувьцааны жагсаалт"
+  description="MSE хувьцааг санхүүгийн үзүүлэлтээр шүүх, эрэмбэлэх."
+>
+  <div class="space-y-5">
+    <header>
+      <h1 class="text-2xl font-semibold tracking-tight sm:text-3xl">Хувьцааны жагсаалт</h1>
+      <p class="mt-1 text-fg-muted">
+        Үзүүлэлтээр шүүж эрэмбэлнэ. Шүүлтүүр URL-д хадгалагдах тул линкээр хуваалцаж болно.
+        {metrics && <span class="lbl ml-1">· {metrics.asOf}</span>}
+      </p>
+    </header>
+    {metrics?.sample && <SampleBanner />}
+    {rows.length ? (
+      <Screener client:only="react" rows={rows} sectors={sectors} basePath={basePath}>
+        <div slot="fallback" class="glass rounded-2xl p-5">
+          <Skeleton lines={8} label="Хүснэгт ачаалж байна" />
+        </div>
+      </Screener>
+    ) : (
+      <EmptyState
+        title="Үзүүлэлт тооцоогүй байна"
+        description="pnpm compute:metrics ажиллуулна уу."
+      />
+    )}
+  </div>
+</BaseLayout>

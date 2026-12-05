@@ -1,0 +1,21 @@
+---
+/** Жишээ өгөгдөл ашигласан хуудсанд заавал харуулна */
+interface Props {
+  what?: string;
+}
+const { what = 'Хувьцааны ханш, санхүүгийн тайлан, индекс' } = Astro.props;
+---
+
+<div
+  role="note"
+  class="flex items-start gap-3 rounded-2xl border border-transparent bg-warn-soft px-4 py-3 text-sm text-warn"
+>
+  <span aria-hidden="true" class="mt-0.5 text-base leading-none">
+    ⚠
+  </span>
+  <p>
+    <strong class="font-semibold">Жишээ өгөгдөл.</strong> {what} бодит биш, зөвхөн дизайн болон
+    тооцооллыг шалгах зорилготой. Макро үзүүлэлт, ногдол ашгийн мэдэгдэл, үнэт цаасны жагсаалт бодит
+    эх сурвалжаас ирдэг.
+  </p>
+</div>
