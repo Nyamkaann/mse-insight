@@ -12,8 +12,25 @@ import SegmentedControl from '@/components/ui/SegmentedControl';
 import { formatPercent } from '@/lib/format';
 import { mnTickMark, onThemeChange, readChartTheme } from './chart-theme';
 
-/** [огноо, open, high, low, close, volume, value] — props-ийн хэмжээг багасгах compact хэлбэр */
+/** [огноо, open, high, low, close, volume, value] */
 export type CompactBar = [string, number, number, number, number, number, number];
+
+/**
+ * Astro island-ийн props нь утга бүрийг `[0, x]` гэж ороож, HTML-д escape хийдэг тул урт массив
+ * хуудсыг 2–3 дахин томруулна. Түүний оронд "огноо,o,h,l,c,v,val;..." гэсэн нэг мөр дамжуулна.
+ */
+export function encodeBars(bars: readonly CompactBar[]): string {
+  return bars.map((b) => b.join(',')).join(';');
+}
+
+export function decodeBars(csv: string): CompactBar[] {
+  if (!csv) return [];
+  return csv.split(';').map((row) => {
+    const [d, ...n] = row.split(',');
+    const [o, h, l, c, v, val] = n.map(Number);
+    return [d ?? '', o ?? 0, h ?? 0, l ?? 0, c ?? 0, v ?? 0, val ?? 0];
+  });
+}
 
 type Range = '1m' | '6m' | '1y' | '5y' | 'all';
 const RANGES = [
@@ -32,7 +49,8 @@ const MODES = [
 
 const ts = (d: string) => (Date.parse(`${d}T00:00:00Z`) / 1000) as UTCTimestamp;
 
-export default function PriceChart({ bars, ticker }: { bars: CompactBar[]; ticker: string }) {
+export default function PriceChart({ data, ticker }: { data: string; ticker: string }) {
+  const bars = useMemo(() => decodeBars(data), [data]);
   const el = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
   const [range, setRange] = useState<Range>('1y');

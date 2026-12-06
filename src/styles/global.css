@@ -211,4 +211,16 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
+  /* Ханшийн мөр гүйхгүй үед дэлгэцээс гадуурх хувьцаанд хүрэхийн тулд гараар гүйлгэнэ */
+  .ticker-track {
+    animation: none !important;
+  }
+  .ticker-scroller {
+    overflow-x: auto;
+  }
+  /* давталтын хуулбар (aria-hidden) гүйлгэхэд давхардаж харагдахгүй */
+  .ticker-track > [aria-hidden='true'] {
+    display: none;
+  }
 }
