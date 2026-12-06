@@ -11,7 +11,7 @@ interface Props {
 
 const { title, description = 'MSE-д бүртгэлтэй хувьцааны харьцуулалт, ногдол ашиг, загвар багц.' } =
   Astro.props;
-const fullTitle = title ? `${title} · MSE Insight` : 'MSE Insight';
+const fullTitle = title ? `${title} · TBC Insight` : 'TBC Insight';
 
 const nav = [
   { href: '/', label: 'Тойм', icon: '◎' },
@@ -32,7 +32,9 @@ const isActive = (href: string) =>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={description} />
     <meta name="color-scheme" content="dark light" />
-    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="icon" type="image/png" sizes="32x32" href={url('/favicon-32.png')} />
+    <link rel="icon" type="image/png" sizes="64x64" href={url('/favicon-64.png')} />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
     <title>{fullTitle}</title>
     <script is:inline>
       // FOUC-аас сэргийлж theme-ийг render-ээс өмнө тохируулна
@@ -70,12 +72,8 @@ const isActive = (href: string) =>
     >
       <div class="mx-auto flex h-12 max-w-7xl items-stretch gap-6 px-4">
         <a href={url('/')} class="flex items-center gap-2 text-[15px] font-bold tracking-tight">
-          <span aria-hidden="true" class="brand-mark grid size-7 place-items-center rounded-md">
-            <svg viewBox="0 0 24 24" class="size-4" fill="#fff">
-              <path d="M3 17.5 9.2 8l2.4 3.1L14.5 6l6.5 11.5h-4.2l-2.3-3.4-1.6 2.2-1.7-2.4-2.4 3.6Z"></path>
-            </svg>
-          </span>
-          <span>MSE Insight</span>
+          <img src={url('/logo-mark.png')} alt="" width="57" height="28" class="h-7 w-auto" />
+          <span>TBC Insight</span>
         </a>
         <nav aria-label="Үндсэн цэс" class="hidden md:flex">
           <ul class="flex items-stretch gap-1">

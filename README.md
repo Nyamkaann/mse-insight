@@ -1,4 +1,4 @@
-# MSE Insight
+# TBC Insight
 
 Монголын хөрөнгийн биржийн (MSE) хувьцааны харьцуулалт, ногдол ашиг, загвар багцын dashboard.
 Сервер, өгөгдлийн сангүй **"git scraping"** загвар: GitHub Actions өгөгдлийг татаж JSON болгон repo-д commit хийж, Astro static сайт түүнийг уншина.

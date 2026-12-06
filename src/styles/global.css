@@ -120,10 +120,6 @@
     color: var(--fg-muted);
   }
 
-  .brand-mark {
-    background: var(--brand-gradient);
-  }
-
   /* Дэлгэцээс доогуур хэсгийг scroll хийж хүрэх хүртэл render хийхгүй (blur ихтэй урт хуудсанд) */
   .cv-auto {
     content-visibility: auto;
