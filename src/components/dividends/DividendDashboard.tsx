@@ -514,7 +514,7 @@ function Dashboard({
                         >
                           <th scope="row" className="px-5 py-3 text-left font-normal">
                             <a
-                              href={`${basePath}/stocks/${c.ticker}`}
+                              href={`${basePath}/stocks/${c.ticker}/`}
                               className="flex items-center gap-2 font-bold hover:text-accent"
                             >
                               <span

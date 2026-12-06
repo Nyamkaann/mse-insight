@@ -368,7 +368,7 @@ function Builder({
                           >
                             <th scope="row" className="px-5 py-3 text-left font-normal">
                               <a
-                                href={`${basePath}/stocks/${p.ticker}`}
+                                href={`${basePath}/stocks/${p.ticker}/`}
                                 className="font-bold hover:text-accent"
                               >
                                 {p.ticker}

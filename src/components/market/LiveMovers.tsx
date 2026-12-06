@@ -103,7 +103,7 @@ export default function LiveMovers({ initial, url, names, basePath }: Props) {
                 }
               >
                 <a
-                  href={`${basePath}/stocks/${q.ticker}`}
+                  href={`${basePath}/stocks/${q.ticker}/`}
                   className="flex items-center gap-3 rounded-lg px-1 py-2.5 hover:bg-surface-hover"
                 >
                   <span className="w-14 font-semibold">{q.ticker}</span>
