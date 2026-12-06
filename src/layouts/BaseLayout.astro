@@ -1,8 +1,4 @@
 ---
-import '@fontsource-variable/montserrat';
-import montserratCyrillic from '@fontsource-variable/montserrat/files/montserrat-cyrillic-wght-normal.woff2?url';
-import montserratLatin from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url';
-import '@fontsource-variable/jetbrains-mono';
 import '@/styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import ThemeToggle from '@/components/ui/ThemeToggle';
@@ -36,8 +32,6 @@ const isActive = (href: string) =>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={description} />
     <meta name="color-scheme" content="dark light" />
-    <link rel="preload" as="font" type="font/woff2" href={montserratCyrillic} crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href={montserratLatin} crossorigin />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <title>{fullTitle}</title>
     <script is:inline>
@@ -70,26 +64,31 @@ const isActive = (href: string) =>
       Үндсэн агуулга руу шилжих
     </a>
 
-    <header class="glass sticky top-0 z-40 border-x-0 border-t-0 !shadow-none" transition:persist>
-      <div class="mx-auto flex h-14 max-w-7xl items-center gap-6 px-4">
-        <a href={url('/')} class="flex items-center gap-2 font-semibold tracking-tight">
-          <span aria-hidden="true" class="brand-mark grid size-8 place-items-center rounded-full">
-            <svg viewBox="0 0 24 24" class="size-5" fill="#fff">
+    <header
+      class="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur-sm"
+      transition:persist
+    >
+      <div class="mx-auto flex h-12 max-w-7xl items-stretch gap-6 px-4">
+        <a href={url('/')} class="flex items-center gap-2 text-[15px] font-bold tracking-tight">
+          <span aria-hidden="true" class="brand-mark grid size-7 place-items-center rounded-md">
+            <svg viewBox="0 0 24 24" class="size-4" fill="#fff">
               <path d="M3 17.5 9.2 8l2.4 3.1L14.5 6l6.5 11.5h-4.2l-2.3-3.4-1.6 2.2-1.7-2.4-2.4 3.6Z"></path>
             </svg>
           </span>
           <span>MSE Insight</span>
         </a>
-        <nav aria-label="Үндсэн цэс" class="hidden md:block">
-          <ul class="flex gap-1">
+        <nav aria-label="Үндсэн цэс" class="hidden md:flex">
+          <ul class="flex items-stretch gap-1">
             {nav.map((n) => (
-              <li>
+              <li class="flex">
                 <a
                   href={url(n.href)}
                   aria-current={isActive(n.href) ? 'page' : undefined}
                   class:list={[
-                    'rounded-lg px-3 py-1.5 text-sm transition-colors',
-                    isActive(n.href) ? 'bg-surface-strong text-fg' : 'text-fg-muted hover:text-fg',
+                    '-mb-px flex items-center border-b-2 px-3 text-sm transition-colors',
+                    isActive(n.href)
+                      ? 'border-accent font-semibold text-fg'
+                      : 'border-transparent text-fg-muted hover:text-fg',
                   ]}
                 >
                   {n.label}
@@ -107,12 +106,12 @@ const isActive = (href: string) =>
 
     <slot name="ticker" />
 
-    <main id="main" class="mx-auto max-w-7xl px-4 py-6 sm:py-8">
+    <main id="main" class="mx-auto max-w-7xl px-4 py-5 sm:py-6">
       <slot />
     </main>
 
     <footer class="mx-auto max-w-7xl px-4 pt-4 pb-10 text-xs leading-relaxed text-fg-muted">
-      <div class="glass-flat rounded-2xl p-4">
+      <div class="border-t border-border pt-4">
         <p class="font-medium text-fg">
           Энэхүү мэдээлэл нь зөвхөн мэдээллийн зорилготой бөгөөд хөрөнгө оруулалтын зөвлөгөө биш.
           Хөрөнгө оруулалтын шийдвэрийг өөрөө гаргана уу.
@@ -143,7 +142,7 @@ const isActive = (href: string) =>
 
     <nav
       aria-label="Доод цэс"
-      class="glass fixed inset-x-0 bottom-0 z-40 border-x-0 border-b-0 pb-[env(safe-area-inset-bottom)] md:hidden"
+      class="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
       transition:persist
     >
       <ul class="grid grid-cols-5">

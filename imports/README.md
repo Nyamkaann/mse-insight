@@ -65,4 +65,16 @@ PDF уншихад `pip install -r scripts/py/requirements.txt` хэрэгтэй
 
    `unit` = тайлангийн нэгж (1, 1000 эсвэл 1000000). Хөрөнгө ≈ өр + өмч шалгалтад тэнцэхгүй мөрийг хүлээж авахгүй.
 
+3. **OCR (скан тайлан, автомат оролдлого):**
+
+   ```sh
+   brew install tesseract tesseract-lang poppler
+   pip install -r scripts/py/requirements.txt
+   pnpm ocr:reports            # текстгүй PDF бүрийн хажууд {pdf}.ocr.txt (.cache/, git-д орохгүй)
+   pnpm build:financials
+   ```
+
+   Шалгалтыг давсан OCR үе сайт дээр "OCR" шошготой гарна. Давж чадаагүй скан тайланг (ихэнх нь)
+   дээрх CSV-ээр гараар нөхнө: CSV хамгийн өндөр давуу эрхтэй.
+
 Хувьцааны тоо олдохгүй компанид `config/shares.json`-д `{"TDB": {"shares": 123, "source": "URL"}}` гэж нэмнэ.

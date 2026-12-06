@@ -1,9 +1,10 @@
 {
   "currency": "MNT",
-  "fetchedAt": "2026-12-05T15:02:03.000Z",
+  "fetchedAt": "2026-12-06T09:06:08.000Z",
   "periods": [
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": -956985200,
       "period": "2015H1",
       "periodEnd": "2015-06-30",
@@ -16,11 +17,12 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": -613218200,
       "period": "2016H1",
       "periodEnd": "2016-06-30",
       "publishedAt": "2020-02-10",
-      "revenue": 7660400,
+      "revenue": null,
       "sharesOutstanding": 350463539,
       "totalAssets": 5450571800,
       "totalDebt": null,
@@ -28,6 +30,7 @@
     },
     {
       "dps": 0,
+      "extraction": "text",
       "netIncome": -1639546600,
       "period": "FY2016",
       "periodEnd": "2016-12-31",
@@ -40,6 +43,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": -108646600,
       "period": "2017H1",
       "periodEnd": "2017-06-30",
@@ -52,6 +56,7 @@
     },
     {
       "dps": 0,
+      "extraction": "text",
       "netIncome": -233161600,
       "period": "FY2017",
       "periodEnd": "2017-12-31",
@@ -64,6 +69,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": -108646600,
       "period": "2018H1",
       "periodEnd": "2018-06-30",
@@ -76,6 +82,7 @@
     },
     {
       "dps": 0,
+      "extraction": "text",
       "netIncome": -814496300,
       "period": "FY2018",
       "periodEnd": "2018-12-31",
@@ -88,6 +95,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": -207698000,
       "period": "2019H1",
       "periodEnd": "2019-06-30",
@@ -100,6 +108,7 @@
     },
     {
       "dps": 0,
+      "extraction": "text",
       "netIncome": -1133414000,
       "period": "FY2019",
       "periodEnd": "2019-12-31",
@@ -112,6 +121,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": -404515800,
       "period": "2020H1",
       "periodEnd": "2020-06-30",
@@ -124,6 +134,7 @@
     },
     {
       "dps": 0,
+      "extraction": "text",
       "netIncome": -1037794500,
       "period": "FY2020",
       "periodEnd": "2020-12-31",
@@ -136,6 +147,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": 1468794900,
       "period": "2021H1",
       "periodEnd": "2021-06-30",
@@ -148,6 +160,7 @@
     },
     {
       "dps": 0,
+      "extraction": "text",
       "netIncome": 3184549700,
       "period": "FY2021",
       "periodEnd": "2021-12-31",
@@ -160,11 +173,12 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": 637906700,
       "period": "2022H1",
       "periodEnd": "2022-06-30",
       "publishedAt": "2022-07-29",
-      "revenue": 19659900,
+      "revenue": null,
       "sharesOutstanding": 350463539,
       "totalAssets": 5168965500,
       "totalDebt": null,
@@ -172,6 +186,7 @@
     },
     {
       "dps": 0,
+      "extraction": "text",
       "netIncome": 646228200,
       "period": "FY2022",
       "periodEnd": "2022-12-31",

@@ -29,8 +29,8 @@ export function Delta({
       : good === null
         ? 'text-fg-muted'
         : good
-          ? 'text-accent'
-          : 'text-warn';
+          ? 'text-up'
+          : 'text-down';
   const body = points
     ? `${Math.abs(value * 100).toFixed(1)} п.п.`
     : `${Math.abs(value * 100).toFixed(0)}%`;
@@ -44,9 +44,9 @@ export function Delta({
 }
 
 export const chipClass = (on: boolean) =>
-  `rounded-full px-4 py-2 text-sm font-semibold transition-colors ${on ? 'bg-accent text-accent-fg shadow-sm' : 'bg-surface-strong text-fg hover:bg-surface-hover'}`;
+  `rounded-full border px-3 py-1 text-[13px] transition-colors ${on ? 'border-accent bg-accent font-semibold text-accent-fg' : 'border-border bg-surface-strong text-fg hover:border-accent'}`;
 export const segClass = (on: boolean) =>
-  `rounded-full px-3 py-1.5 text-sm font-semibold transition-colors ${on ? 'bg-surface-solid text-accent shadow-sm' : 'text-fg-muted hover:text-fg'}`;
+  `rounded-md px-2.5 py-1 text-[13px] font-medium transition-colors ${on ? 'bg-surface text-fg shadow-sm ring-1 ring-border' : 'text-fg-muted hover:text-fg'}`;
 
 export const SERIES_VARS = [
   'var(--series-1)',

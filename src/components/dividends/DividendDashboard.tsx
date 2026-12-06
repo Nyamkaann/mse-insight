@@ -177,7 +177,7 @@ function Dashboard({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-3 lg:pl-[324px]">
-        <h1 className="mr-2 text-3xl font-bold tracking-tight">Ногдол ашиг</h1>
+        <h1 className="mr-2 text-[22px] font-bold tracking-tight">Ногдол ашиг</h1>
         {s.tickers.map((t) => (
           <span
             key={t}
@@ -215,7 +215,7 @@ function Dashboard({
           className="min-w-0 space-y-6 lg:sticky lg:top-20 lg:self-start"
           aria-label="Шүүлтүүр"
         >
-          <section className="glass space-y-5 rounded-3xl p-5">
+          <section className="glass space-y-5 rounded-xl p-4">
             <div>
               <h2 className="lbl mb-3">Салбар</h2>
               <div className="flex flex-wrap gap-2" role="group" aria-label="Салбар">
@@ -292,7 +292,7 @@ function Dashboard({
 
         <div className="min-w-0 space-y-6">
           <section
-            className="glass flex flex-wrap items-center justify-between gap-4 rounded-3xl px-5 py-4"
+            className="glass flex flex-wrap items-center justify-between gap-4 rounded-xl px-4 py-3"
             aria-label="Тайлант жил"
           >
             <div className="flex flex-wrap items-center gap-3">
@@ -300,7 +300,7 @@ function Dashboard({
               <div
                 role="radiogroup"
                 aria-label="Тайлант жил"
-                className="flex flex-wrap rounded-full bg-surface-strong p-1"
+                className="flex flex-wrap rounded-lg border border-border bg-surface-strong p-0.5"
               >
                 {data.years.map((y) => (
                   <button
@@ -322,7 +322,7 @@ function Dashboard({
           </section>
 
           {selected.length === 0 ? (
-            <div className="glass rounded-3xl p-10 text-center">
+            <div className="glass rounded-xl p-8 text-center">
               <p className="font-semibold">Компани сонгоно уу</p>
             </div>
           ) : (
@@ -331,18 +331,18 @@ function Dashboard({
                 className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
                 aria-label="Нэгтгэл"
               >
-                <div className="glass rounded-3xl p-5">
+                <div className="glass rounded-xl p-4">
                   <p className="lbl">Тараасан компани · {s.year}</p>
-                  <p className="num mt-2 text-3xl font-bold">
+                  <p className="num mt-0.5 text-xl font-semibold">
                     {paying} <span className="text-lg text-fg-muted">/ {selected.length}</span>
                   </p>
                   <p className="mt-1 text-sm text-fg-muted">
                     {payingPrev !== null ? `Өмнөх жил ${payingPrev}` : '—'}
                   </p>
                 </div>
-                <div className="glass rounded-3xl p-5">
+                <div className="glass rounded-xl p-4">
                   <p className="lbl">Медиан DPS өсөлт</p>
-                  <p className="num mt-2 text-3xl font-bold">
+                  <p className="num mt-0.5 text-xl font-semibold">
                     {medGrowth === null
                       ? '—'
                       : `${medGrowth < 0 ? MINUS : '+'}${Math.abs(medGrowth * 100).toFixed(0)}%`}
@@ -356,18 +356,18 @@ function Dashboard({
                     />
                   </p>
                 </div>
-                <div className="glass rounded-3xl p-5">
+                <div className="glass rounded-xl p-4">
                   <p className="lbl">Нийт дүн, ₮ · {s.year}</p>
-                  <p className="num mt-2 text-3xl font-bold">
+                  <p className="num mt-0.5 text-xl font-semibold">
                     {sumTotal === null ? '—' : abbreviate(sumTotal)}
                   </p>
                   <p className="mt-1 text-sm text-fg-muted">
                     {knownTotals.length}/{selected.length} компанийн мэдэгдэлд дүн дурдсан
                   </p>
                 </div>
-                <div className="glass rounded-3xl p-5">
+                <div className="glass rounded-xl p-4">
                   <p className="lbl">Медиан тасралтгүй жил · оноо</p>
-                  <p className="num mt-2 text-3xl font-bold">
+                  <p className="num mt-0.5 text-xl font-semibold">
                     {medStreak === null ? '—' : formatNumber(medStreak, { max: 1 })}
                     <span className="text-lg text-fg-muted">
                       {' '}
@@ -378,7 +378,7 @@ function Dashboard({
                 </div>
               </section>
 
-              <section className="glass rounded-3xl p-5" aria-label="График">
+              <section className="glass rounded-xl p-4" aria-label="График">
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                   <div role="radiogroup" aria-label="Үзүүлэлт" className="flex flex-wrap gap-2">
                     {(Object.keys(METRIC) as Metric[]).map((m) => (
@@ -397,7 +397,7 @@ function Dashboard({
                   <div
                     role="radiogroup"
                     aria-label="Харагдац"
-                    className="flex rounded-full bg-surface-strong p-1"
+                    className="flex rounded-lg border border-border bg-surface-strong p-0.5"
                   >
                     {(
                       [
@@ -473,14 +473,14 @@ function Dashboard({
                 className="glass overflow-hidden rounded-3xl"
                 aria-labelledby="history-title"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-5">
-                  <h2 id="history-title" className="text-lg font-bold">
+                <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-4">
+                  <h2 id="history-title" className="text-base font-semibold">
                     Түүх · DPS, ₮/хувьцаа
                   </h2>
                   <span className="lbl">Доорх тоо: өмнөх жилтэй харьцуулсан өөрчлөлт</span>
                 </div>
                 <div className="relative mt-3 overflow-x-auto">
-                  <table className="w-full min-w-[760px] text-sm">
+                  <table className="data-table w-full min-w-[760px] text-sm">
                     <thead>
                       <tr className="border-b border-border text-xs text-fg-muted">
                         <th scope="col" className="px-5 py-3 text-left font-semibold">
@@ -490,15 +490,15 @@ function Dashboard({
                           <th
                             key={y}
                             scope="col"
-                            className={`px-3 py-3 text-right font-semibold ${y === s.year ? 'text-accent' : ''}`}
+                            className={`px-3 py-2 text-right font-semibold ${y === s.year ? 'text-accent' : ''}`}
                           >
                             {y}
                           </th>
                         ))}
-                        <th scope="col" className="px-3 py-3 text-right font-semibold">
+                        <th scope="col" className="px-3 py-2 text-right font-semibold">
                           Тасралтгүй
                         </th>
-                        <th scope="col" className="px-3 py-3 text-right font-semibold">
+                        <th scope="col" className="px-3 py-2 text-right font-semibold">
                           CAGR 5ж
                         </th>
                         <th scope="col" className="px-5 py-3 text-right font-semibold">
@@ -531,7 +531,7 @@ function Dashboard({
                           {c.dps.map((v, i) => (
                             <td
                               key={i}
-                              className={`px-3 py-3 text-right align-top ${data.years[i] === s.year ? 'bg-accent-soft/40' : ''}`}
+                              className={`px-3 py-2 text-right align-top ${data.years[i] === s.year ? 'bg-accent-soft/40' : ''}`}
                             >
                               <span className="num block font-semibold">
                                 {v === null ? '—' : formatNumber(v, { max: 2 })}
@@ -547,9 +547,9 @@ function Dashboard({
                               )}
                             </td>
                           ))}
-                          <td className="num px-3 py-3 text-right">{c.streak} жил</td>
+                          <td className="num px-3 py-2 text-right">{c.streak} жил</td>
                           <td
-                            className={`num px-3 py-3 text-right ${c.cagr5 !== null && c.cagr5 < 0 ? 'text-warn' : ''}`}
+                            className={`num px-3 py-2 text-right ${c.cagr5 !== null && c.cagr5 < 0 ? 'text-down' : ''}`}
                           >
                             {formatPercent(c.cagr5, { digits: 1, signed: true })}
                           </td>

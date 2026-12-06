@@ -52,7 +52,7 @@ const statRows = bt
   <div class="space-y-6">
     {scores?.sample && <SampleBanner what="Багцад ашигласан ханш, backtest" />}
 
-    <details class="group rounded-3xl border border-warn/30 bg-warn-soft px-5 py-4 text-sm text-warn">
+    <details class="group rounded-[10px] border border-warn bg-warn-soft px-3 py-2.5 text-sm text-warn">
       <summary class="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold">
         <span>⚠ Энэ бол хөрөнгө оруулалтын зөвлөгөө биш: томьёонд суурилсан загвар</span>
         <span aria-hidden="true" class="transition-transform group-open:rotate-180">
@@ -88,9 +88,9 @@ const statRows = bt
     )}
 
     {bt && (
-      <section class="glass cv-auto rounded-3xl p-5" aria-labelledby="backtest-title">
+      <section class="glass cv-auto rounded-xl p-4" aria-labelledby="backtest-title">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <h2 id="backtest-title" class="text-lg font-bold">
+          <h2 id="backtest-title" class="text-base font-semibold">
             Backtest
           </h2>
           <span class="lbl">

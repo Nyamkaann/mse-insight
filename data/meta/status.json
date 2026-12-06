@@ -1,30 +1,30 @@
 {
   "jobs": {
     "compute": {
-      "lastRun": "2026-12-06T01:34:29.644Z",
-      "lastSuccess": "2026-12-06T01:34:29.644Z",
+      "lastRun": "2026-12-06T12:01:48.437Z",
+      "lastSuccess": "2026-12-06T12:01:48.437Z",
       "ok": true,
       "sources": {
         "backtest": {
-          "at": "2026-12-06T01:34:29.213Z",
+          "at": "2026-12-06T12:01:47.950Z",
           "changed": true,
           "ok": true,
           "records": 60
         },
         "enrich-financials": {
-          "at": "2026-12-05T15:02:49.161Z",
+          "at": "2026-12-06T09:06:52.690Z",
           "changed": true,
           "ok": true,
-          "records": 23
+          "records": 24
         },
         "metrics": {
-          "at": "2026-12-06T01:34:28.510Z",
+          "at": "2026-12-06T12:01:46.905Z",
           "changed": true,
           "ok": true,
           "records": 26
         },
         "scores": {
-          "at": "2026-12-06T01:34:29.029Z",
+          "at": "2026-12-06T12:01:47.842Z",
           "changed": true,
           "ok": true,
           "records": 26

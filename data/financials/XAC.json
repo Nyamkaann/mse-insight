@@ -1,94 +1,23 @@
 {
   "currency": "MNT",
-  "fetchedAt": "2026-12-04T05:05:00.000Z",
+  "fetchedAt": "2026-12-06T09:06:08.000Z",
   "periods": [
     {
-      "dps": 195.03,
-      "netIncome": 25317208515,
-      "period": "FY2020",
-      "periodEnd": "2020-12-31",
-      "publishedAt": "2021-02-17",
-      "revenue": 147000119251,
-      "sharesOutstanding": 38943000,
-      "totalAssets": 1337838009732,
-      "totalDebt": 1116744077117,
-      "totalEquity": 191693908764
-    },
-    {
-      "dps": 261.01,
-      "netIncome": 33882233370,
-      "period": "FY2021",
-      "periodEnd": "2021-12-31",
-      "publishedAt": "2022-02-11",
-      "revenue": 125577264463,
-      "sharesOutstanding": 38943000,
-      "totalAssets": 1745139107284,
-      "totalDebt": 1504612182268,
-      "totalEquity": 215411472123
-    },
-    {
-      "dps": 235.5,
-      "netIncome": 30569819918,
-      "period": "FY2022",
-      "periodEnd": "2022-12-31",
-      "publishedAt": "2023-02-25",
-      "revenue": 141519314923,
-      "sharesOutstanding": 38943000,
-      "totalAssets": 1168470223838,
-      "totalDebt": 903356014788,
-      "totalEquity": 236810346066
-    },
-    {
-      "dps": 234.05,
-      "netIncome": 30382139163,
-      "period": "FY2023",
-      "periodEnd": "2023-12-31",
-      "publishedAt": "2024-02-23",
-      "revenue": 175012698064,
-      "sharesOutstanding": 38943000,
-      "totalAssets": 1248331442018,
-      "totalDebt": 955251058925,
-      "totalEquity": 258077843480
-    },
-    {
-      "dps": 182.99,
-      "netIncome": 23754350281,
-      "period": "FY2024",
-      "periodEnd": "2024-12-31",
-      "publishedAt": "2025-02-15",
-      "revenue": 185101901910,
-      "sharesOutstanding": 38943000,
-      "totalAssets": 2167692761304,
-      "totalDebt": 1855966492245,
-      "totalEquity": 274705888677
-    },
-    {
-      "dps": 293.57,
-      "netIncome": 38107901093,
-      "period": "FY2025",
-      "periodEnd": "2025-12-31",
-      "publishedAt": "2026-02-25",
-      "revenue": 180859091649,
-      "sharesOutstanding": 38943000,
-      "totalAssets": 2054831321252,
-      "totalDebt": 1717278083480,
-      "totalEquity": 301381419442
-    },
-    {
       "dps": null,
-      "netIncome": 20076602168,
-      "period": "2026H1",
-      "periodEnd": "2026-06-30",
-      "publishedAt": "2026-07-15",
-      "revenue": 92870531514,
-      "sharesOutstanding": 38943000,
-      "totalAssets": 2128244042397,
-      "totalDebt": 1808288516652,
-      "totalEquity": 311419720526
+      "extraction": "ocr",
+      "netIncome": 85309374013,
+      "period": "2024H1",
+      "periodEnd": "2024-06-30",
+      "publishedAt": "2024-07-08",
+      "revenue": null,
+      "sharesOutstanding": 1052700000,
+      "totalAssets": 5629651968575,
+      "totalDebt": null,
+      "totalEquity": 664513501224
     }
   ],
-  "sample": true,
-  "source": "ЖИШЭЭ ӨГӨГДӨЛ (бодит биш)",
-  "sourceUrl": "https://github.com/mse-insight#sample-data",
+  "sample": false,
+  "source": "Монголын хөрөнгийн бирж (компанийн санхүүгийн тайлан)",
+  "sourceUrl": "https://mse.mn/uploads/finance/",
   "ticker": "XAC"
 }

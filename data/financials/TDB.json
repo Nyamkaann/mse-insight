@@ -1,9 +1,10 @@
 {
   "currency": "MNT",
-  "fetchedAt": "2026-12-05T15:02:03.000Z",
+  "fetchedAt": "2026-12-06T09:06:08.000Z",
   "periods": [
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": 174144582400,
       "period": "2024H1",
       "periodEnd": "2024-06-30",

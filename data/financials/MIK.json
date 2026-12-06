@@ -1,9 +1,10 @@
 {
   "currency": "MNT",
-  "fetchedAt": "2026-12-05T15:02:03.000Z",
+  "fetchedAt": "2026-12-06T09:06:08.000Z",
   "periods": [
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": 5494816600,
       "period": "2019H1",
       "periodEnd": "2019-06-30",
@@ -16,6 +17,7 @@
     },
     {
       "dps": 0,
+      "extraction": "text",
       "netIncome": 38081663700,
       "period": "FY2019",
       "periodEnd": "2019-12-31",
@@ -28,6 +30,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": -5887363000,
       "period": "2020H1",
       "periodEnd": "2020-06-30",
@@ -37,18 +40,6 @@
       "totalAssets": 4224486404700,
       "totalDebt": null,
       "totalEquity": 256756464600
-    },
-    {
-      "dps": 0,
-      "netIncome": 28113656000,
-      "period": "FY2023",
-      "periodEnd": "2023-12-31",
-      "publishedAt": "2024-03-27",
-      "revenue": 385016481000,
-      "sharesOutstanding": null,
-      "totalAssets": 5180166368000,
-      "totalDebt": null,
-      "totalEquity": 38263792000
     }
   ],
   "sample": false,

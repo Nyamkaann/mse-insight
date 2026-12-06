@@ -1,9 +1,10 @@
 {
   "currency": "MNT",
-  "fetchedAt": "2026-12-05T15:02:03.000Z",
+  "fetchedAt": "2026-12-06T09:06:08.000Z",
   "periods": [
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": 1241263400,
       "period": "2018H1",
       "periodEnd": "2018-06-30",
@@ -16,6 +17,7 @@
     },
     {
       "dps": 0,
+      "extraction": "text",
       "netIncome": 2560313100,
       "period": "FY2018",
       "periodEnd": "2018-12-31",
@@ -28,6 +30,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": 2558281800,
       "period": "2019H1",
       "periodEnd": "2019-06-30",
@@ -40,6 +43,7 @@
     },
     {
       "dps": 0,
+      "extraction": "text",
       "netIncome": 4910189200,
       "period": "FY2019",
       "periodEnd": "2019-12-31",
@@ -52,6 +56,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": 2820287708,
       "period": "2020H1",
       "periodEnd": "2020-06-30",
@@ -64,6 +69,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": 1820659200,
       "period": "2021H1",
       "periodEnd": "2021-06-30",
@@ -76,6 +82,7 @@
     },
     {
       "dps": 1.5,
+      "extraction": "text",
       "netIncome": 2432193000,
       "period": "FY2021",
       "periodEnd": "2021-12-31",
@@ -88,6 +95,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": 1698702300,
       "period": "2022H1",
       "periodEnd": "2022-06-30",
@@ -100,6 +108,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": 8321227900,
       "period": "2023H1",
       "periodEnd": "2023-06-30",
@@ -109,6 +118,19 @@
       "totalAssets": 93825765500,
       "totalDebt": null,
       "totalEquity": 31181552300
+    },
+    {
+      "dps": null,
+      "extraction": "ocr",
+      "netIncome": 17110334000,
+      "period": "2024H1",
+      "periodEnd": "2024-06-30",
+      "publishedAt": "2024-07-22",
+      "revenue": 39582129000,
+      "sharesOutstanding": 739301683,
+      "totalAssets": 201231801000,
+      "totalDebt": null,
+      "totalEquity": 53946442000
     }
   ],
   "sample": false,

@@ -45,7 +45,7 @@ const num = (id: (typeof toc)[number][0]) =>
 
   <div class="space-y-6">
     <header class="flex flex-wrap items-center gap-3">
-      <h1 class="mr-1 text-3xl font-bold tracking-tight">Design system</h1>
+      <h1 class="mr-1 text-[22px] font-bold tracking-tight">Design system</h1>
       <span class="glass-flat rounded-full px-4 py-1.5 text-sm font-bold">
         Хөгжүүлэлтийн хуудас
       </span>
@@ -57,7 +57,7 @@ const num = (id: (typeof toc)[number][0]) =>
 
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
       <aside class="lg:sticky lg:top-20 lg:self-start">
-        <nav aria-label="Агуулга" class="glass rounded-3xl p-5">
+        <nav aria-label="Агуулга" class="glass rounded-xl p-4">
           <p class="lbl mb-3">Агуулга</p>
           <ol class="grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-1">
             {toc.map(([id, label], i) => (
@@ -136,7 +136,7 @@ const num = (id: (typeof toc)[number][0]) =>
 
         <section id="kpi" aria-labelledby="kpi-title" class="scroll-mt-24 space-y-3">
           <div class="flex items-center justify-between gap-2 px-1">
-            <h2 id="kpi-title" class="text-lg font-bold">
+            <h2 id="kpi-title" class="text-base font-semibold">
               KpiCard
             </h2>
             <span class="lbl">{num('kpi')}</span>
@@ -181,9 +181,9 @@ const num = (id: (typeof toc)[number][0]) =>
         </section>
 
         <DashCard id="dashcard" title="DashCard" meta={num('dashcard')}>
-          <div class="glass rounded-3xl p-5">
+          <div class="glass rounded-xl p-4">
             <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <p class="text-lg font-bold">Гарчиг</p>
+              <p class="text-base font-semibold">Гарчиг</p>
               <span class="lbl">мета · эх сурвалж</span>
             </div>
             <div class="rounded-2xl bg-surface-strong px-4 py-6 text-center text-sm text-fg-muted">
@@ -215,7 +215,7 @@ const num = (id: (typeof toc)[number][0]) =>
             </div>
             <div class="rounded-2xl border border-border px-4 py-3">
               <p class="lbl mb-2">segClass (харагдац)</p>
-              <div class="inline-flex gap-1 rounded-full bg-surface-strong p-1">
+              <div class="inline-flex gap-1 rounded-lg border border-border bg-surface-strong p-0.5">
                 <button type="button" class={segClass(true)} aria-pressed="true">
                   Шугам
                 </button>

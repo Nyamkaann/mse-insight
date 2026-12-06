@@ -4,6 +4,7 @@ import unittest
 
 import build_financials as bf
 import financial_reports as fr
+import ocr_reports as ocr
 
 MOF = """
                          АПУ ХК
@@ -92,6 +93,27 @@ class ParseTests(unittest.TestCase):
         self.assertAlmostEqual(f["netIncome"], 178_360_841_510, places=0)
         self.assertEqual(fr.check(f), [])
 
+    def test_negative_revenue_line_skipped(self):
+        lines = BOM[:4] + [
+            "      Хүүгийн орлого болон түүнтэй адилтгах орлого     (1,367,365,682)    (1,178,768,938)",
+        ] + BOM[4:]
+        f = fr.to_fields(fr.parse_lines(lines))
+        self.assertAlmostEqual(f["revenue"], (676_302_936.01 + 164_560_909.42) * 1000, places=0)
+
+    def test_split_thousands_rejoined(self):
+        label, values = fr.split_line("Борлуулалтын орлого      25.1      193,    427,609          144,      344,329")
+        self.assertEqual(values[-2:], ["193,427,609", "144,344,329"])
+
+    def test_report_year(self):
+        self.assertEqual(fr.report_year(["For the year ended 31 December 2020", "as at 31 December 2019"]), 2020)
+        self.assertEqual(fr.report_year(["2023 оны 12 дугаар сарын 31-ний өдрөөрх", "2023 оны 12 дугаар сарын 31"]), 2023)
+        self.assertEqual(fr.report_year(MOF), 2024)
+        self.assertIsNone(fr.report_year(BOM))
+
+    def test_tiny_finance_revenue_rejected(self):
+        p = fr.Parsed(unit=1, kind="finance", raw={"interestIncome": 1e6, "totalAssets": 1e12})
+        self.assertIsNone(fr.to_fields(p)["revenue"])
+
     def test_check_flags_unbalanced(self):
         f = {"totalAssets": 100.0, "totalLiabilities": 10.0, "totalEquity": 10.0, "netIncome": 1.0}
         self.assertTrue(any("тэнцэхгүй" in x for x in fr.check(f)))
@@ -141,9 +163,63 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(dropped, ["FY2016"])  # ×1000 → нэгжийн алдаа
         self.assertIn("FY2020", [p["period"] for p in keep])  # ×20 → бодит өсөлт байж болно
 
+    def test_drop_ocr_duplicates(self):
+        ps = [{"period": "FY2018", "totalAssets": 39e9, "netIncome": 5.1e9, "extraction": "text"},
+              {"period": "FY2019", "totalAssets": 39.01e9, "netIncome": 5.1e9, "extraction": "ocr"},
+              {"period": "FY2020", "totalAssets": 65e9, "netIncome": 7e9, "extraction": "ocr"}]
+        keep, dropped = bf.drop_ocr_duplicates(ps)
+        self.assertEqual(dropped, ["FY2019"])
+        self.assertEqual([p["period"] for p in keep], ["FY2018", "FY2020"])
+
     def test_period_info(self):
         self.assertEqual(bf.period_info(2024, 2), ("2024H1", "2024-06-30"))
         self.assertEqual(bf.period_info(2024, 4), ("FY2024", "2024-12-31"))
+
+
+def tsv(words):
+    """(left, width, text) жагсаалтаас нэг мөрийн tesseract TSV."""
+    head = "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext"
+    rows = [f"5\t1\t1\t1\t1\t{i}\t{l}\t100\t{w}\t20\t90\t{t}" for i, (l, w, t) in enumerate(words, 1)]
+    return "\n".join([head, *rows])
+
+
+class OcrTests(unittest.TestCase):
+    def test_rebuild_columns(self):
+        line = ocr.rebuild_lines(tsv([(10, 40, "1.3"), (80, 60, "НИЙТ"), (150, 150, "ХӨРӨНГИЙН"),
+                                      (310, 50, "ДҮН"), (600, 30, "1"), (640, 45, "079"), (692, 45, "711"),
+                                      (900, 190, "1.018.481.298")]))[0]
+        label, values = fr.split_line(line)
+        self.assertEqual(label, "НИЙТ ХӨРӨНГИЙН ДҮН")
+        self.assertEqual(values, ["1,079,711", "1,018,481,298"])
+
+    def test_rejoin_broken_numbers(self):
+        line = ocr.rebuild_lines(tsv([(10, 200, "Нийт"), (400, 90, "1,079"), (495, 140, "711,731,273"),
+                                      (800, 40, "29"), (845, 170, ",888,320,000:00")]))[0]
+        self.assertEqual(fr.split_line(line)[1], ["1,079,711,731,273", "29,888,320,000.00"])
+
+    def test_fix_token(self):
+        self.assertEqual(ocr.fix_token("1,O79,7l1"), "1,079,711")
+        self.assertEqual(ocr.fix_token("(12.345.678)"), "(12,345,678)")
+        self.assertEqual(ocr.fix_token("Орлого"), "Орлого")
+        self.assertEqual(ocr.fix_token("448,052,351,8171"), "448,052,351,817")
+        self.assertEqual(ocr.fix_token("120,713,060,250,"), "120,713,060,250")
+        self.assertEqual(ocr.fix_token("(242,954,923,724."), "(242,954,923,724)")
+
+    def test_ocr_confusions(self):
+        self.assertEqual(ocr.fix_token("769,778,376,449,09"), "769,778,376,449.09")
+        self.assertEqual(ocr.fix_token(".1,626,561,592.92"), "1,626,561,592.92")
+        p = fr.parse_lines(["1.12   Нийгхөрөнгийн дүн.    17,350,642,072,349.80    20,302,724,608,107.70",
+                            "2426   Ургхугацаат зээл    100    200"])
+        self.assertAlmostEqual(p.raw["totalAssets"], 20_302_724_608_107.70)
+        self.assertEqual(p.raw["longLoans"], 200)
+
+    def test_junk_between_label_and_values(self):
+        self.assertEqual(fr.split_line("Нийт хөрөнгө    a    148,941,813    ий    136,608,039"),
+                         ("Нийт хөрөнгө", ["148,941,813", "136,608,039"]))
+
+    def test_label_without_spaces(self):
+        p = fr.parse_lines(["13    НИЙТХӨРӨНГИЙН ДҮН    1,018,481,298,817    1,070,430,528,089"])
+        self.assertEqual(p.raw["totalAssets"], 1_070_430_528_089)
 
 
 if __name__ == "__main__":

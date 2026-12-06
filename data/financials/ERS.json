@@ -1,9 +1,10 @@
 {
   "currency": "MNT",
-  "fetchedAt": "2026-12-05T15:02:03.000Z",
+  "fetchedAt": "2026-12-06T09:06:08.000Z",
   "periods": [
     {
       "dps": 0,
+      "extraction": "text",
       "netIncome": -49598600,
       "period": "FY2015",
       "periodEnd": "2015-12-31",
@@ -16,6 +17,7 @@
     },
     {
       "dps": 0,
+      "extraction": "text",
       "netIncome": 40120800,
       "period": "FY2016",
       "periodEnd": "2016-12-31",
@@ -28,6 +30,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": 6601100,
       "period": "2018H1",
       "periodEnd": "2018-06-30",
@@ -40,6 +43,7 @@
     },
     {
       "dps": 150,
+      "extraction": "text",
       "netIncome": 6317900,
       "period": "FY2018",
       "periodEnd": "2018-12-31",
@@ -52,6 +56,7 @@
     },
     {
       "dps": 0,
+      "extraction": "text",
       "netIncome": 38201100,
       "period": "FY2021",
       "periodEnd": "2021-12-31",
@@ -64,6 +69,7 @@
     },
     {
       "dps": 0,
+      "extraction": "text",
       "netIncome": 45738900,
       "period": "FY2022",
       "periodEnd": "2022-12-31",
@@ -76,6 +82,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": 49778201,
       "period": "2025H1",
       "periodEnd": "2025-06-30",

@@ -1,9 +1,10 @@
 {
   "currency": "MNT",
-  "fetchedAt": "2026-12-05T15:02:03.000Z",
+  "fetchedAt": "2026-12-06T09:06:08.000Z",
   "periods": [
     {
       "dps": 0,
+      "extraction": "text",
       "netIncome": 348125600,
       "period": "FY2015",
       "periodEnd": "2015-12-31",
@@ -16,6 +17,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": -221675800,
       "period": "2016H1",
       "periodEnd": "2016-06-30",
@@ -28,6 +30,7 @@
     },
     {
       "dps": 0,
+      "extraction": "text",
       "netIncome": 922127200,
       "period": "FY2016",
       "periodEnd": "2016-12-31",
@@ -40,6 +43,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": -28116600,
       "period": "2017H1",
       "periodEnd": "2017-06-30",
@@ -52,6 +56,7 @@
     },
     {
       "dps": 100,
+      "extraction": "text",
       "netIncome": 1131606600,
       "period": "FY2017",
       "periodEnd": "2017-12-31",
@@ -64,6 +69,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": -96194900,
       "period": "2018H1",
       "periodEnd": "2018-06-30",
@@ -76,6 +82,7 @@
     },
     {
       "dps": 3958.7,
+      "extraction": "text",
       "netIncome": 1771381500,
       "period": "FY2018",
       "periodEnd": "2018-12-31",
@@ -88,6 +95,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": -137982900,
       "period": "2019H1",
       "periodEnd": "2019-06-30",
@@ -100,6 +108,7 @@
     },
     {
       "dps": 0,
+      "extraction": "text",
       "netIncome": 2166189900,
       "period": "FY2019",
       "periodEnd": "2019-12-31",
@@ -112,6 +121,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": -183861500,
       "period": "2020H1",
       "periodEnd": "2020-06-30",
@@ -124,6 +134,7 @@
     },
     {
       "dps": 100,
+      "extraction": "text",
       "netIncome": 1647220400,
       "period": "FY2021",
       "periodEnd": "2021-12-31",
@@ -136,6 +147,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": -54890200,
       "period": "2022H1",
       "periodEnd": "2022-06-30",
@@ -148,6 +160,7 @@
     },
     {
       "dps": 0,
+      "extraction": "text",
       "netIncome": 2518560600,
       "period": "FY2022",
       "periodEnd": "2022-12-31",

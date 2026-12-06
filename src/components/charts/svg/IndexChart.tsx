@@ -66,7 +66,7 @@ export default function IndexChart({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="num text-2xl font-bold">{formatNumber(vals.at(-1)!)}</p>
-          <p className={`num text-sm font-semibold ${change >= 0 ? 'text-accent' : 'text-warn'}`}>
+          <p className={`num text-sm font-semibold ${change >= 0 ? 'text-up' : 'text-down'}`}>
             <span aria-hidden="true">{change >= 0 ? '▲' : '▼'}</span>{' '}
             {formatPercent(change, { signed: true })} ·{' '}
             {RANGES.find((r) => r.value === range)!.label}

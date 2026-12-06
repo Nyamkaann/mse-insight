@@ -98,41 +98,76 @@ def report_files(ticker: str) -> dict[tuple[int, int], Path]:
     return found
 
 
-def parse_file(path: Path) -> tuple[dict | None, str | None]:
+def parse_file(path: Path) -> tuple[dict | None, str | None, str]:
+    """(талбарууд, алдаа, extraction). Текстгүй PDF-д ocr_reports.py-ийн {pdf}.ocr.txt-ийг уншина."""
+    extraction = "text"
     try:
         lines = fr.extract_lines(str(path))
     except Exception as e:  # эвдэрсэн эсвэл нууц үгтэй PDF
-        return None, f"PDF нээгдсэнгүй ({type(e).__name__})"
+        return None, f"PDF нээгдсэнгүй ({type(e).__name__})", extraction
     if sum(len(l) for l in lines) < 200:
         en = path.with_name(path.stem + "_EN.pdf")
         if en.exists():
             lines = fr.extract_lines(str(en))
-        if sum(len(l) for l in lines) < 200:
-            return None, "текстгүй (скан зураг)"
+    if sum(len(l) for l in lines) < 200:
+        ocr = path.with_name(path.name + ".ocr.txt")
+        if not ocr.exists():
+            return None, "текстгүй (скан зураг, OCR хийгдээгүй)", extraction
+        import ocr_reports
+
+        lines = [ocr_reports.fix_line(l) for l in ocr.read_text(encoding="utf-8").split("\n") if l.strip()]
+        extraction = "ocr"
+    year = int(FILE_RE.match(path.name)[1]) if FILE_RE.match(path.name) else None
+    found = fr.report_year(lines)
+    if year and found and found != year:
+        return None, f"файлд {found} оны тайлан байна ({year} биш)", extraction
     p = fr.parse_lines(lines)
     fields = fr.to_fields(p)
     problems = fr.check(fields)
+    if extraction == "ocr" and not problems:
+        # Нэг тоотой мөр: тайлант үе үү, өмнөх үе үү гэдэг тодорхойгүй (нөгөө багана уншигдаагүй)
+        if p.ncols.get("netIncome", 0) < 2:
+            problems.append("цэвэр ашгийн мөрийн хоёр багана уншигдаагүй")
+        if fields["revenue"] is not None and min(p.ncols.get(k, 2) for k in ("sales", "premiums", "interestIncome")) < 2:
+            fields["revenue"] = None
+    if extraction == "ocr" and not problems and (p.raw.get("totalEquity") is None or p.raw.get("totalLiabilities") is None):
+        # өмчийг хөрөнгө − өрөөр нөхвөл баланс шалгалт утгаа алдана → OCR-д гурвууланг шаардана
+        problems.append("өр эсвэл өмчийн мөр уншигдаагүй (баланс шалгах боломжгүй)")
     if problems:
-        return None, "; ".join(problems)
-    return fields, None
+        return None, ("OCR: " if extraction == "ocr" else "") + "; ".join(problems), extraction
+    return fields, None, extraction
 
 
 def drop_outliers(periods: list[dict]) -> tuple[list[dict], list[str]]:
-    """Нэгжийн алдаа (төгрөг ↔ мянган төгрөг): нийт хөрөнгө нь хөрш үе бүрээсээ ~1000 дахин
-    (500–2000) зөрүүтэй үеийг хасна. Хурдан өсч буй компанийн бодит өсөлтийг хасахгүй."""
-    def unit_jump(a: float, b: float) -> bool:
-        r = max(a, b) / min(a, b)
-        return 500 <= r <= 2000
-
+    """Нэгжийн алдаа (төгрөг ↔ мянган/сая төгрөг): нийт хөрөнгө нь компанийн бүх үеийн медианаас
+    500+ дахин зөрүүтэй үеийг хасна. Медиантай харьцуулдаг тул нэг алдаатай үе хөршөө хасуулахгүй,
+    хурдан өсч буй компанийн бодит өсөлтийг (×20) ч хасахгүй."""
+    vals = sorted(p["totalAssets"] for p in periods if p["totalAssets"] and p["totalAssets"] > 0)
+    if len(vals) < 2:
+        return periods, []
+    med = vals[len(vals) // 2]
     keep, dropped = [], []
-    for i, p in enumerate(periods):
+    for p in periods:
         a = p["totalAssets"]
-        neighbors = [q["totalAssets"] for q in periods[max(0, i - 1):i] + periods[i + 1:i + 2]
-                     if q["totalAssets"] and q["totalAssets"] > 0]
-        if a and a > 0 and neighbors and all(unit_jump(a, n) for n in neighbors):
+        if a and a > 0 and max(a / med, med / a) >= 500:
             dropped.append(p["period"])
         else:
             keep.append(p)
+    return keep, dropped
+
+
+def drop_ocr_duplicates(periods: list[dict]) -> tuple[list[dict], list[str]]:
+    """OCR үеийн нийт хөрөнгө, цэвэр ашиг хоёулаа өөр үеийнхтэй (±0.5%) ижил бол өмнөх үеийн
+    баганыг уншсан гэж үзэж хасна."""
+    def same(x, y):
+        return x is not None and y is not None and abs(x - y) <= 0.005 * max(abs(x), abs(y), 1)
+
+    keep, dropped = [], []
+    for p in periods:
+        dup = p.get("extraction") == "ocr" and any(
+            q is not p and same(p["totalAssets"], q["totalAssets"]) and same(p["netIncome"], q["netIncome"])
+            for q in periods)
+        (dropped.append(p["period"]) if dup else keep.append(p))
     return keep, dropped
 
 
@@ -185,9 +220,9 @@ def build(tickers: list[str], dry_run: bool) -> int:
         for year, q in sorted(keys):
             period, end = period_info(year, q)
             if (t, period) in manual:
-                fields = manual[(t, period)]
+                fields, extraction = manual[(t, period)], "manual"
             else:
-                fields, err = parse_file(files[(year, q)])
+                fields, err, extraction = parse_file(files[(year, q)])
                 if err:
                     skipped.append(f"{year}Q{q}: {err}")
                     continue
@@ -198,12 +233,18 @@ def build(tickers: list[str], dry_run: bool) -> int:
                 "revenue": whole(fields["revenue"]), "netIncome": whole(fields["netIncome"]),
                 "totalAssets": whole(fields["totalAssets"]), "totalEquity": whole(fields["totalEquity"]),
                 "totalDebt": whole(fields["totalDebt"]), "sharesOutstanding": whole(shares), "dps": None,
+                "extraction": extraction,
             })
+        periods, dupes = drop_ocr_duplicates(periods)
+        skipped += [f"{x}: OCR тоо өөр үеийнхтэй давхцсан (өмнөх үеийн багана уншигдсан)" for x in dupes]
         periods, dropped = drop_outliers(periods)
-        skipped += [f"{x}: нийт хөрөнгө бусад үеэс 20+ дахин зөрүүтэй (нэгжийн алдаа байж болзошгүй)" for x in dropped]
+        skipped += [f"{x}: нийт хөрөнгө бусад үеийн медианаас 500+ дахин зөрүүтэй (нэгжийн алдаа байж болзошгүй)" for x in dropped]
         line = f"{t}: {len(periods)} үе"
         if periods:
             line += f" ({periods[0]['period']}–{periods[-1]['period']}), хувьцааны тоо: {shares_src}"
+        n_ocr = sum(p["extraction"] == "ocr" for p in periods)
+        if n_ocr:
+            line += f", {n_ocr} үе OCR"
         if estimated:
             line += f", {estimated} үеийн нийтлэгдсэн огноо таамаг (+90 хоног)"
         summary.append(line)

@@ -134,9 +134,9 @@ export default function CompareDashboard({
 }
 
 const VERDICT: Record<Verdict, { label: string; cls: string }> = {
-  improved: { label: 'Сайжирсан', cls: 'bg-accent-soft text-accent' },
+  improved: { label: 'Сайжирсан', cls: 'bg-up-soft text-up' },
   mixed: { label: 'Холимог', cls: 'bg-surface-strong text-fg-muted' },
-  worse: { label: 'Муудсан', cls: 'bg-warn-soft text-warn' },
+  worse: { label: 'Муудсан', cls: 'bg-down-soft text-down' },
   'n/a': { label: '—', cls: 'text-fg-muted' },
 };
 
@@ -330,7 +330,7 @@ function Dashboard({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-3 lg:pl-[324px]">
-        <h1 className="mr-2 text-3xl font-bold tracking-tight">Харьцуулалт</h1>
+        <h1 className="mr-2 text-[22px] font-bold tracking-tight">Харьцуулалт</h1>
         {s.tickers.map((t) => (
           <span
             key={t}
@@ -369,7 +369,7 @@ function Dashboard({
           className="min-w-0 space-y-6 lg:sticky lg:top-20 lg:self-start"
           aria-label="Шүүлтүүр"
         >
-          <section className="glass space-y-5 rounded-3xl p-5">
+          <section className="glass space-y-5 rounded-xl p-4">
             <div>
               <h2 className="lbl mb-3">Салбар</h2>
               <div className="flex flex-wrap gap-2" role="group" aria-label="Салбар">
@@ -437,7 +437,7 @@ function Dashboard({
             </div>
           </section>
 
-          <section className="glass rounded-3xl p-5">
+          <section className="glass rounded-xl p-4">
             <h2 className="lbl mb-3">Үзүүлэлт</h2>
             <div className="flex flex-wrap gap-2" role="group" aria-label="Хүснэгтийн үзүүлэлт">
               {TABLE_METRICS.map((k) => {
@@ -464,7 +464,7 @@ function Dashboard({
         {/* ---------- Main ---------- */}
         <div className="min-w-0 space-y-6">
           <section
-            className="glass flex flex-wrap items-center justify-between gap-4 rounded-3xl px-5 py-4"
+            className="glass flex flex-wrap items-center justify-between gap-4 rounded-xl px-4 py-3"
             aria-label="Үе ба суурь"
           >
             <div className="flex flex-wrap items-center gap-3">
@@ -472,7 +472,7 @@ function Dashboard({
               <div
                 role="radiogroup"
                 aria-label="Тайлант үе"
-                className="flex flex-wrap rounded-full bg-surface-strong p-1"
+                className="flex flex-wrap rounded-lg border border-border bg-surface-strong p-0.5"
               >
                 {data.periods.map((p, i) => (
                   <button
@@ -493,7 +493,7 @@ function Dashboard({
               <div
                 role="radiogroup"
                 aria-label="Харьцуулах суурь"
-                className="flex rounded-full bg-surface-strong p-1"
+                className="flex rounded-lg border border-border bg-surface-strong p-0.5"
               >
                 {(['prev', 'avg5'] as const).map((b) => (
                   <button
@@ -512,7 +512,7 @@ function Dashboard({
           </section>
 
           {selected.length === 0 ? (
-            <div className="glass rounded-3xl p-10 text-center">
+            <div className="glass rounded-xl p-8 text-center">
               <p className="font-semibold">Компани сонгоно уу</p>
               <p className="mt-1 text-sm text-fg-muted">
                 Зүүн талын жагсаалтаас 5 хүртэлх компани сонгоно.
@@ -525,9 +525,9 @@ function Dashboard({
                 aria-label="Нэгтгэл"
               >
                 {kpis.map((k) => (
-                  <div key={k.key} className="glass rounded-3xl p-5">
+                  <div key={k.key} className="glass rounded-xl p-4">
                     <p className="lbl">{k.label}</p>
-                    <p className="num mt-2 text-3xl font-bold tracking-tight">
+                    <p className="num mt-0.5 text-xl font-semibold tracking-tight">
                       {k.cur === null ? '—' : k.fmt(k.cur)}
                     </p>
                     <p className="mt-1 text-sm">
@@ -542,7 +542,7 @@ function Dashboard({
                 ))}
               </section>
 
-              <section className="glass rounded-3xl p-5" aria-label="График">
+              <section className="glass rounded-xl p-4" aria-label="График">
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                   <div
                     role="radiogroup"
@@ -565,7 +565,7 @@ function Dashboard({
                   <div
                     role="radiogroup"
                     aria-label="Харагдац"
-                    className="flex rounded-full bg-surface-strong p-1"
+                    className="flex rounded-lg border border-border bg-surface-strong p-0.5"
                   >
                     {(
                       [
@@ -642,9 +642,9 @@ function Dashboard({
               </section>
 
               {insights.length > 0 && (
-                <section className="glass rounded-3xl p-5" aria-labelledby="insights-title">
+                <section className="glass rounded-xl p-4" aria-labelledby="insights-title">
                   <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                    <h2 id="insights-title" className="text-lg font-bold">
+                    <h2 id="insights-title" className="text-base font-semibold">
                       Тойм
                     </h2>
                     <span className="lbl">Одоо vs 5 жилийн дундаж</span>
@@ -671,8 +671,8 @@ function Dashboard({
               )}
 
               <section className="glass overflow-hidden rounded-3xl" aria-labelledby="table-title">
-                <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-5">
-                  <h2 id="table-title" className="text-lg font-bold">
+                <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-4">
+                  <h2 id="table-title" className="text-base font-semibold">
                     Үзүүлэлтүүд · {periodLabel === 'Одоо' ? 'Одоо (TTM)' : periodLabel}
                   </h2>
                   <span className="lbl">
@@ -680,18 +680,18 @@ function Dashboard({
                   </span>
                 </div>
                 <div className="relative mt-3 overflow-x-auto">
-                  <table className="w-full min-w-[720px] text-sm">
+                  <table className="data-table w-full min-w-[720px] text-sm">
                     <thead>
                       <tr className="border-b border-border text-xs text-fg-muted">
                         <th scope="col" className="px-5 py-3 text-left font-semibold">
                           {sortBtn('ticker', 'Компани')}
                         </th>
                         {s.cols.map((k) => (
-                          <th key={k} scope="col" className="px-3 py-3 text-right font-semibold">
+                          <th key={k} scope="col" className="px-3 py-2 text-right font-semibold">
                             {sortBtn(k, METRIC[k].label)}
                           </th>
                         ))}
-                        <th scope="col" className="px-3 py-3 text-center font-semibold">
+                        <th scope="col" className="px-3 py-2 text-center font-semibold">
                           {METRIC[s.metric].label} 5 жил
                         </th>
                         <th scope="col" className="px-5 py-3 text-right font-semibold">
@@ -736,7 +736,7 @@ function Dashboard({
                             {changes.map(({ k, change, higherIsBetter }) => {
                               const val = c.snapshots[s.period]![k];
                               return (
-                                <td key={k} className="px-3 py-3 text-right align-top">
+                                <td key={k} className="px-3 py-2 text-right align-top">
                                   <span className="num block font-semibold">
                                     {val === null ? '—' : METRIC[k].fmt(val)}
                                   </span>
@@ -750,7 +750,7 @@ function Dashboard({
                                 </td>
                               );
                             })}
-                            <td className="px-3 py-3 text-center">
+                            <td className="px-3 py-2 text-center">
                               <Spark
                                 values={c.snapshots.map((x) => x[s.metric])}
                                 color={colorOf(c.ticker)}
@@ -771,7 +771,7 @@ function Dashboard({
                           Зах зээлийн медиан
                         </th>
                         {s.cols.map((k) => (
-                          <td key={k} className="num px-3 py-3 text-right text-fg-muted">
+                          <td key={k} className="num px-3 py-2 text-right text-fg-muted">
                             {data.market[s.period]![k] === null
                               ? '—'
                               : METRIC[k].fmt(data.market[s.period]![k]!)}

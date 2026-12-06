@@ -34,11 +34,21 @@ RULES: list[tuple[str, list[str], list[str]]] = [
      [r"ногдох", r"хувьцаа", r"зогсоосон", r"бусад", r"дэлгэрэнгүй"]),
     ("sales", [r"^борлуулалтын орлого", r"^нийт борлуулалтын орлого"], [r"өртөг"]),
     ("premiums", [r"даатгалын хураамжийн нийт орлого", r"даатгалын хураамжийн орлого"], [r"цэвэр"]),
-    ("interestIncome", [r"^хүүгийн орлого", r"^хүүний орлого$", r"^interest income"], []),
+    ("interestIncome", [r"^хүүгийн орлого", r"^хүүний орлого$", r"^interest income",
+                        r"^үр ашигт хүүгийн аргыг ашиглан тооцоолсон хүүгийн"], []),
     ("otherIncome", [r"^хүүгийн бус орлого", r"^бусад орлого", r"^other income"], []),
     ("shortLoans", [r"^богино хугацаат зээл"], [r"хүү"]),
     ("longLoans", [r"^урт хугацаат +зээл"], [r"хүү"]),
 ]
+
+
+# Орлогын мөр сөрөг байх боломжгүй: сөрөг бол мөнгөн гүйлгээний тохируулгын мөр (жишээ нь
+# "Хүүгийн орлого болон түүнтэй адилтгах орлого (1,178,768,938)") тул алгасаж хайлтыг үргэлжлүүлнэ.
+POSITIVE_ONLY = {"sales", "premiums", "interestIncome"}
+
+
+def _nospace(pattern: str) -> str:
+    return pattern.replace(" +", "").replace(" ", "")
 
 
 @dataclass
@@ -46,7 +56,8 @@ class Parsed:
     unit: int = 1
     period: str | None = None
     raw: dict[str, float | None] = field(default_factory=dict)
-    kind: str | None = None  # sales | insurance | finance
+    kind: str | None = None
+    ncols: dict[str, int] = field(default_factory=dict)  # мөрөнд уншигдсан тооны багана  # sales | insurance | finance
 
 
 def parse_num(tok: str) -> float | None:
@@ -76,21 +87,39 @@ def detect_unit(text: str) -> int:
     return 1
 
 
+# OCR-ын тогтмол андуурал (т → г): "Нийгхөрөнгийн", "Ургхугацаат"
+OCR_FIXES = [(r"\bнийг(?=\s*(?:хөр|өр|эзд|эзэм|ашиг|актив))", "нийт"), (r"\bург(?=\s*хуга)", "урт")]
+
+
 def norm_label(s: str) -> str:
     s = s.lower().replace("(", " (").replace(")", ") ")
     s = re.sub(r"[\s ]+", " ", s).strip()
+    s = re.sub(r"^[^\w(]+|[^\w)]+$", "", s)  # эхний/сүүлийн хашилт, цэг
+    for pat, rep in OCR_FIXES:
+        s = re.sub(pat, rep, s)
     return re.sub(r"\( ", "(", re.sub(r" \)", ")", s))
 
 
 def split_line(line: str) -> tuple[str | None, list[str]]:
     """(шошго, утгууд). Баганууд 3+ хоосон зайгаар тусгаарлагдсан."""
-    parts = [p.strip() for p in re.split(r"\s{3,}", line.strip()) if p.strip()]
+    # pypdf заримдаа "144,344,329"-ийг "144,      344,329" гэж таслана → нийлүүлнэ
+    line = re.sub(r"(\d,)\s+(?=\d{3}\b)", r"\1", line)
+    parts = [p.strip() for p in re.split(r"\s{3,}", line.strip()) if re.search(r"\w", p)]
     if parts and CODE_RE.match(parts[0]):
         parts = parts[1:]
     values: list[str] = []
-    while parts and is_value(parts[-1]):
-        values.insert(0, parts.pop())
+    while parts and (is_value(parts[-1]) or (values and _junk(parts[-1]))):
+        p = parts.pop()
+        if is_value(p):
+            values.insert(0, p)
+    while parts and _junk(parts[-1]):
+        parts.pop()  # OCR-ын хог ("a", "ий:") нэр ба тооны хооронд
     return (" ".join(parts) if parts else None), values
+
+
+def _junk(part: str) -> bool:
+    """1–3 тэмдэгттэй, цифргүй хэсэг (OCR хог). Мөрийн код биш."""
+    return len(part) <= 3 and not re.search(r"\d", part)
 
 
 def parse_lines(lines: list[str]) -> Parsed:
@@ -112,16 +141,46 @@ def parse_lines(lines: list[str]) -> Parsed:
         if not label or not values:
             continue
         nl = norm_label(label)
+        ns = nl.replace(" ", "")  # OCR зай гээдэг: "НИЙТХӨРӨНГИЙН ДҮН"
         for key, pats, excl in RULES:
             if key in out.raw:
                 continue
-            if any(re.search(p, nl) for p in pats) and not any(re.search(x, nl) for x in excl):
+            hit = any(re.search(p, nl) or re.search(_nospace(p), ns) for p in pats)
+            if hit and not any(re.search(x, nl) or re.search(_nospace(x), ns) for x in excl):
                 v = parse_num(values[-1])
+                if key in POSITIVE_ONLY and (v is None or v <= 0):
+                    break
                 out.raw[key] = v * out.unit if v is not None else None
+                out.ncols[key] = len(values)
                 break
     r = out.raw
     out.kind = "sales" if "sales" in r else "insurance" if "premiums" in r else "finance" if "interestIncome" in r else None
     return out
+
+
+YEAR_PATTERNS = [
+    (r"(?:year|period) ended 31 december (\d{4})", 4),
+    (r"as (?:at|of) 31 december (\d{4})", 4),
+    (r"(\d{4}) оны 12 (?:дугаар|-р|-p) сарын 31", 4),
+    (r"(?:period|six months) ended 30 june (\d{4})", 2),
+    (r"as (?:at|of) 30 june (\d{4})", 2),
+    (r"(\d{4}) оны 6 (?:дугаар|-р|-p) сарын 30", 2),
+    (r"тайлант үе:\s*\d{4}\.\d{2}\.\d{2}\s*-\s*(\d{4})\.(12|06)\.\d{2}", 0),
+]
+
+
+def report_year(lines: list[str]) -> int | None:
+    """Тайлангийн эхний хуудсуудаас тайлант оныг (хамгийн олон дурдагдсан) олно."""
+    low = "\n".join(lines[:600]).lower()
+    counts: dict[int, int] = {}
+    for pat, _ in YEAR_PATTERNS:
+        for m in re.finditer(pat, low):
+            y = int(m.group(1))
+            counts[y] = counts.get(y, 0) + 1
+    if not counts:
+        return None
+    best = max(counts.values())
+    return max(y for y, c in counts.items() if c == best)  # тэнцвэл сүүлийн он (харьцуулах багана өмнөх он)
 
 
 def _sum(*vals: float | None) -> float | None:
@@ -139,6 +198,9 @@ def to_fields(p: Parsed) -> dict[str, float | None]:
         revenue = _sum(r.get("interestIncome"), r.get("otherIncome"))
     else:
         revenue = None
+    assets = r.get("totalAssets")
+    if p.kind == "finance" and revenue is not None and assets and revenue < assets * 0.005:
+        revenue = None  # банк/ББСБ-ийн орлого хөрөнгийн 0.5%-иас бага → тэмдэглэлийн хүснэгтээс андуурсан
     debt = None
     if p.kind == "sales" and ("shortLoans" in r or "longLoans" in r):
         debt = _sum(r.get("shortLoans"), r.get("longLoans")) or 0.0

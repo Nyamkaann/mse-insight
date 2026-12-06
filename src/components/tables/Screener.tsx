@@ -305,7 +305,7 @@ function ScreenerInner({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-3 lg:pl-[304px]">
-        <h1 className="mr-2 text-3xl font-bold tracking-tight">Хувьцааны жагсаалт</h1>
+        <h1 className="mr-2 text-[22px] font-bold tracking-tight">Хувьцааны жагсаалт</h1>
         <span
           className="glass-flat num rounded-full px-4 py-1.5 text-sm font-bold"
           aria-live="polite"
@@ -348,7 +348,7 @@ function ScreenerInner({
           className={`min-w-0 space-y-6 lg:sticky lg:top-20 lg:block lg:self-start ${showFilters ? '' : 'hidden'}`}
           aria-label="Шүүлтүүр"
         >
-          <section className="glass space-y-5 rounded-3xl p-5">
+          <section className="glass space-y-5 rounded-xl p-4">
             <div>
               <h2 className="lbl mb-3">Салбар</h2>
               <div className="flex flex-wrap gap-2" role="group" aria-label="Салбар">
@@ -418,7 +418,7 @@ function ScreenerInner({
             </div>
           </section>
 
-          <section className="glass rounded-3xl p-5">
+          <section className="glass rounded-xl p-4">
             <h2 className="lbl mb-3">Багана</h2>
             <div className="flex flex-wrap gap-2" role="group" aria-label="Багана">
               {METRICS.map((m) => {
@@ -446,32 +446,32 @@ function ScreenerInner({
             className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4"
             aria-label="Шүүлтүүрийн нэгтгэл"
           >
-            <div className="glass rounded-3xl p-4 sm:p-5">
+            <div className="glass rounded-[10px] px-3 py-2.5">
               <p className="lbl">Үнэлгээ, ₮</p>
-              <p className="num mt-2 text-xl font-bold whitespace-nowrap sm:text-3xl">
+              <p className="num mt-0.5 text-xl font-semibold whitespace-nowrap">
                 {abbreviate(kpi.cap)}
               </p>
               <p className="mt-1 text-xs text-fg-muted sm:text-sm">
                 {data.length} хувьцаа{kpi.illiquid > 0 && ` · ${kpi.illiquid} нь хөрвөх чадвар сул`}
               </p>
             </div>
-            <div className="glass rounded-3xl p-4 sm:p-5">
+            <div className="glass rounded-[10px] px-3 py-2.5">
               <p className="lbl">Медиан P/E</p>
-              <p className="num mt-2 text-xl font-bold sm:text-3xl">
+              <p className="num mt-0.5 text-xl font-semibold">
                 {kpi.pe === null ? '—' : `${formatNumber(kpi.pe, { min: 1, max: 1 })}x`}
               </p>
               <p className="mt-1 text-xs sm:text-sm">{vsAll(kpi.pe, all.pe, false, false)}</p>
             </div>
-            <div className="glass rounded-3xl p-4 sm:p-5">
+            <div className="glass rounded-[10px] px-3 py-2.5">
               <p className="lbl">Медиан ROE</p>
-              <p className="num mt-2 text-xl font-bold sm:text-3xl">
+              <p className="num mt-0.5 text-xl font-semibold">
                 {formatPercent(kpi.roe, { digits: 1 })}
               </p>
               <p className="mt-1 text-xs sm:text-sm">{vsAll(kpi.roe, all.roe, true, true)}</p>
             </div>
-            <div className="glass rounded-3xl p-4 sm:p-5">
+            <div className="glass rounded-[10px] px-3 py-2.5">
               <p className="lbl">Медиан ногдол ашгийн өгөөж</p>
-              <p className="num mt-2 text-xl font-bold sm:text-3xl">
+              <p className="num mt-0.5 text-xl font-semibold">
                 {formatPercent(kpi.dy, { digits: 1 })}
               </p>
               <p className="mt-1 text-xs sm:text-sm">{vsAll(kpi.dy, all.dy, true, true)}</p>
@@ -479,8 +479,8 @@ function ScreenerInner({
           </section>
 
           <section className="glass overflow-hidden rounded-3xl" aria-labelledby="screener-title">
-            <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-5">
-              <h2 id="screener-title" className="text-lg font-bold">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-4">
+              <h2 id="screener-title" className="text-base font-semibold">
                 Хувьцаа{' '}
                 {asOf && <span className="text-sm font-normal text-fg-muted">· {asOf}</span>}
               </h2>
@@ -488,7 +488,7 @@ function ScreenerInner({
             </div>
 
             <div className="relative mt-3 hidden overflow-x-auto md:block">
-              <table className="w-full text-sm">
+              <table className="data-table w-full text-sm">
                 <thead>
                   {table.getHeaderGroups().map((hg) => (
                     <tr key={hg.id} className="border-b border-border">
@@ -507,7 +507,7 @@ function ScreenerInner({
                                   ? 'descending'
                                   : undefined
                             }
-                            className={`px-2 py-3 text-xs font-semibold whitespace-nowrap text-fg-muted first:pl-5 last:pr-5 ${h.column.id === 'ticker' || h.column.id === 'select' ? 'text-left' : 'text-right'}`}
+                            className={`px-2 py-2 text-xs font-semibold whitespace-nowrap text-fg-muted first:pl-4 last:pr-4 ${h.column.id === 'ticker' || h.column.id === 'select' ? 'text-left' : 'text-right'}`}
                           >
                             <span className="inline-flex items-center gap-1">
                               {canSort ? (
@@ -541,7 +541,7 @@ function ScreenerInner({
                       {row.getAllCells().map((cell) => (
                         <td
                           key={cell.id}
-                          className={`px-2 py-3 first:pl-5 last:pr-5 ${cell.column.id === 'ticker' || cell.column.id === 'select' ? 'text-left' : 'text-right'}`}
+                          className={`px-2 py-2 first:pl-4 last:pr-4 ${cell.column.id === 'ticker' || cell.column.id === 'select' ? 'text-left' : 'text-right'}`}
                         >
                           {flexRender(cell.column.columnDef.cell, cell.getContext())}
                         </td>

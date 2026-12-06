@@ -150,6 +150,8 @@ export const financialPeriod = z.object({
   sharesOutstanding: z.number().positive().nullable(),
   /** Тухайн үеийн нэгж хувьцаанд ногдох ногдол ашиг ₮ */
   dps: z.number().nonnegative().nullable(),
+  /** Тоог хэрхэн гаргасан: PDF-ийн текст, скан зургийн OCR, эсвэл гараар оруулсан */
+  extraction: z.enum(['text', 'ocr', 'manual']).optional(),
 });
 export const financialsFile = fileMeta.extend({
   ticker,

@@ -1,9 +1,10 @@
 {
   "currency": "MNT",
-  "fetchedAt": "2026-12-05T15:02:03.000Z",
+  "fetchedAt": "2026-12-06T09:06:08.000Z",
   "periods": [
     {
       "dps": 0,
+      "extraction": "text",
       "netIncome": 696817000,
       "period": "FY2015",
       "periodEnd": "2015-12-31",
@@ -16,6 +17,7 @@
     },
     {
       "dps": 0,
+      "extraction": "text",
       "netIncome": 801576500,
       "period": "FY2016",
       "periodEnd": "2016-12-31",
@@ -28,6 +30,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": 400243400,
       "period": "2017H1",
       "periodEnd": "2017-06-30",
@@ -40,6 +43,7 @@
     },
     {
       "dps": 10000,
+      "extraction": "text",
       "netIncome": 1070680900,
       "period": "FY2017",
       "periodEnd": "2017-12-31",
@@ -52,6 +56,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": 575457800,
       "period": "2018H1",
       "periodEnd": "2018-06-30",
@@ -64,6 +69,7 @@
     },
     {
       "dps": 10000,
+      "extraction": "text",
       "netIncome": 1384457500,
       "period": "FY2018",
       "periodEnd": "2018-12-31",
@@ -76,6 +82,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": 340489800,
       "period": "2019H1",
       "periodEnd": "2019-06-30",
@@ -88,6 +95,7 @@
     },
     {
       "dps": 0,
+      "extraction": "text",
       "netIncome": 676383000,
       "period": "FY2019",
       "periodEnd": "2019-12-31",
@@ -100,6 +108,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": 15005300,
       "period": "2020H1",
       "periodEnd": "2020-06-30",
@@ -111,7 +120,21 @@
       "totalEquity": 2348012900
     },
     {
+      "dps": 0,
+      "extraction": "ocr",
+      "netIncome": 0,
+      "period": "FY2020",
+      "periodEnd": "2020-12-31",
+      "publishedAt": "2021-02-23",
+      "revenue": 762659601,
+      "sharesOutstanding": 65362,
+      "totalAssets": 3399329629,
+      "totalDebt": 0,
+      "totalEquity": 2359722862
+    },
+    {
       "dps": null,
+      "extraction": "text",
       "netIncome": -32682000,
       "period": "2021H1",
       "periodEnd": "2021-06-30",
@@ -124,6 +147,7 @@
     },
     {
       "dps": 0,
+      "extraction": "text",
       "netIncome": -99876100,
       "period": "FY2021",
       "periodEnd": "2021-12-31",
@@ -136,6 +160,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": 99005000,
       "period": "2022H1",
       "periodEnd": "2022-06-30",

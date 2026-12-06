@@ -79,7 +79,7 @@ const allOk = jobs.length > 0 && okJobs === jobs.length;
 <BaseLayout title="Төлөв" description="Өгөгдөл татах ажлуудын сүүлийн төлөв, алдаа.">
   <div class="space-y-6">
     <header class="flex flex-wrap items-center gap-3">
-      <h1 class="mr-1 text-3xl font-bold tracking-tight">Системийн төлөв</h1>
+      <h1 class="mr-1 text-[22px] font-bold tracking-tight">Системийн төлөв</h1>
       {jobs.length > 0 && (
         <span
           class:list={[
@@ -210,7 +210,7 @@ const allOk = jobs.length > 0 && okJobs === jobs.length;
 
     <DashCard id="datasets" title="Өгөгдлийн багцууд" meta={`${datasets.length + 2} файл`}>
       <div class="relative overflow-x-auto">
-        <table class="w-full text-sm">
+        <table class="data-table w-full text-sm">
           <thead>
             <tr class="border-b border-border text-xs text-fg-muted">
               <th scope="col" class="py-2 text-left font-semibold">

@@ -138,7 +138,7 @@ function Builder({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-3 lg:pl-[324px]">
-        <h1 className="mr-2 text-3xl font-bold tracking-tight">Загвар багц</h1>
+        <h1 className="mr-2 text-[22px] font-bold tracking-tight">Загвар багц</h1>
         <span className="glass-flat rounded-full px-4 py-1.5 text-sm font-bold">
           {profile.label}
         </span>
@@ -157,7 +157,7 @@ function Builder({
           className="min-w-0 space-y-6 lg:sticky lg:top-20 lg:self-start"
           aria-label="Багцын тохиргоо"
         >
-          <section className="glass space-y-5 rounded-3xl p-5">
+          <section className="glass space-y-5 rounded-xl p-4">
             <div>
               <h2 className="lbl mb-3">Эрсдэлийн профайл</h2>
               <div
@@ -174,7 +174,7 @@ function Builder({
                       role="radio"
                       aria-checked={on}
                       onClick={() => set('profile', p.id)}
-                      className={`flex items-center justify-between rounded-xl px-3 py-2 text-left text-sm font-semibold transition-colors ${on ? 'bg-surface-solid text-accent shadow-sm' : 'text-fg-muted hover:text-fg'}`}
+                      className={`flex items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-semibold transition-colors ${on ? 'bg-surface text-fg shadow-sm ring-1 ring-border' : 'text-fg-muted hover:text-fg'}`}
                     >
                       {p.label}
                       <span
@@ -224,7 +224,7 @@ function Builder({
                     Math.max(0, Math.min(1e13, Number(e.target.value.replace(/\D/g, '')) || 0)),
                   )
                 }
-                className={`${inputCls} num text-lg font-bold`}
+                className={`${inputCls} num text-base font-semibold`}
               />
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {PRESETS.map((p) => (
@@ -263,7 +263,7 @@ function Builder({
             </div>
           </section>
 
-          <section className="glass rounded-3xl p-5 text-sm">
+          <section className="glass rounded-xl p-4 text-sm">
             <h2 className="lbl mb-3">Хязгаарлалт</h2>
             <dl className="space-y-2">
               {[
@@ -289,7 +289,7 @@ function Builder({
           {result.warnings.length > 0 && (
             <div
               role="alert"
-              className="space-y-1 rounded-3xl bg-warn-soft px-5 py-4 text-sm text-warn"
+              className="space-y-1 rounded-[10px] border border-warn bg-warn-soft px-3 py-2.5 text-sm text-warn"
             >
               {result.warnings.map((w) => (
                 <p key={w}>⚠ {w}</p>
@@ -313,9 +313,9 @@ function Builder({
               ['Үлдэгдэл бэлэн мөнгө', formatMNT(cash, { max: 0 }), 'бүхэл ширхэгээс үлдсэн'],
               ['Шалгуурт тэнцсэн', `${result.eligibleCount}`, `${candidates.length} хувьцаанаас`],
             ].map(([k, v, note]) => (
-              <div key={k} className="glass rounded-3xl p-4 sm:p-5">
+              <div key={k} className="glass rounded-[10px] px-3 py-2.5">
                 <p className="lbl">{k}</p>
-                <p className="num mt-2 text-xl font-bold whitespace-nowrap sm:text-3xl">{v}</p>
+                <p className="num mt-0.5 text-xl font-semibold whitespace-nowrap">{v}</p>
                 <p className="mt-1 text-xs text-fg-muted sm:text-sm">{note}</p>
               </div>
             ))}
@@ -324,32 +324,32 @@ function Builder({
           {result.picks.length > 0 && (
             <>
               <section className="glass overflow-hidden rounded-3xl" aria-labelledby="alloc-title">
-                <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-5">
-                  <h2 id="alloc-title" className="text-lg font-bold">
+                <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-4">
+                  <h2 id="alloc-title" className="text-base font-semibold">
                     Загвар багц
                   </h2>
                   <span className="lbl">Оноо = профайлын жингээр нэгтгэсэн factor percentile</span>
                 </div>
                 <div className="relative mt-3 overflow-x-auto">
-                  <table className="w-full min-w-[720px] text-sm">
+                  <table className="data-table w-full min-w-[720px] text-sm">
                     <thead>
                       <tr className="border-b border-border text-xs text-fg-muted">
                         <th scope="col" className="px-5 py-3 text-left font-semibold">
                           Хувьцаа
                         </th>
-                        <th scope="col" className="px-3 py-3 text-right font-semibold">
+                        <th scope="col" className="px-3 py-2 text-right font-semibold">
                           Оноо
                         </th>
-                        <th scope="col" className="px-3 py-3 text-left font-semibold">
+                        <th scope="col" className="px-3 py-2 text-left font-semibold">
                           Жин
                         </th>
-                        <th scope="col" className="px-3 py-3 text-right font-semibold">
+                        <th scope="col" className="px-3 py-2 text-right font-semibold">
                           Ханш, ₮
                         </th>
-                        <th scope="col" className="px-3 py-3 text-right font-semibold">
+                        <th scope="col" className="px-3 py-2 text-right font-semibold">
                           Ширхэг
                         </th>
-                        <th scope="col" className="px-3 py-3 text-right font-semibold">
+                        <th scope="col" className="px-3 py-2 text-right font-semibold">
                           Дүн, ₮
                         </th>
                         <th scope="col" className="px-5 py-3 text-left font-semibold">
@@ -375,10 +375,10 @@ function Builder({
                               </a>
                               <span className="block text-xs text-fg-muted">{p.sector}</span>
                             </th>
-                            <td className="num px-3 py-3 text-right font-semibold">
+                            <td className="num px-3 py-2 text-right font-semibold">
                               {formatNumber(p.score, { max: 0 })}
                             </td>
-                            <td className="px-3 py-3">
+                            <td className="px-3 py-2">
                               <span className="flex items-center gap-2">
                                 <span
                                   className="h-2 w-20 overflow-hidden rounded-full bg-surface-strong"
@@ -396,13 +396,13 @@ function Builder({
                                 </span>
                               </span>
                             </td>
-                            <td className="num px-3 py-3 text-right">
+                            <td className="num px-3 py-2 text-right">
                               {formatNumber(a.price, { max: a.price >= 100 ? 0 : 2 })}
                             </td>
-                            <td className="num px-3 py-3 text-right font-semibold">
+                            <td className="num px-3 py-2 text-right font-semibold">
                               {formatNumber(a.shares, { max: 0 })}
                             </td>
-                            <td className="num px-3 py-3 text-right whitespace-nowrap">
+                            <td className="num px-3 py-2 text-right whitespace-nowrap">
                               {abbreviate(a.amount)}
                             </td>
                             <td className="px-5 py-3">
@@ -439,9 +439,9 @@ function Builder({
               </section>
 
               <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-                <section className="glass rounded-3xl p-5" aria-labelledby="sector-title">
+                <section className="glass rounded-xl p-4" aria-labelledby="sector-title">
                   <div className="mb-4 flex items-center justify-between gap-2">
-                    <h2 id="sector-title" className="text-lg font-bold">
+                    <h2 id="sector-title" className="text-base font-semibold">
                       Салбарын бүтэц
                     </h2>
                     <span className="lbl">
@@ -480,9 +480,9 @@ function Builder({
                   </ul>
                 </section>
 
-                <section className="glass rounded-3xl p-5" aria-labelledby="factor-title">
+                <section className="glass rounded-xl p-4" aria-labelledby="factor-title">
                   <div className="mb-4 flex items-center justify-between gap-2">
-                    <h2 id="factor-title" className="text-lg font-bold">
+                    <h2 id="factor-title" className="text-base font-semibold">
                       Factor профайл
                     </h2>
                     <span className="lbl">Багц vs медиан хувьцаа</span>

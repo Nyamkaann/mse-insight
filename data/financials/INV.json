@@ -1,9 +1,10 @@
 {
   "currency": "MNT",
-  "fetchedAt": "2026-12-05T15:02:03.000Z",
+  "fetchedAt": "2026-12-06T09:06:08.000Z",
   "periods": [
     {
       "dps": 0,
+      "extraction": "text",
       "netIncome": 5056968700,
       "period": "FY2018",
       "periodEnd": "2018-12-31",
@@ -16,6 +17,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": 4018213700,
       "period": "2019H1",
       "periodEnd": "2019-06-30",
@@ -28,6 +30,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": 6104592000,
       "period": "2020H1",
       "periodEnd": "2020-06-30",
@@ -40,6 +43,7 @@
     },
     {
       "dps": 17,
+      "extraction": "text",
       "netIncome": 11460000000,
       "period": "FY2020",
       "periodEnd": "2020-12-31",
@@ -52,6 +56,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": 7297249600,
       "period": "2021H1",
       "periodEnd": "2021-06-30",
@@ -64,6 +69,7 @@
     },
     {
       "dps": 25,
+      "extraction": "text",
       "netIncome": 19191536000,
       "period": "FY2021",
       "periodEnd": "2021-12-31",
@@ -76,6 +82,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": 14803356000,
       "period": "2022H1",
       "periodEnd": "2022-06-30",
@@ -88,6 +95,7 @@
     },
     {
       "dps": 38,
+      "extraction": "text",
       "netIncome": 33625566000,
       "period": "FY2022",
       "periodEnd": "2022-12-31",
@@ -100,6 +108,7 @@
     },
     {
       "dps": null,
+      "extraction": "text",
       "netIncome": 17648760380,
       "period": "2023H1",
       "periodEnd": "2023-06-30",
@@ -109,6 +118,19 @@
       "totalAssets": 417226321370,
       "totalDebt": 92053418070,
       "totalEquity": 136859376410
+    },
+    {
+      "dps": null,
+      "extraction": "ocr",
+      "netIncome": 38676300800,
+      "period": "2024H1",
+      "periodEnd": "2024-06-30",
+      "publishedAt": "2024-08-14",
+      "revenue": null,
+      "sharesOutstanding": 75744281,
+      "totalAssets": 764297985410,
+      "totalDebt": null,
+      "totalEquity": 202750042000
     }
   ],
   "sample": false,

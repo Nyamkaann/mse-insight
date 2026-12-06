@@ -1,3 +1,5 @@
-# scripts/py/build_financials.py-д PDF уншихад (бусад скрипт зөвхөн stdlib)
+# build_financials.py (PDF унших), ocr_reports.py (numpy/pillow: хүснэгтийн шугам арилгах). Бусад скрипт stdlib.
 pypdf==7.2.0
 cryptography==51.0.1
+numpy==2.5.5
+pillow==13.0.0

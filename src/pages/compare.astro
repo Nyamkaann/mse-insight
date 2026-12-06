@@ -56,9 +56,9 @@ const sources = [
     ) : (
       <EmptyState title="Харьцуулах өгөгдөл алга" />
     )}
-    <section class="glass rounded-3xl p-5" aria-labelledby="sources-title">
+    <section class="glass rounded-xl p-4" aria-labelledby="sources-title">
       <div class="mb-3 flex items-center justify-between gap-2">
-        <h2 id="sources-title" class="text-lg font-bold">
+        <h2 id="sources-title" class="text-base font-semibold">
           Өгөгдлийн эх сурвалж
         </h2>
         <a href={url('/status')} class="text-sm font-semibold text-accent hover:underline">
@@ -66,7 +66,7 @@ const sources = [
         </a>
       </div>
       <div class="overflow-x-auto">
-        <table class="w-full text-sm">
+        <table class="data-table w-full text-sm">
           <thead>
             <tr class="border-b border-border text-xs text-fg-muted">
               <th scope="col" class="py-2 text-left font-semibold">
