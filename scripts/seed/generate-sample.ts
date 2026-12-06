@@ -26,7 +26,7 @@ import { DATA_PATHS, ROOT } from '../lib/paths';
 
 const SAMPLE_META = {
   source: 'ЖИШЭЭ ӨГӨГДӨЛ (бодит биш)',
-  sourceUrl: 'https://github.com/mse-insight#sample-data',
+  sourceUrl: 'https://github.com/Nyamkaann/tbc-insight#sample-data',
   sample: true,
 } as const;
 

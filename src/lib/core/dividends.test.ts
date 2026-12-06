@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import type { Dividend } from '../data/schemas';
 import {
   annualDps,
+  comparablePeriod,
+  dividendSignals,
   calendarEvents,
   coefficientOfVariation,
   consecutiveYears,
@@ -192,5 +194,47 @@ describe('dedupeDividends: corrections and additional dividends', () => {
     ]);
     expect(d).toHaveLength(4);
     expect([...annualDps(d.filter((x) => x.ticker === 'BTG'))]).toEqual([[2025, 7920]]);
+  });
+});
+
+describe('dividendSignals', () => {
+  const mk = (period: string, dps: number, announcedAt: string, extra = {}) => ({
+    ticker: 'APU',
+    period,
+    dps,
+    totalAmount: null,
+    announcedAt,
+    recordDate: null as string | null,
+    payBy: null as string | null,
+    ...extra,
+  });
+  const hist = [
+    mk('FY2022', 40, '2023-04-01'),
+    mk('FY2023', 50, '2024-04-01'),
+    mk('2024H1', 30, '2024-08-01'),
+    mk('FY2024', 60, '2025-04-01'),
+    mk('2025H1', 24, '2025-08-01'),
+  ];
+  const kinds = (d: ReturnType<typeof mk>, h = hist, today = '2026-01-01') =>
+    dividendSignals(d, h, today).map((s) => s.kind);
+
+  it('анхны тараалт', () => {
+    expect(kinds(hist[0]!)).toEqual(['first']);
+  });
+  it('өмнөх оны мөн үетэй харьцуулна', () => {
+    const s = dividendSignals(hist[3]!, hist, '2026-01-01');
+    expect(s[0]).toEqual({ kind: 'up', label: '+20% өмнөх оноос' });
+    expect(s.at(-1)).toEqual({ kind: 'streak', label: '3 жил дараалан' });
+    expect(kinds(hist[4]!)).toContain('down');
+  });
+  it('шинэ хагас жил, нэмэлт, ойртож буй огноо', () => {
+    expect(kinds(hist[2]!)).toContain('new-period');
+    const add = mk('FY2024', 10, '2025-05-01', { additional: true, recordDate: '2026-02-01' });
+    expect(kinds(add, [...hist, add])).toEqual(['upcoming', 'additional', 'streak']);
+  });
+  it('comparablePeriod', () => {
+    expect(comparablePeriod('FY2025')).toBe('FY2024');
+    expect(comparablePeriod('2026H1')).toBe('2025H1');
+    expect(comparablePeriod('x')).toBeNull();
   });
 });

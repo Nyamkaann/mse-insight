@@ -15,6 +15,9 @@ export const SNAPSHOT_KEYS = [
   'epsGrowth',
   'netMargin',
   'debtToEquity',
+  'totalEquity',
+  'totalAssets',
+  'npl',
 ] as const;
 export type SnapshotKey = (typeof SNAPSHOT_KEYS)[number];
 export type Snapshot = Record<SnapshotKey, number | null>;
@@ -26,9 +29,15 @@ export const POINT_CHANGE_KEYS: ReadonlySet<SnapshotKey> = new Set([
   'dividendYield',
   'epsGrowth',
   'netMargin',
+  'npl',
 ]);
 /** Нийлбэрээр нэгтгэж болох (дугуй chart-д тохирох) үзүүлэлтүүд */
-export const ADDITIVE_KEYS: ReadonlySet<SnapshotKey> = new Set(['marketCap', 'netIncome']);
+export const ADDITIVE_KEYS: ReadonlySet<SnapshotKey> = new Set([
+  'marketCap',
+  'netIncome',
+  'totalEquity',
+  'totalAssets',
+]);
 
 export function emptySnapshot(): Snapshot {
   return Object.fromEntries(SNAPSHOT_KEYS.map((k) => [k, null])) as Snapshot;
@@ -55,6 +64,9 @@ export function fySnapshot(
     epsGrowth: eps !== null && prevEps !== null && prevEps > 0 ? eps / prevEps - 1 : null,
     netMargin: safeDiv(fy.netIncome, fy.revenue),
     debtToEquity: equityOk ? safeDiv(fy.totalDebt, fy.totalEquity) : null,
+    totalEquity: fy.totalEquity,
+    totalAssets: fy.totalAssets,
+    npl: fy.npl ?? null,
   };
 }
 

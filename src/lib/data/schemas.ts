@@ -150,6 +150,8 @@ export const financialPeriod = z.object({
   sharesOutstanding: z.number().positive().nullable(),
   /** Тухайн үеийн нэгж хувьцаанд ногдох ногдол ашиг ₮ */
   dps: z.number().nonnegative().nullable(),
+  /** Чанаргүй зээлийн харьцаа (0.035 = 3.5%): зөвхөн банк, ББСБ; тайлангийн тэмдэглэлээс гараар оруулна */
+  npl: z.number().min(0).max(1).nullable().optional(),
   /** Тоог хэрхэн гаргасан: PDF-ийн текст, скан зургийн OCR, эсвэл гараар оруулсан */
   extraction: z.enum(['text', 'ocr', 'manual']).optional(),
 });

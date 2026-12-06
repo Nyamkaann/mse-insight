@@ -14,7 +14,6 @@ const DISCLAIMER = 'зөвхөн мэдээллийн зорилготой бө�
 test.describe('нийтлэг', () => {
   for (const path of [
     '/',
-    '/stocks',
     '/stocks/APU',
     '/compare',
     '/dividends',
@@ -55,7 +54,7 @@ test('нүүр: бодит макро болон жишээ өгөгдлийн �
 });
 
 test('жишээ өгөгдлийн баннер: дэлгэрэнгүй нээгдэж, хаавал санагдана', async ({ page }) => {
-  await page.goto('/stocks');
+  await page.goto('/stocks/APU');
   const banner = page.getByRole('note').filter({ hasText: 'Жишээ өгөгдөл' });
   await banner.getByText('Дэлгэрэнгүй').click();
   await expect(banner.getByText(/бодит эх сурвалжаас ирдэг/)).toBeVisible();
@@ -63,36 +62,6 @@ test('жишээ өгөгдлийн баннер: дэлгэрэнгүй нээ�
   await expect(banner).toHaveCount(0);
   await page.goto('/compare');
   await expect(page.getByRole('note').filter({ hasText: 'Жишээ өгөгдөл' })).toHaveCount(0);
-});
-
-test('screener: салбараар шүүхэд URL шинэчлэгдэж, линкээр сэргээгдэнэ', async ({ page }) => {
-  await page.goto('/stocks');
-  await hydrated(page);
-  await hydrated(page);
-  const rows = page.locator('table tbody tr');
-  await expect(rows.first()).toBeVisible(); // client:only island render хийгдтэл
-  const total = await rows.count();
-  expect(total).toBeGreaterThan(10);
-  await page.getByRole('group', { name: 'Салбар' }).getByRole('button', { name: 'Банк' }).click();
-  await expect(page).toHaveURL(/sector=/);
-  const filtered = await rows.count();
-  expect(filtered).toBeLessThan(total);
-  const url = page.url();
-  await page.goto(url);
-  await expect(rows.first()).toBeVisible();
-  await expect(rows).toHaveCount(filtered);
-  await expect(
-    page.getByRole('group', { name: 'Салбар' }).getByRole('button', { name: 'Банк' }),
-  ).toHaveAttribute('aria-pressed', 'true');
-});
-
-test('screener: багана дарж эрэмбэлнэ', async ({ page }) => {
-  await page.goto('/stocks');
-  await hydrated(page);
-  await expect(page.locator('table tbody tr').first()).toBeVisible();
-  await page.locator('thead').getByRole('button', { name: /^P\/E/ }).click();
-  await expect(page).toHaveURL(/sort=pe/);
-  await expect(page.locator('th[aria-sort]')).toHaveCount(1);
 });
 
 test('хувьцааны хуудас: chart, tooltip-д томьёо', async ({ page }) => {
@@ -171,16 +140,14 @@ test('status: job-уудын төлөв', async ({ page }) => {
   await expect(page.locator('#datasets table tbody tr')).not.toHaveCount(0);
 });
 
-test('mobile: доод цэс, screener карт @mobile', async ({ page }) => {
-  await page.goto('/stocks');
+test('mobile: доод цэс @mobile', async ({ page }) => {
+  await page.goto('/');
   await expect(page.getByRole('navigation', { name: 'Доод цэс' })).toBeVisible();
-  await expect(page.locator('ul.md\\:hidden li').first()).toBeVisible();
 });
 
 test('mobile: хэвтээ scroll байхгүй @mobile', async ({ page }) => {
   for (const path of [
     '/',
-    '/stocks',
     '/stocks/APU',
     '/compare',
     '/compare?v=bar',

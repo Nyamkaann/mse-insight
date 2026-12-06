@@ -56,6 +56,6 @@ export type SourceId = keyof typeof SOURCES;
 
 export function userAgent(): string {
   const repo = process.env.GITHUB_REPOSITORY;
-  const contact = repo ? `https://github.com/${repo}` : 'https://github.com/mse-insight';
+  const contact = repo ? `https://github.com/${repo}` : 'https://github.com/Nyamkaann/tbc-insight';
   return `MSE-Insight-Bot/1.0 (+${contact})`;
 }

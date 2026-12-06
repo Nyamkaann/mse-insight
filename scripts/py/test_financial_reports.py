@@ -150,6 +150,16 @@ class BuildTests(unittest.TestCase):
             self.assertEqual(rows[("APU", "FY2025")]["netIncome"], 100_000)
             self.assertEqual(rows[("APU", "FY2025")]["revenue"], 1_000_000)
             self.assertIsNone(rows[("APU", "FY2025")]["totalDebt"])
+            self.assertNotIn("npl", rows[("APU", "FY2025")])
+            (tmp / "manual.csv").write_text(
+                "ticker,period,netIncome,totalAssets,totalEquity,unit,npl\n"
+                "KHAN,FY2025,10,100,20,1,3.5%\n", encoding="utf-8")
+            self.assertAlmostEqual(bf.manual_rows()[("KHAN", "FY2025")]["npl"], 0.035)
+            (tmp / "manual.csv").write_text(
+                "ticker,period,netIncome,totalAssets,totalEquity,unit,npl\n"
+                "KHAN,FY2025,10,100,20,1,350\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                bf.manual_rows()
             (tmp / "manual.csv").write_text("ticker,period,netIncome\nAPU,2025Q3,1\n", encoding="utf-8")
             with self.assertRaises(ValueError):
                 bf.manual_rows()

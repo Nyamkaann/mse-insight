@@ -191,3 +191,70 @@ export function calendarEvents(list: readonly Dividend[]): CalendarEvent[] {
   }
   return out.sort((a, b) => a.date.localeCompare(b.date) || a.type.localeCompare(b.type));
 }
+
+export type DividendSignalKind =
+  'up' | 'down' | 'same' | 'first' | 'new-period' | 'additional' | 'streak' | 'upcoming';
+export interface DividendSignal {
+  kind: DividendSignalKind;
+  label: string;
+}
+
+/** Өмнөх оны мөн үе: FY2025 → FY2024, 2026H1 → 2025H1 */
+export function comparablePeriod(period: string): string | null {
+  const fy = /^FY(\d{4})$/.exec(period);
+  if (fy) return `FY${Number(fy[1]) - 1}`;
+  const h = /^(\d{4})(H[12])$/.exec(period);
+  return h ? `${Number(h[1]) - 1}${h[2]}` : null;
+}
+
+/**
+ * Нэг зарлалын дохио: өмнөх оны мөн үеийн DPS-ээс өссөн/буурсан, анхны тараалт, нэмэлт,
+ * дараалсан жил, ойртож буй бүртгэлийн/олгох өдөр. `history` = тухайн компанийн бүх зарлал.
+ */
+export function dividendSignals<
+  T extends DividendLike & {
+    additional?: boolean;
+    recordDate?: string | null;
+    payBy?: string | null;
+  },
+>(d: T, history: readonly T[], today: string): DividendSignal[] {
+  const out: DividendSignal[] = [];
+  const list = dedupeDividends(history.filter((x) => x.ticker === d.ticker));
+  const earlier = list.filter((x) => x.announcedAt < d.announcedAt);
+  const sumFor = (p: string) => list.filter((x) => x.period === p).reduce((s, x) => s + x.dps, 0);
+
+  if (d.recordDate && d.recordDate >= today) {
+    out.push({ kind: 'upcoming', label: `Бүртгэл ${d.recordDate.slice(5)}` });
+  } else if (d.payBy && d.payBy >= today) {
+    out.push({ kind: 'upcoming', label: `Олголт ${d.payBy.slice(5)} хүртэл` });
+  }
+
+  if (d.additional) {
+    out.push({ kind: 'additional', label: 'Нэмэлт хуваарилалт' });
+  } else if (!earlier.length) {
+    out.push({ kind: 'first', label: 'Анхны тараалт' });
+  } else if (d.period) {
+    const prevP = comparablePeriod(d.period);
+    const prev = prevP ? sumFor(prevP) : 0;
+    const cur = sumFor(d.period);
+    if (prev > 0) {
+      const ch = cur / prev - 1;
+      if (Math.abs(ch) < 0.005) out.push({ kind: 'same', label: 'Өмнөх оны түвшинд' });
+      else
+        out.push({
+          kind: ch > 0 ? 'up' : 'down',
+          label: `${ch > 0 ? '+' : '−'}${Math.abs(ch * 100).toFixed(0)}% өмнөх оноос`,
+        });
+    } else {
+      out.push({
+        kind: 'new-period',
+        label: isInterim(d.period) ? 'Анх удаа хагас жилээр' : 'Дахин тарааж эхэлсэн',
+      });
+    }
+  }
+
+  const years = annualDps(list.filter((x) => x.announcedAt <= d.announcedAt)).keys();
+  const streak = consecutiveYears(years, fiscalYear(d));
+  if (streak >= 3) out.push({ kind: 'streak', label: `${streak} жил дараалан` });
+  return out;
+}

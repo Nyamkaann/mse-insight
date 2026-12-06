@@ -54,7 +54,7 @@
 
 ➡️ Арилжааны өгөгдлийг автоматаар авахыг MSE техникийн түвшинд зориуд хаасан. Утсаар өгсөн аман зөвшөөрөл энэ хамгаалалтыг тойрох үндэслэл болохгүй тул **бичгээр** зөвшөөрөл (эсвэл API түлхүүр, IP whitelist) авах хүртэл scraper бичихгүй. Захидлын ноорог: `docs/mse-data-request.md`.
 
-**2026-12-05 шинэчлэл:** Хэрэглэгч MSE-ээс бичгээр зөвшөөрөл авснаа мэдэгдсэн. Өөрийгөө тодорхойлсон User-Agent-аар (`MSE-Insight-Bot/1.0 (+https://github.com/Nyamkaann/mse-insight)`) `POST /api/auth/session-token` дуудахад сервер `403 {"error":"BLOCKED_BOT","message":"Automated access not permitted"}` буцаасан. Browser мэт харагдуулж (User-Agent хуурамчаар солих гэх мэт) тойрохгүй. MSE-ийн IT-ээс энэ User-Agent-ийг allowlist-д оруулах, эсвэл API түлхүүр/IP whitelist олгохыг хүсэх шаардлагатай. Endpoint-ууд: `GET /api/allCompanies?lang=`, `GET /api/tradeHistory?id=&sdate=&edate=&lang=` (session token шаардана).
+**2026-12-05 шинэчлэл:** Хэрэглэгч MSE-ээс бичгээр зөвшөөрөл авснаа мэдэгдсэн. Өөрийгөө тодорхойлсон User-Agent-аар (`MSE-Insight-Bot/1.0 (+https://github.com/Nyamkaann/tbc-insight)`) `POST /api/auth/session-token` дуудахад сервер `403 {"error":"BLOCKED_BOT","message":"Automated access not permitted"}` буцаасан. Browser мэт харагдуулж (User-Agent хуурамчаар солих гэх мэт) тойрохгүй. MSE-ийн IT-ээс энэ User-Agent-ийг allowlist-д оруулах, эсвэл API түлхүүр/IP whitelist олгохыг хүсэх шаардлагатай. Endpoint-ууд: `GET /api/allCompanies?lang=`, `GET /api/tradeHistory?id=&sdate=&edate=&lang=` (session token шаардана).
 
 ### HTML-ээр АВАХ БОЛОМЖГҮЙ зүйлс (зөвхөн `/api`)
 

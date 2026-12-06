@@ -56,20 +56,35 @@ const METRIC: Record<SnapshotKey, MetricSpec> = {
   epsGrowth: { label: 'Ашгийн өсөлт', higherIsBetter: true, fmt: pctFmt(1), axis: pctFmt(0) },
   netMargin: { label: 'Маржин', higherIsBetter: true, fmt: pctFmt(1), axis: pctFmt(0) },
   debtToEquity: { label: 'Өр/Өөрийн хөрөнгө', higherIsBetter: false, fmt: mult, axis: mult },
+  totalEquity: {
+    label: 'Эздийн өмч',
+    higherIsBetter: true,
+    fmt: money,
+    axis: (v) => abbreviate(v, 0),
+  },
+  totalAssets: {
+    label: 'Нийт хөрөнгө',
+    higherIsBetter: true,
+    fmt: money,
+    axis: (v) => abbreviate(v, 0),
+  },
+  npl: { label: 'NPL', higherIsBetter: false, fmt: pctFmt(1), axis: pctFmt(1) },
 };
-const CHART_METRICS: SnapshotKey[] = ['marketCap', 'netIncome', 'pe', 'pb', 'roe', 'dividendYield'];
+/** Хэрэглэгчийн сонгох үзүүлэлтүүд (хүснэгт ба график ижил жагсаалттай) */
 const TABLE_METRICS: SnapshotKey[] = [
-  'marketCap',
-  'netIncome',
-  'pe',
-  'pb',
   'roe',
+  'pb',
+  'pe',
   'dividendYield',
   'epsGrowth',
-  'netMargin',
+  'netIncome',
+  'totalEquity',
+  'totalAssets',
   'debtToEquity',
+  'npl',
 ];
-const DEFAULT_COLS: SnapshotKey[] = ['netIncome', 'pe', 'pb', 'roe', 'dividendYield'];
+const CHART_METRICS = TABLE_METRICS;
+const DEFAULT_COLS: SnapshotKey[] = TABLE_METRICS;
 type View = 'line' | 'bar' | 'pie' | 'price';
 
 interface State {
@@ -456,7 +471,7 @@ function Dashboard({
               })}
             </div>
             <p className="mt-3 text-xs text-fg-muted">
-              Fwd P/E, өсөх боломж зэрэг таамаг үзүүлэлтэд эх сурвалж байхгүй тул оруулаагүй.
+              NPL: чанаргүй зээлийн харьцаа, зөвхөн банк ба ББСБ-д утгатай.
             </p>
           </section>
         </aside>
@@ -673,7 +688,7 @@ function Dashboard({
               <section className="glass overflow-hidden rounded-3xl" aria-labelledby="table-title">
                 <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-4">
                   <h2 id="table-title" className="text-base font-semibold">
-                    Үзүүлэлтүүд · {periodLabel === 'Одоо' ? 'Одоо (TTM)' : periodLabel}
+                    Үзүүлэлтүүд · {periodLabel}
                   </h2>
                   <span className="lbl">
                     Доорх тоо: {baseLabel.toLowerCase()}-тай харьцуулсан өөрчлөлт
@@ -687,7 +702,11 @@ function Dashboard({
                           {sortBtn('ticker', 'Компани')}
                         </th>
                         {s.cols.map((k) => (
-                          <th key={k} scope="col" className="px-3 py-2 text-right font-semibold">
+                          <th
+                            key={k}
+                            scope="col"
+                            className="px-3 py-2 text-right font-semibold whitespace-nowrap"
+                          >
                             {sortBtn(k, METRIC[k].label)}
                           </th>
                         ))}
@@ -736,7 +755,10 @@ function Dashboard({
                             {changes.map(({ k, change, higherIsBetter }) => {
                               const val = c.snapshots[s.period]![k];
                               return (
-                                <td key={k} className="px-3 py-2 text-right align-top">
+                                <td
+                                  key={k}
+                                  className="px-3 py-2 text-right align-top whitespace-nowrap"
+                                >
                                   <span className="num block font-semibold">
                                     {val === null ? '—' : METRIC[k].fmt(val)}
                                   </span>
@@ -771,7 +793,10 @@ function Dashboard({
                           Зах зээлийн медиан
                         </th>
                         {s.cols.map((k) => (
-                          <td key={k} className="num px-3 py-2 text-right text-fg-muted">
+                          <td
+                            key={k}
+                            className="num px-3 py-2 text-right whitespace-nowrap text-fg-muted"
+                          >
                             {data.market[s.period]![k] === null
                               ? '—'
                               : METRIC[k].fmt(data.market[s.period]![k]!)}

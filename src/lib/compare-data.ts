@@ -54,6 +54,10 @@ export function buildCompareDataset(opts: {
       const price = closeOnOrBefore(px?.bars ?? [], `${y}-12-31`)?.c ?? null;
       return fySnapshot(fy, prev, price);
     });
+    // Сүүлийн тайлан (жил эсвэл хагас жил): өмч, хөрөнгө, NPL нь тухайн өдрийн үлдэгдэл
+    const latest = [...(fin?.periods ?? [])]
+      .sort((a, b) => a.periodEnd.localeCompare(b.periodEnd))
+      .at(-1);
     const shares = row.marketCap !== null && row.price ? row.marketCap / row.price : null;
     snaps.push({
       marketCap: row.marketCap,
@@ -65,6 +69,9 @@ export function buildCompareDataset(opts: {
       epsGrowth: row.epsGrowth,
       netMargin: row.netMargin,
       debtToEquity: row.debtToEquity,
+      totalEquity: latest?.totalEquity ?? null,
+      totalAssets: latest?.totalAssets ?? null,
+      npl: latest?.npl ?? null,
     });
     companies.push({
       ticker: row.ticker,

@@ -8,7 +8,8 @@
   imports/financials/*.csv                         — скан тайлангаас хүн гараар оруулсан тоо
 Давуу эрх: CSV > imports/ PDF > татсан PDF.
 
-CSV багана: ticker,period,revenue,netIncome,totalAssets,totalEquity,totalDebt,unit,source
+CSV багана: ticker,period,revenue,netIncome,totalAssets,totalEquity,totalDebt,unit,source[,npl]
+  npl: чанаргүй зээлийн харьцаа хувиар (3.5 = 3.5%), банк/ББСБ-д л. Нэгж (unit)-д хамаарахгүй.
   period = FY2024 | 2025H1, unit = 1 | 1000 | 1000000 (тайлангийн нэгж), source = PDF-ийн URL.
 
 Талбарууд:
@@ -196,6 +197,12 @@ def manual_rows() -> dict[tuple[str, str], dict]:
                     neg = raw.startswith("(") and raw.endswith(")")
                     v = float(raw.strip("()")) * unit
                     vals[k] = -v if neg else v
+                npl = (r.get("npl") or "").replace("%", "").strip()
+                if npl not in ("", "-"):
+                    v = float(npl) / 100
+                    if not 0 <= v <= 1:
+                        raise ValueError(f"{f.name}:{n}: npl 0–100% байх ёстой ({npl!r})")
+                    vals["npl"] = v
                 problems = fr.check({**vals, "totalLiabilities": None})
                 if problems:
                     raise ValueError(f"{f.name}:{n}: {'; '.join(problems)}")
@@ -234,6 +241,7 @@ def build(tickers: list[str], dry_run: bool) -> int:
                 "totalAssets": whole(fields["totalAssets"]), "totalEquity": whole(fields["totalEquity"]),
                 "totalDebt": whole(fields["totalDebt"]), "sharesOutstanding": whole(shares), "dps": None,
                 "extraction": extraction,
+                **({"npl": round(fields["npl"], 6)} if fields.get("npl") is not None else {}),
             })
         periods, dupes = drop_ocr_duplicates(periods)
         skipped += [f"{x}: OCR тоо өөр үеийнхтэй давхцсан (өмнөх үеийн багана уншигдсан)" for x in dupes]

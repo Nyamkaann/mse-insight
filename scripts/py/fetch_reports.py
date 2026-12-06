@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / ".cache" / "mse-reports"
 SECURITIES = ROOT / "data" / "securities.json"
 SECTORS = ROOT / "data" / "sectors.json"
-USER_AGENT = "MSE-Insight-Bot/1.0 (+https://github.com/Nyamkaann/mse-insight)"
+USER_AGENT = "MSE-Insight-Bot/1.0 (+https://github.com/Nyamkaann/tbc-insight)"
 ALLOWED = ("https://mse.mn/uploads/finance/",)
 MIN_INTERVAL = 1.0
 

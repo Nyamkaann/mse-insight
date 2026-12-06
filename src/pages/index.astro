@@ -9,6 +9,7 @@ import MarketStatus from '@/components/market/MarketStatus';
 import IndexChart from '@/components/charts/svg/IndexChart';
 import {
   loadDepositRate,
+  loadDisclosures,
   loadDividends,
   loadFx,
   loadInflation,
@@ -18,7 +19,7 @@ import {
   loadSecurities,
   loadTop20,
 } from '@/lib/data/load';
-import { dedupeDividends } from '@/lib/core/dividends';
+import { dedupeDividends, dividendSignals, type DividendSignalKind } from '@/lib/core/dividends';
 import { sectorGroup } from '@/lib/compare-data';
 import { abbreviate, abbreviateMNT, formatMNT, formatNumber, formatPercent } from '@/lib/format';
 import { url } from '@/lib/url';
@@ -32,6 +33,7 @@ const policy = loadPolicyRate();
 const cpi = loadInflation();
 const deposit = loadDepositRate();
 const dividends = loadDividends();
+const disclosures = loadDisclosures();
 
 const names: Record<string, string> = Object.fromEntries(
   (securities?.securities ?? []).filter((s) => s.kind === 'equity').map((s) => [s.ticker, s.name]),
@@ -91,16 +93,28 @@ const usdChange30 =
 const depLast = deposit?.monthly.at(-1);
 const depYearAgo = deposit?.monthly.at(-13);
 
-// ---- Ногдол ашиг (бодит) ----
+// ---- Ногдол ашиг тараалт (бодит): сүүлд зарласан + дохио ----
 const today = new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 10);
-const allDiv = dedupeDividends(dividends?.dividends ?? []).sort((a, b) =>
-  b.announcedAt.localeCompare(a.announcedAt),
-);
-const upcoming = allDiv
-  .filter((d) => (d.recordDate && d.recordDate >= today) || (d.payBy && d.payBy >= today))
-  .sort((a, b) => (a.recordDate ?? a.payBy ?? '').localeCompare(b.recordDate ?? b.payBy ?? ''))
-  .slice(0, 5);
-const divList = upcoming.length ? upcoming : allDiv.slice(0, 5);
+const allDivRaw = dividends?.dividends ?? [];
+const divFeed = dedupeDividends(allDivRaw)
+  .sort((a, b) => b.announcedAt.localeCompare(a.announcedAt))
+  .slice(0, 6)
+  .map((d) => ({ d, signals: d.ticker ? dividendSignals(d, allDivRaw, today) : [] }));
+const SIGNAL_CLS: Record<DividendSignalKind, string> = {
+  up: 'bg-up-soft text-up',
+  down: 'bg-down-soft text-down',
+  same: 'bg-surface-strong text-fg-muted',
+  first: 'bg-warn-soft text-warn',
+  'new-period': 'bg-warn-soft text-warn',
+  additional: 'bg-warn-soft text-warn',
+  streak: 'bg-surface-strong text-fg-muted',
+  upcoming: 'bg-accent-soft text-accent-strong',
+};
+// open.mse.mn: компаниуд ногдол ашгийн мэдээллээ ил тод болгосон сүүлийн бичлэгүүд
+const divDisclosures = (disclosures?.items ?? [])
+  .filter((x) => x.categoryId === 14)
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .slice(0, 6);
 
 const quotesUrl = import.meta.env.PUBLIC_QUOTES_URL || url('/data/live/quotes.json');
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -191,9 +205,6 @@ const sample = quotes?.sample || top20?.sample;
           <h2 id="movers-title" class="text-base font-semibold">
             Ханшийн хөдөлгөөн
           </h2>
-          <a href={url('/stocks')} class="text-sm font-semibold text-accent hover:underline">
-            Бүгд →
-          </a>
         </div>
         {quotes ? (
           <LiveMovers
@@ -265,64 +276,79 @@ const sample = quotes?.sample || top20?.sample;
       <section class="glass rounded-xl p-4" aria-labelledby="div-title">
         <div class="mb-3 flex items-center justify-between gap-2">
           <h2 id="div-title" class="text-base font-semibold">
-            {upcoming.length ? 'Удахгүй болох ногдол ашиг' : 'Сүүлд зарласан ногдол ашиг'}
+            Ногдол ашиг тараалт
           </h2>
           <a href={url('/dividends')} class="text-sm font-semibold text-accent hover:underline">
             Бүгд →
           </a>
         </div>
-        {divList.length ? (
-          <ul class="space-y-2">
-            {divList.map((d) => {
-              const date = d.recordDate ?? d.payBy ?? d.announcedAt;
-              return (
-                <li class="flex items-center gap-4 rounded-2xl bg-surface-strong px-4 py-3">
-                  <div class="grid w-16 shrink-0 place-items-center rounded-xl bg-surface-solid py-1.5 text-center">
-                    <span class="num text-[10px] font-semibold text-fg-muted">
-                      {date.slice(0, 7)}
-                    </span>
-                    <span class="num text-lg leading-none font-bold">{date.slice(8, 10)}</span>
-                  </div>
-                  <div class="min-w-0 flex-1">
-                    <p class="truncate font-bold">
-                      {d.ticker ? (
-                        <a class="hover:underline" href={url(`/stocks/${d.ticker}`)}>
-                          {d.ticker}
-                        </a>
-                      ) : (
-                        d.company
-                      )}
-                      {d.ticker && (
-                        <span class="ml-1 text-sm font-normal text-fg-muted">
-                          {names[d.ticker] ?? d.company}
-                        </span>
-                      )}
-                    </p>
-                    <p class="text-xs text-fg-muted">
-                      {d.recordDate
-                        ? 'Бүртгэлийн өдөр'
-                        : d.payBy
-                          ? 'Олгох эцсийн хугацаа'
-                          : 'Зарласан'}
-                      {d.period && ` · ${d.period}`}
-                    </p>
-                  </div>
-                  <a
-                    href={d.sourceUrl}
-                    rel="noopener"
-                    class="num shrink-0 text-right font-bold hover:underline"
-                    title="Эх сурвалж: mse.mn"
-                  >
-                    {formatMNT(d.dps, { max: 2 })}
-                  </a>
-                </li>
-              );
-            })}
+        {divFeed.length ? (
+          <ul class="divide-y divide-border">
+            {divFeed.map(({ d, signals }) => (
+              <li class="flex items-start gap-3 py-2.5 first:pt-0 last:pb-0">
+                <div class="min-w-0 flex-1">
+                  <p class="truncate">
+                    {d.ticker ? (
+                      <a class="font-semibold hover:underline" href={url(`/stocks/${d.ticker}`)}>
+                        {d.ticker}
+                      </a>
+                    ) : (
+                      <span class="font-semibold">{d.company}</span>
+                    )}
+                    {d.ticker && (
+                      <span class="ml-1 text-sm text-fg-muted">{names[d.ticker] ?? d.company}</span>
+                    )}
+                  </p>
+                  <p class="num text-xs text-fg-muted">
+                    {d.announcedAt} зарласан{d.period && ` · ${d.period}`}
+                  </p>
+                  {signals.length > 0 && (
+                    <ul class="mt-1.5 flex flex-wrap gap-1.5" aria-label="Дохио">
+                      {signals.map((sg) => (
+                        <li
+                          class:list={[
+                            'rounded px-1.5 py-0.5 text-[11px] font-semibold',
+                            SIGNAL_CLS[sg.kind],
+                          ]}
+                        >
+                          {sg.label}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+                <a
+                  href={d.sourceUrl}
+                  rel="noopener"
+                  class="num shrink-0 text-right font-semibold hover:underline"
+                  title="Эх сурвалж: mse.mn"
+                >
+                  {formatMNT(d.dps, { max: 2 })}
+                  <span class="block text-[11px] font-normal text-fg-muted">хувьцаанд</span>
+                </a>
+              </li>
+            ))}
           </ul>
         ) : (
           <EmptyState title="Ногдол ашгийн мэдээ алга" />
         )}
-        <p class="mt-3 text-xs text-fg-muted">Эх сурвалж: mse.mn мэдээ (бодит)</p>
+        {divDisclosures.length > 0 && (
+          <div class="mt-3 border-t border-border pt-3">
+            <p class="lbl mb-1.5">open.mse.mn-д сүүлд нийтэлсэн ногдол ашгийн мэдээлэл</p>
+            <ul class="flex flex-wrap gap-1.5">
+              {divDisclosures.map((x) => (
+                <li class="num rounded border border-border px-1.5 py-0.5 text-xs">
+                  <span class="font-semibold">{x.ticker ?? x.company}</span>
+                  <span class="text-fg-muted"> · {x.date}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <p class="mt-3 text-xs text-fg-muted">
+          Эх сурвалж: mse.mn мэдээ, open.mse.mn (бодит). Хувь = өмнөх оны мөн үеийн нэгж хувьцаанд
+          ногдох дүнтэй харьцуулсан.
+        </p>
       </section>
 
       <section class="glass rounded-xl p-4" aria-labelledby="sector-title">

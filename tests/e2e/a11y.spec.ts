@@ -3,7 +3,6 @@ import { expect, test } from '@playwright/test';
 
 const PAGES = [
   '/',
-  '/stocks',
   '/stocks/APU',
   '/compare?t=APU,TDB',
   '/dividends',
