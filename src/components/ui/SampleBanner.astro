@@ -16,7 +16,7 @@ const { what = 'Хувьцааны ханш, индекс' } = Astro.props;
   class="flex items-start gap-2 rounded-full bg-warn-soft has-[details[open]]:rounded-2xl py-1.5 pr-1.5 pl-4 text-sm text-warn"
 >
   <details class="group min-w-0 flex-1 py-0.5">
-    <summary class="flex cursor-pointer list-none items-center gap-2 font-semibold">
+    <summary class="flex min-h-7 cursor-pointer list-none items-center gap-2 font-semibold">
       <span aria-hidden="true">⚠</span>
       <span class="truncate">Жишээ өгөгдөл: {what.toLowerCase()} бодит биш</span>
       <span class="shrink-0 text-xs font-medium underline underline-offset-2 group-open:hidden">

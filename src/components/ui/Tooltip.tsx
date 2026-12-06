@@ -55,7 +55,7 @@ export function InfoTip({
       <button
         type="button"
         aria-label={label}
-        className="inline-grid size-4 place-items-center rounded-full border border-border-strong text-[10px] leading-none text-fg-muted hover:text-fg"
+        className="relative inline-grid size-4 place-items-center rounded-full border border-border-strong text-[10px] leading-none text-fg-muted before:absolute before:-inset-1.5 before:content-[''] hover:text-fg"
       >
         i
       </button>

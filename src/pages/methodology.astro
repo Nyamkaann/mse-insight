@@ -231,7 +231,12 @@ const term = 'mb-1 block font-bold text-fg';
         </DashCard>
 
         <DashCard id="portfolio" title="Багц бүрдүүлэх" meta={num('portfolio')} class="cv-auto">
-          <div class="relative overflow-x-auto">
+          <div
+            class="relative overflow-x-auto"
+            tabindex="0"
+            role="region"
+            aria-label="Багц бүрдүүлэх хүснэгт"
+          >
             <table class="data-table w-full text-sm">
               <thead>
                 <tr class="border-b border-border text-xs text-fg-muted">

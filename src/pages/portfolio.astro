@@ -127,7 +127,12 @@ const statRows = bt
                 </div>
                 <div>
                   <dt class="text-fg-muted">Max уналт</dt>
-                  <dd class="num font-semibold text-down">
+                  <dd
+                    class:list={[
+                      'num font-semibold',
+                      Math.round((st?.maxDrawdown ?? 0) * 100) < 0 ? 'text-down' : 'text-fg',
+                    ]}
+                  >
                     {formatPercent(st?.maxDrawdown ?? null, { digits: 0 })}
                   </dd>
                 </div>
@@ -141,7 +146,7 @@ const statRows = bt
           {bt.avgHoldings.toFixed(1)} хувьцаа · сарын дундаж turnover{' '}
           {formatPercent(bt.avgTurnover, { digits: 0 })}. Тайланг нийтлэгдсэн огнооноос, ногдол
           ашгийг зарласан өдрөөс хойш л ашигласан (look-ahead bias-гүй). Ногдол ашгийг өгөөжид
-          оруулаагүй.
+          оруулаагүй.{' '}
           <a class="underline" href={url('/methodology#backtest')}>
             Арга зүй
           </a>{' '}

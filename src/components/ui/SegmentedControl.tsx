@@ -63,8 +63,11 @@ export default function SegmentedControl<T extends string>({
             onClick={() => onChange(opt.value)}
             onKeyDown={(e) => onKeyDown(e, i)}
             className={[
-              'rounded-md font-medium transition-colors',
-              size === 'sm' ? 'px-2.5 py-0.5 text-xs' : 'px-2.5 py-1 text-[13px]',
+              'inline-flex items-center justify-center rounded-md font-medium transition-colors',
+              // утсан дээр ≥28px товших талбай (WCAG 2.5.8), sm+ дээр нягт хэвээр
+              size === 'sm'
+                ? 'min-h-7 px-2.5 py-0.5 text-xs sm:min-h-0'
+                : 'min-h-8 px-2.5 py-1 text-[13px] sm:min-h-0',
               active
                 ? 'bg-surface text-fg shadow-sm ring-1 ring-border'
                 : 'text-fg-muted hover:text-fg',

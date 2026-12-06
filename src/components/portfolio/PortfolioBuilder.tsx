@@ -133,7 +133,7 @@ function Builder({
   }));
 
   const inputCls =
-    'glass-flat w-full rounded-xl px-3 py-2.5 text-sm placeholder:text-fg-muted focus:border-[var(--accent)] focus:outline-none';
+    'glass-flat w-full rounded-xl px-3 py-2.5 text-sm placeholder:text-fg-muted focus:border-[var(--accent)]';
 
   return (
     <div className="space-y-6">

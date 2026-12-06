@@ -209,7 +209,12 @@ const allOk = jobs.length > 0 && okJobs === jobs.length;
     )}
 
     <DashCard id="datasets" title="Өгөгдлийн багцууд" meta={`${datasets.length + 2} файл`}>
-      <div class="relative overflow-x-auto">
+      <div
+        class="relative overflow-x-auto"
+        tabindex="0"
+        role="region"
+        aria-label="Өгөгдлийн багцуудын хүснэгт"
+      >
         <table class="data-table w-full text-sm">
           <thead>
             <tr class="border-b border-border text-xs text-fg-muted">

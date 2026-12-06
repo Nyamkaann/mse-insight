@@ -203,7 +203,7 @@ function Dashboard({
           <button
             type="button"
             onClick={() => set('tickers', [])}
-            className="text-sm font-semibold text-accent hover:underline"
+            className="min-h-7 text-sm font-semibold text-accent hover:underline"
           >
             Цэвэрлэх
           </button>

@@ -330,7 +330,7 @@ function Dashboard({
     return (
       <button
         type="button"
-        className="inline-flex items-center gap-1 hover:text-fg"
+        className="relative inline-flex items-center gap-1 before:absolute before:-inset-x-1 before:-inset-y-2 before:content-[''] hover:text-fg"
         onClick={() => setSort({ key, desc: active ? !sort.desc : key !== 'ticker' })}
       >
         {label}
@@ -371,7 +371,7 @@ function Dashboard({
           <button
             type="button"
             onClick={() => set('tickers', [])}
-            className="text-sm font-semibold text-accent hover:underline"
+            className="min-h-7 text-sm font-semibold text-accent hover:underline"
           >
             Цэвэрлэх
           </button>

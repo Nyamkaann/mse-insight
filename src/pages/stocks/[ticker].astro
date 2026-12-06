@@ -321,7 +321,12 @@ const tradingStats = row
             title="Салбарын медиантай харьцуулалт"
             meta={row.sector ?? undefined}
           >
-            <div class="relative overflow-x-auto">
+            <div
+              class="relative overflow-x-auto"
+              tabindex="0"
+              role="region"
+              aria-label="Салбарын медиантай харьцуулалтын хүснэгт"
+            >
               <table class="data-table w-full text-sm">
                 <thead>
                   <tr class="border-b border-border text-xs text-fg-muted">
