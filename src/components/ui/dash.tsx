@@ -44,9 +44,9 @@ export function Delta({
 }
 
 export const chipClass = (on: boolean) =>
-  `rounded-full border px-3 py-1 text-[13px] transition-colors ${on ? 'border-accent bg-accent font-semibold text-accent-fg' : 'border-border bg-surface-strong text-fg hover:border-accent'}`;
+  `rounded-full border px-3 py-1 text-sm transition-colors ${on ? 'border-accent bg-accent font-semibold text-accent-fg' : 'border-border bg-surface-strong text-fg hover:border-accent'}`;
 export const segClass = (on: boolean) =>
-  `rounded-md px-2.5 py-1 text-[13px] font-medium transition-colors ${on ? 'bg-surface text-fg shadow-sm ring-1 ring-border' : 'text-fg-muted hover:text-fg'}`;
+  `rounded-md px-2.5 py-1 text-sm font-medium transition-colors ${on ? 'bg-surface text-fg shadow-sm ring-1 ring-border' : 'text-fg-muted hover:text-fg'}`;
 
 export const SERIES_VARS = [
   'var(--series-1)',

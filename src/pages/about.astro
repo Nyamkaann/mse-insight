@@ -76,7 +76,7 @@ const pipeline = [
         height="80"
         class="h-20 w-auto rounded-lg border border-border bg-white"
       />
-      <h1 class="mr-1 text-[22px] font-bold tracking-tight">Тухай</h1>
+      <h1 class="mr-1 text-2xl font-bold tracking-tight">Тухай</h1>
       <span class="glass-flat rounded-full px-4 py-1.5 text-sm font-bold">TBC Insight</span>
       <span class="rounded-full bg-accent-soft px-3 py-1 text-xs font-bold text-accent-strong">
         сервергүй static сайт
@@ -96,7 +96,7 @@ const pipeline = [
 
     <div
       role="note"
-      class="rounded-[10px] border border-warn bg-warn-soft px-3 py-2.5 text-sm text-warn"
+      class="rounded-xl border border-warn bg-warn-soft px-3 py-2.5 text-sm text-warn"
     >
       <p class="font-bold">⚠ Анхааруулга</p>
       <p class="mt-1 leading-relaxed">
@@ -113,7 +113,7 @@ const pipeline = [
           <li>
             <a
               href={url(f.href)}
-              class="group flex h-full flex-col rounded-2xl bg-surface-strong px-4 py-3 transition-colors hover:bg-accent-soft"
+              class="group flex h-full flex-col rounded-lg bg-surface-strong px-4 py-3 transition-colors hover:bg-accent-soft"
             >
               <span class="flex items-center justify-between font-bold">
                 {f.title}
@@ -135,7 +135,7 @@ const pipeline = [
       <DashCard id="sources" title="Эх сурвалжууд" meta="robots.txt-д нийцүүлсэн">
         <ul class="space-y-2">
           {sources.map((s) => (
-            <li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl bg-surface-strong px-4 py-3 text-sm">
+            <li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-surface-strong px-4 py-3 text-sm">
               <a class="font-bold hover:underline" href={s.href} rel="noopener">
                 {s.name}
               </a>
@@ -144,7 +144,7 @@ const pipeline = [
             </li>
           ))}
           {sample && (
-            <li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl bg-warn-soft px-4 py-3 text-sm text-warn">
+            <li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-warn-soft px-4 py-3 text-sm text-warn">
               <span class="font-bold">Хувьцааны ханш, индекс</span>
               <span class="min-w-0 flex-1">
                 MSE-ийн арилжааны өгөгдөлд автомат хандалт нээгдэх хүртэл жишээ өгөгдөл
@@ -165,7 +165,7 @@ const pipeline = [
       <DashCard id="how" title="Хэрхэн ажилладаг" meta="Git scraping">
         <ol class="space-y-2">
           {pipeline.map((p, i) => (
-            <li class="flex gap-3 rounded-2xl bg-surface-strong px-4 py-3 text-sm">
+            <li class="flex gap-3 rounded-lg bg-surface-strong px-4 py-3 text-sm">
               <span class="num grid size-7 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-accent-fg">
                 {i + 1}
               </span>

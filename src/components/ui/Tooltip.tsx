@@ -32,7 +32,7 @@ export default function Tooltip({ content, children, side = 'top' }: Props) {
         id={id}
         hidden={!open}
         className={[
-          'glass-overlay pointer-events-none absolute left-1/2 z-50 w-max max-w-72 -translate-x-1/2 rounded-xl px-3 py-2 text-left text-xs leading-relaxed text-fg',
+          'glass-overlay pointer-events-none absolute left-1/2 z-50 w-max max-w-72 -translate-x-1/2 rounded-lg px-3 py-2 text-left text-xs leading-relaxed text-fg',
           side === 'top' ? 'bottom-full mb-2' : 'top-full mt-2',
         ].join(' ')}
       >
@@ -55,7 +55,7 @@ export function InfoTip({
       <button
         type="button"
         aria-label={label}
-        className="relative inline-grid size-4 place-items-center rounded-full border border-border-strong text-[10px] leading-none text-fg-muted before:absolute before:-inset-1.5 before:content-[''] hover:text-fg"
+        className="relative inline-grid size-4 place-items-center rounded-full border border-border-strong text-2xs leading-none text-fg-muted before:absolute before:-inset-1.5 before:content-[''] hover:text-fg"
       >
         i
       </button>

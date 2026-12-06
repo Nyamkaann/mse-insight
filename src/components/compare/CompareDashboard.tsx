@@ -345,7 +345,7 @@ function Dashboard({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-3 lg:pl-[324px]">
-        <h1 className="mr-2 text-[22px] font-bold tracking-tight">Харьцуулалт</h1>
+        <h1 className="mr-2 text-2xl font-bold tracking-tight">Харьцуулалт</h1>
         {s.tickers.map((t) => (
           <span
             key={t}
@@ -415,7 +415,7 @@ function Dashboard({
                   onChange={(e) => setQ(e.target.value)}
                   type="search"
                   placeholder="Хайх…"
-                  className="glass-flat w-full rounded-xl px-4 py-2.5 text-sm placeholder:text-fg-muted"
+                  className="glass-flat w-full rounded-lg px-4 py-2.5 text-sm placeholder:text-fg-muted"
                 />
               </label>
               <ul className="mt-3 max-h-60 space-y-1 overflow-y-auto pr-1 lg:max-h-[26rem]">
@@ -425,7 +425,7 @@ function Dashboard({
                   return (
                     <li key={c.ticker}>
                       <label
-                        className={`flex cursor-pointer items-center gap-3 rounded-xl px-2 py-2 hover:bg-surface-hover ${disabled ? 'opacity-50' : ''}`}
+                        className={`flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2 hover:bg-surface-hover ${disabled ? 'opacity-50' : ''}`}
                       >
                         <input
                           type="checkbox"
@@ -666,8 +666,8 @@ function Dashboard({
                   </div>
                   <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
                     {insights.map((i) => (
-                      <li key={i.tag} className="rounded-2xl bg-surface-strong p-4">
-                        <span className="rounded-full bg-accent-soft px-2.5 py-1 text-[11px] font-bold tracking-wide text-accent-strong uppercase">
+                      <li key={i.tag} className="rounded-lg bg-surface-strong p-4">
+                        <span className="rounded-full bg-accent-soft px-2.5 py-1 text-2xs font-bold tracking-wide text-accent-strong uppercase">
                           {i.tag}
                         </span>
                         <p className="mt-3 font-bold">
@@ -685,7 +685,7 @@ function Dashboard({
                 </section>
               )}
 
-              <section className="glass overflow-hidden rounded-3xl" aria-labelledby="table-title">
+              <section className="glass overflow-hidden rounded-xl" aria-labelledby="table-title">
                 <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-4">
                   <h2 id="table-title" className="text-base font-semibold">
                     Үзүүлэлтүүд · {periodLabel}

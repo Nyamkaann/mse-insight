@@ -177,7 +177,7 @@ function Dashboard({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-3 lg:pl-[324px]">
-        <h1 className="mr-2 text-[22px] font-bold tracking-tight">Ногдол ашиг</h1>
+        <h1 className="mr-2 text-2xl font-bold tracking-tight">Ногдол ашиг</h1>
         {s.tickers.map((t) => (
           <span
             key={t}
@@ -246,7 +246,7 @@ function Dashboard({
                   onChange={(e) => setQ(e.target.value)}
                   type="search"
                   placeholder="Хайх…"
-                  className="glass-flat w-full rounded-xl px-4 py-2.5 text-sm placeholder:text-fg-muted"
+                  className="glass-flat w-full rounded-lg px-4 py-2.5 text-sm placeholder:text-fg-muted"
                 />
               </label>
               <ul className="mt-3 max-h-60 space-y-1 overflow-y-auto pr-1 lg:max-h-[30rem]">
@@ -256,7 +256,7 @@ function Dashboard({
                   return (
                     <li key={c.ticker}>
                       <label
-                        className={`flex cursor-pointer items-center gap-3 rounded-xl px-2 py-2 hover:bg-surface-hover ${disabled ? 'opacity-50' : ''}`}
+                        className={`flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2 hover:bg-surface-hover ${disabled ? 'opacity-50' : ''}`}
                       >
                         <input
                           type="checkbox"
@@ -469,10 +469,7 @@ function Dashboard({
                 )}
               </section>
 
-              <section
-                className="glass overflow-hidden rounded-3xl"
-                aria-labelledby="history-title"
-              >
+              <section className="glass overflow-hidden rounded-xl" aria-labelledby="history-title">
                 <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-4">
                   <h2 id="history-title" className="text-base font-semibold">
                     Түүх · DPS, ₮/хувьцаа

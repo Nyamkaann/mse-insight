@@ -74,7 +74,7 @@ export default function MultiLineChart({ categories, series, format, highlight, 
                 x={x(i)}
                 y={H - 10}
                 textAnchor="middle"
-                fontSize="13"
+                fontSize="12"
                 fontWeight={c === highlight ? 700 : 500}
                 fill={c === highlight ? 'var(--accent)' : 'var(--fg-muted)'}
               >
@@ -146,7 +146,7 @@ export default function MultiLineChart({ categories, series, format, highlight, 
         </svg>
         {active !== null && (
           <div
-            className="glass-overlay pointer-events-none absolute top-2 rounded-xl px-3 py-2 text-xs"
+            className="glass-overlay pointer-events-none absolute top-2 rounded-lg px-3 py-2 text-xs"
             style={{ left: `${Math.min(80, (x(active) / W) * 100)}%` }}
             role="status"
           >

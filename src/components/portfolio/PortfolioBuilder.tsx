@@ -133,12 +133,12 @@ function Builder({
   }));
 
   const inputCls =
-    'glass-flat w-full rounded-xl px-3 py-2.5 text-sm placeholder:text-fg-muted focus:border-[var(--accent)]';
+    'glass-flat w-full rounded-lg px-3 py-2.5 text-sm placeholder:text-fg-muted focus:border-[var(--accent)]';
 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-3 lg:pl-[324px]">
-        <h1 className="mr-2 text-[22px] font-bold tracking-tight">Загвар багц</h1>
+        <h1 className="mr-2 text-2xl font-bold tracking-tight">Загвар багц</h1>
         <span className="glass-flat rounded-full px-4 py-1.5 text-sm font-bold">
           {profile.label}
         </span>
@@ -163,7 +163,7 @@ function Builder({
               <div
                 role="radiogroup"
                 aria-label="Эрсдэлийн профайл"
-                className="grid gap-1.5 rounded-2xl bg-surface-strong p-1.5"
+                className="grid gap-1.5 rounded-lg bg-surface-strong p-1.5"
               >
                 {profiles.map((p) => {
                   const on = s.profile === p.id;
@@ -289,7 +289,7 @@ function Builder({
           {result.warnings.length > 0 && (
             <div
               role="alert"
-              className="space-y-1 rounded-[10px] border border-warn bg-warn-soft px-3 py-2.5 text-sm text-warn"
+              className="space-y-1 rounded-xl border border-warn bg-warn-soft px-3 py-2.5 text-sm text-warn"
             >
               {result.warnings.map((w) => (
                 <p key={w}>⚠ {w}</p>
@@ -313,7 +313,7 @@ function Builder({
               ['Үлдэгдэл бэлэн мөнгө', formatMNT(cash, { max: 0 }), 'бүхэл ширхэгээс үлдсэн'],
               ['Шалгуурт тэнцсэн', `${result.eligibleCount}`, `${candidates.length} хувьцаанаас`],
             ].map(([k, v, note]) => (
-              <div key={k} className="glass rounded-[10px] px-3 py-2.5">
+              <div key={k} className="glass rounded-xl px-3 py-2.5">
                 <p className="lbl">{k}</p>
                 <p className="num mt-0.5 text-xl font-semibold whitespace-nowrap">{v}</p>
                 <p className="mt-1 text-xs text-fg-muted sm:text-sm">{note}</p>
@@ -323,7 +323,7 @@ function Builder({
 
           {result.picks.length > 0 && (
             <>
-              <section className="glass overflow-hidden rounded-3xl" aria-labelledby="alloc-title">
+              <section className="glass overflow-hidden rounded-xl" aria-labelledby="alloc-title">
                 <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-4">
                   <h2 id="alloc-title" className="text-base font-semibold">
                     Загвар багц

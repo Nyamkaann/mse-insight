@@ -108,7 +108,7 @@ export default function IndexChart({
                 x={PAD.l - 10}
                 y={y(t) + 4}
                 textAnchor="end"
-                fontSize="14"
+                fontSize="12"
                 fill="var(--fg-muted)"
               >
                 {formatNumber(t, { max: 0 })}
@@ -117,18 +117,23 @@ export default function IndexChart({
           ))}
           {xTicks
             .filter((_, k) => k % step === 0)
-            .map(([i, l]) => (
-              <text
-                key={i}
-                x={x(i)}
-                y={H - 8}
-                textAnchor="middle"
-                fontSize="14"
-                fill="var(--fg-muted)"
-              >
-                {l}
-              </text>
-            ))}
+            .map(([i, l]) => {
+              // Захын шошгыг тайрахгүйн тулд ирмэг рүү зэрэгцүүлнэ
+              const px = x(i);
+              const anchor = px > W - PAD.r - 30 ? 'end' : px < PAD.l + 30 ? 'start' : 'middle';
+              return (
+                <text
+                  key={i}
+                  x={anchor === 'end' ? W - PAD.r : px}
+                  y={H - 8}
+                  textAnchor={anchor}
+                  fontSize="12"
+                  fill="var(--fg-muted)"
+                >
+                  {l}
+                </text>
+              );
+            })}
           <path d={area} fill="url(#idx-fill)" />
           <path
             d={line}
@@ -159,7 +164,7 @@ export default function IndexChart({
         </svg>
         {h && hover !== null && (
           <div
-            className="glass-overlay pointer-events-none absolute top-2 rounded-xl px-3 py-2 text-xs"
+            className="glass-overlay pointer-events-none absolute top-2 rounded-lg px-3 py-2 text-xs"
             style={{ left: `${Math.min(78, (x(hover) / W) * 100)}%` }}
             role="status"
           >

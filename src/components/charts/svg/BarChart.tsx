@@ -42,7 +42,7 @@ export default function BarChart({ items, format, label, reference }: Props) {
                   x={x + w / 2}
                   y={v >= 0 ? y(v) - 8 : y(v) + 18}
                   textAnchor="middle"
-                  fontSize="14"
+                  fontSize="12"
                   fontWeight="700"
                   fill="var(--fg)"
                 >
@@ -54,7 +54,7 @@ export default function BarChart({ items, format, label, reference }: Props) {
               x={x + w / 2}
               y={H - 12}
               textAnchor="middle"
-              fontSize="13"
+              fontSize="12"
               fontWeight="600"
               fill="var(--fg-muted)"
             >

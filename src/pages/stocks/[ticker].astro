@@ -160,7 +160,7 @@ const tradingStats = row
         <span aria-hidden="true">/</span> <span>{ticker}</span>
       </nav>
       <div class="flex flex-wrap items-center gap-3">
-        <h1 class="mr-1 text-[22px] font-bold tracking-tight">{ticker}</h1>
+        <h1 class="mr-1 text-2xl font-bold tracking-tight">{ticker}</h1>
         <span class="glass-flat rounded-full px-4 py-1.5 text-sm font-bold">{security.name}</span>
         {row?.sector && (
           <Badge tone="accent" size="md">
@@ -188,7 +188,7 @@ const tradingStats = row
     {staleReport && (
       <div
         role="status"
-        class="rounded-[10px] border border-warn bg-warn-soft px-3 py-2.5 text-sm text-warn"
+        class="rounded-xl border border-warn bg-warn-soft px-3 py-2.5 text-sm text-warn"
       >
         ⚠ Сүүлийн санхүүгийн тайлан ({row?.basis.ttm}, нийтлэгдсэн {row?.basis.publishedAt}){' '}
         {STALE_REPORT_MONTHS} сараас хуучин байна. Үзүүлэлтүүд одоогийн байдлыг илэрхийлэхгүй байж
@@ -263,7 +263,7 @@ const tradingStats = row
             )}
             <dl class="grid grid-cols-2 gap-3 xl:grid-cols-1">
               {tradingStats.map((t) => (
-                <div class="flex flex-col gap-0.5 rounded-2xl bg-surface-strong px-4 py-3 xl:flex-row xl:items-center xl:justify-between">
+                <div class="flex flex-col gap-0.5 rounded-lg bg-surface-strong px-4 py-3 xl:flex-row xl:items-center xl:justify-between">
                   <dt class="text-xs text-fg-muted">{t.label}</dt>
                   <dd class="num font-bold">{t.value}</dd>
                 </div>
@@ -409,7 +409,7 @@ const tradingStats = row
               <FactorRadar factors={score.factors} compare={sectorFactorMedian} />
               <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
                 {FACTORS.map((f) => (
-                  <li class="rounded-2xl bg-surface-strong px-4 py-3">
+                  <li class="rounded-lg bg-surface-strong px-4 py-3">
                     <div class="mb-2 flex items-center justify-between text-sm">
                       <span class="font-semibold">{FACTOR_LABEL[f].split(' (')[0]}</span>
                       <span class="num font-bold">
@@ -498,7 +498,7 @@ const tradingStats = row
                     {p.period}
                     {p.extraction === 'ocr' && (
                       <span
-                        class="ml-1.5 rounded-full border border-border px-1.5 text-[10px] font-medium text-fg-muted"
+                        class="ml-1.5 rounded-full border border-border px-1.5 text-2xs font-medium text-fg-muted"
                         title="Скан зургаас OCR-оор уншсан, баланс тэнцэх шалгалтад тэнцсэн"
                       >
                         OCR
@@ -506,7 +506,7 @@ const tradingStats = row
                     )}
                     {p.extraction === 'manual' && (
                       <span
-                        class="ml-1.5 rounded-full border border-border px-1.5 text-[10px] font-medium text-fg-muted"
+                        class="ml-1.5 rounded-full border border-border px-1.5 text-2xs font-medium text-fg-muted"
                         title="Тайлангаас гараар оруулсан"
                       >
                         гараар
@@ -546,7 +546,7 @@ const tradingStats = row
       <DashCard id="div-history" title="Ногдол ашгийн түүх" meta="mse.mn · бодит">
         {divStats && (
           <dl class="mb-4 grid grid-cols-3 gap-3">
-            <div class="rounded-2xl bg-surface-strong px-4 py-3">
+            <div class="rounded-lg bg-surface-strong px-4 py-3">
               <dt
                 class="text-xs text-fg-muted"
                 title="Тасралтгүй жил 40%, DPS CAGR 30%, payout тогтвортой байдал 30%"
@@ -558,11 +558,11 @@ const tradingStats = row
                 <span class="text-xs font-normal text-fg-muted">/100</span>
               </dd>
             </div>
-            <div class="rounded-2xl bg-surface-strong px-4 py-3">
+            <div class="rounded-lg bg-surface-strong px-4 py-3">
               <dt class="text-xs text-fg-muted">Тасралтгүй</dt>
               <dd class="num mt-1 text-xl font-bold">{divStats.streak} жил</dd>
             </div>
-            <div class="rounded-2xl bg-surface-strong px-4 py-3">
+            <div class="rounded-lg bg-surface-strong px-4 py-3">
               <dt class="text-xs text-fg-muted">DPS CAGR 5ж</dt>
               <dd class="num mt-1 text-xl font-bold">
                 {formatPercent(divStats.cagr5, { digits: 1, signed: true })}
@@ -617,7 +617,7 @@ const tradingStats = row
         {reports.length ? (
           <ul class="space-y-2">
             {reports.map((r) => (
-              <li class="flex items-center gap-3 rounded-2xl bg-surface-strong px-4 py-3 text-sm">
+              <li class="flex items-center gap-3 rounded-lg bg-surface-strong px-4 py-3 text-sm">
                 <span class="min-w-0 flex-1 truncate font-semibold">{r.category}</span>
                 <span class="num shrink-0 text-fg-muted">{r.date}</span>
               </li>

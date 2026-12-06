@@ -24,7 +24,7 @@ export default function ShowcaseIslands({
   const [range, setRange] = useState<Range>('1y');
   return (
     <div className="grid grid-cols-1 gap-3">
-      <div className="space-y-2 rounded-2xl border border-border px-4 py-3">
+      <div className="space-y-2 rounded-lg border border-border px-4 py-3">
         <p className="lbl">SegmentedControl (сумтай товчоор шилжинэ)</p>
         <SegmentedControl label="Хугацаа" options={ranges} value={range} onChange={setRange} />
         <p className="text-xs text-fg-muted">
@@ -32,7 +32,7 @@ export default function ShowcaseIslands({
         </p>
       </div>
 
-      <div className="space-y-2 rounded-2xl border border-border px-4 py-3">
+      <div className="space-y-2 rounded-lg border border-border px-4 py-3">
         <p className="lbl">Tooltip</p>
         <p className="flex items-center gap-2 text-sm">
           P/E <span className="num font-semibold">8.4</span>
@@ -59,7 +59,7 @@ export default function ShowcaseIslands({
         </p>
       </div>
 
-      <div className="space-y-2 rounded-2xl border border-border px-4 py-3">
+      <div className="space-y-2 rounded-lg border border-border px-4 py-3">
         <p className="lbl">DataFreshness</p>
         <div className="flex flex-col gap-1">
           <DataFreshness asOf={freshAsOf} />
@@ -68,7 +68,7 @@ export default function ShowcaseIslands({
         </div>
       </div>
 
-      <div className="space-y-2 rounded-2xl border border-border px-4 py-3">
+      <div className="space-y-2 rounded-lg border border-border px-4 py-3">
         <p className="lbl">Tabs (← → Home End)</p>
         <Tabs
           label="Жишээ табууд"

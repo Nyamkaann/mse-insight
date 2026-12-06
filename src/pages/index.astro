@@ -133,7 +133,7 @@ const sample = quotes?.sample || top20?.sample;
     {sample && <SampleBanner />}
 
     <header class="flex flex-wrap items-center gap-3">
-      <h1 class="mr-2 text-[22px] font-bold tracking-tight">Зах зээлийн тойм</h1>
+      <h1 class="mr-2 text-2xl font-bold tracking-tight">Зах зээлийн тойм</h1>
       <MarketStatus client:load />
       <a href={url('/compare')} class="ml-auto text-sm font-semibold text-accent hover:underline">
         Компани харьцуулах →
@@ -307,7 +307,7 @@ const sample = quotes?.sample || top20?.sample;
                       {signals.map((sg) => (
                         <li
                           class:list={[
-                            'rounded px-1.5 py-0.5 text-[11px] font-semibold',
+                            'rounded px-1.5 py-0.5 text-2xs font-semibold',
                             SIGNAL_CLS[sg.kind],
                           ]}
                         >
@@ -324,7 +324,7 @@ const sample = quotes?.sample || top20?.sample;
                   title="Эх сурвалж: mse.mn"
                 >
                   {formatMNT(d.dps, { max: 2 })}
-                  <span class="block text-[11px] font-normal text-fg-muted">хувьцаанд</span>
+                  <span class="block text-2xs font-normal text-fg-muted">хувьцаанд</span>
                 </a>
               </li>
             ))}

@@ -16,7 +16,7 @@ export default function MetricGrid({ row, keys }: Props) {
         const notes = metricSourceNote(def, row);
         const v = row[k];
         return (
-          <div key={k} className="rounded-2xl bg-surface-strong px-4 py-3">
+          <div key={k} className="rounded-lg bg-surface-strong px-4 py-3">
             <dt className="flex items-center gap-1.5 text-xs text-fg-muted">
               {def.label}
               <InfoTip

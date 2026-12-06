@@ -39,7 +39,7 @@ const toc = [
 const num = (id: (typeof toc)[number][0]) =>
   String(toc.findIndex(([t]) => t === id) + 1).padStart(2, '0');
 // Тайлбар картын нийтлэг загвар
-const item = 'rounded-2xl bg-surface-strong px-4 py-3 text-sm leading-relaxed';
+const item = 'rounded-lg bg-surface-strong px-4 py-3 text-sm leading-relaxed';
 const term = 'mb-1 block font-bold text-fg';
 ---
 
@@ -49,7 +49,7 @@ const term = 'mb-1 block font-bold text-fg';
 >
   <div class="space-y-6">
     <header class="flex flex-wrap items-center gap-3">
-      <h1 class="mr-1 text-[22px] font-bold tracking-tight">Арга зүй</h1>
+      <h1 class="mr-1 text-2xl font-bold tracking-tight">Арга зүй</h1>
       <span class="glass-flat rounded-full px-4 py-1.5 text-sm font-bold">
         {METRICS.length} үзүүлэлт
       </span>
@@ -70,7 +70,7 @@ const term = 'mb-1 block font-bold text-fg';
               <li>
                 <a
                   href={`#${id}`}
-                  class="flex items-center gap-3 rounded-xl px-2 py-2 text-sm font-semibold text-fg-muted transition-colors hover:bg-surface-strong hover:text-fg"
+                  class="flex items-center gap-3 rounded-lg px-2 py-2 text-sm font-semibold text-fg-muted transition-colors hover:bg-surface-strong hover:text-fg"
                 >
                   <span class="num grid size-7 shrink-0 place-items-center rounded-full bg-surface-strong text-xs text-accent-strong">
                     {String(i + 1).padStart(2, '0')}
@@ -146,7 +146,7 @@ const term = 'mb-1 block font-bold text-fg';
         <DashCard id="metrics" title="Санхүүгийн үзүүлэлт" meta={num('metrics')}>
           <div class="grid grid-cols-1 gap-4 xl:grid-cols-2">
             {groups.map((g) => (
-              <section class="rounded-2xl bg-surface-strong p-4">
+              <section class="rounded-lg bg-surface-strong p-4">
                 <h3 class="lbl mb-2">{g}</h3>
                 <dl class="divide-y divide-border text-sm">
                   {METRICS.filter((m) => m.group === g).map((m) => (
@@ -206,7 +206,7 @@ const term = 'mb-1 block font-bold text-fg';
           </p>
           <dl class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {FACTORS.map((f, i) => (
-              <div class="rounded-2xl bg-surface-strong p-4">
+              <div class="rounded-lg bg-surface-strong p-4">
                 <dt class="flex items-center gap-2 font-bold">
                   <span
                     aria-hidden="true"
@@ -333,7 +333,7 @@ const term = 'mb-1 block font-bold text-fg';
 
         <DashCard id="limits" title="Хязгаарлалт" meta={num('limits')} class="cv-auto">
           <ul class="grid grid-cols-1 gap-3 md:grid-cols-2">
-            <li class="rounded-2xl bg-warn-soft px-4 py-3 text-sm leading-relaxed text-warn">
+            <li class="rounded-lg bg-warn-soft px-4 py-3 text-sm leading-relaxed text-warn">
               <strong class={term.replace('text-fg', '')}>Жишээ өгөгдөл</strong>
               Хувьцааны ханш, индексийн автомат эх сурвалж одоогоор холбогдоогүй тул жишээ өгөгдөл.
               Санхүүгийн тайланг MSE-д өгсөн PDF-ээс задалдаг. Скан зураг хэлбэрийн тайланг OCR-оор

@@ -34,7 +34,7 @@ export default function ThemeToggle() {
       onClick={toggle}
       aria-label={isDark ? 'Цайвар горим руу шилжих' : 'Бараан горим руу шилжих'}
       aria-pressed={!isDark}
-      className="glass-flat grid size-9 place-items-center rounded-xl text-fg-muted transition-colors hover:text-fg"
+      className="glass-flat grid size-9 place-items-center rounded-lg text-fg-muted transition-colors hover:text-fg"
     >
       <span aria-hidden="true" className="text-base leading-none">
         {isDark ? '☾' : '☀'}

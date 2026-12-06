@@ -8,10 +8,19 @@
     -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans', Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Тэгш загвар: том радиусуудыг 10–12px болгож нэгтгэнэ */
-  --radius-xl: 0.625rem;
-  --radius-2xl: 0.75rem;
-  --radius-3xl: 0.75rem;
+  /*
+   * Булангийн шат: rounded-xl 12px = card, banner · rounded-lg 8px = card доторх tile, input,
+   * товчны бүлэг · rounded-md 6px = бүлэг доторх товч · rounded / rounded-sm = жижиг тэмдэг ·
+   * rounded-full = pill. 2xl/3xl ашиглахгүй.
+   */
+  --radius-xl: 0.75rem;
+
+  /*
+   * Үсгийн шат: 2xs 11 · xs 12 · sm 14 · base 16 · lg 18 · xl 20 · 2xl 24 (хуудасны гарчиг).
+   * text-[..px] гэх мэт дурын хэмжээ ашиглахгүй. SVG chart-ын тэнхлэг 11–12.
+   */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
 
   --color-bg: var(--bg);
   --color-fg: var(--fg);
@@ -55,7 +64,6 @@
   :focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
-    border-radius: 6px;
   }
 
   ::selection {

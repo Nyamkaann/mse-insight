@@ -52,7 +52,7 @@ const statRows = bt
   <div class="space-y-6">
     {scores?.sample && <SampleBanner what="Багцад ашигласан ханш, backtest" />}
 
-    <details class="group rounded-[10px] border border-warn bg-warn-soft px-3 py-2.5 text-sm text-warn">
+    <details class="group rounded-xl border border-warn bg-warn-soft px-3 py-2.5 text-sm text-warn">
       <summary class="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold">
         <span>⚠ Энэ бол хөрөнгө оруулалтын зөвлөгөө биш: томьёонд суурилсан загвар</span>
         <span aria-hidden="true" class="transition-transform group-open:rotate-180">
@@ -99,14 +99,14 @@ const statRows = bt
           </span>
         </div>
         {bt.sample && (
-          <p class="mb-4 rounded-2xl bg-warn-soft px-4 py-3 text-sm text-warn">
+          <p class="mb-4 rounded-lg bg-warn-soft px-4 py-3 text-sm text-warn">
             ⚠ Санамсаргүй үүсгэсэн жишээ ханш дээр хийгдсэн тул үр дүн нь стратегийн бодит чадварыг
             илэрхийлэхгүй. Зөвхөн тооцооллын механизмыг харуулж байна.
           </p>
         )}
         <div class="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {statRows.map(([label, st], i) => (
-            <div class="rounded-2xl bg-surface-strong p-4">
+            <div class="rounded-lg bg-surface-strong p-4">
               <p class="lbl">{label}</p>
               <p class:list={['num mt-1 text-2xl font-bold', i === 0 && 'text-accent']}>
                 {formatPercent(st?.cagr ?? null, { digits: 1, signed: true })}

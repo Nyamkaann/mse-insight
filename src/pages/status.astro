@@ -79,7 +79,7 @@ const allOk = jobs.length > 0 && okJobs === jobs.length;
 <BaseLayout title="Төлөв" description="Өгөгдөл татах ажлуудын сүүлийн төлөв, алдаа.">
   <div class="space-y-6">
     <header class="flex flex-wrap items-center gap-3">
-      <h1 class="mr-1 text-[22px] font-bold tracking-tight">Системийн төлөв</h1>
+      <h1 class="mr-1 text-2xl font-bold tracking-tight">Системийн төлөв</h1>
       {jobs.length > 0 && (
         <span
           class:list={[
@@ -137,15 +137,15 @@ const allOk = jobs.length > 0 && okJobs === jobs.length;
                 {job.ok ? '✓ Хэвийн' : '✕ Алдаатай'}
               </Badge>
               <dl class="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <div class="rounded-2xl bg-surface-strong px-4 py-3">
+                <div class="rounded-lg bg-surface-strong px-4 py-3">
                   <dt class="lbl">Хуваарь</dt>
                   <dd class="mt-1 text-sm font-semibold">{JOB_INFO[id]?.schedule ?? '—'}</dd>
                 </div>
-                <div class="rounded-2xl bg-surface-strong px-4 py-3">
+                <div class="rounded-lg bg-surface-strong px-4 py-3">
                   <dt class="lbl">Сүүлд ажилласан</dt>
                   <dd class="num mt-1 text-sm font-semibold">{formatDateTimeULAT(job.lastRun)}</dd>
                 </div>
-                <div class="rounded-2xl bg-surface-strong px-4 py-3">
+                <div class="rounded-lg bg-surface-strong px-4 py-3">
                   <dt class="lbl">Сүүлд амжилттай</dt>
                   <dd class="num mt-1 text-sm font-semibold">
                     {job.lastSuccess ? formatDateTimeULAT(job.lastSuccess) : '—'}
@@ -154,7 +154,7 @@ const allOk = jobs.length > 0 && okJobs === jobs.length;
               </dl>
               <ul class="space-y-2 text-sm">
                 {Object.entries(job.sources).map(([name, s]) => (
-                  <li class="rounded-2xl border border-border px-4 py-2.5">
+                  <li class="rounded-lg border border-border px-4 py-2.5">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                       <span class="flex min-w-0 items-center gap-2 font-semibold">
                         <span
@@ -174,7 +174,7 @@ const allOk = jobs.length > 0 && okJobs === jobs.length;
                       </span>
                     </div>
                     {s.error && (
-                      <p class="mt-2 rounded-xl bg-down-soft px-3 py-1.5 font-mono text-xs break-all text-down">
+                      <p class="mt-2 rounded-lg bg-down-soft px-3 py-1.5 font-mono text-xs break-all text-down">
                         {s.error}
                       </p>
                     )}
@@ -190,7 +190,7 @@ const allOk = jobs.length > 0 && okJobs === jobs.length;
               </Badge>
               <ul class="space-y-2 text-sm">
                 {inactive.map(([id, info]) => (
-                  <li id={`job-${id}`} class="rounded-2xl bg-surface-strong px-4 py-3">
+                  <li id={`job-${id}`} class="rounded-lg bg-surface-strong px-4 py-3">
                     <p class="flex items-center gap-2 font-bold">
                       <span aria-hidden="true" class="size-2 rounded-full bg-border-strong"></span>
                       {info.label}

@@ -34,7 +34,7 @@ export default function DonutChart({ items, format, title, label }: Props) {
             <title>{`${a.label}: ${format(a.value)} (${(a.share * 100).toFixed(1)}%)`}</title>
           </path>
         ))}
-        <text x={C} y={C - 6} textAnchor="middle" fontSize="13" fill="var(--fg-muted)">
+        <text x={C} y={C - 6} textAnchor="middle" fontSize="12" fill="var(--fg-muted)">
           {title}
         </text>
         <text x={C} y={C + 18} textAnchor="middle" fontSize="20" fontWeight="700" fill="var(--fg)">
